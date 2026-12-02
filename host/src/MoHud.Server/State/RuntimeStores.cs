@@ -1,0 +1,135 @@
+using System.Collections.Concurrent;
+using System.Text.Json;
+using System.Threading.Channels;
+using MoHud.Contracts;
+
+namespace MoHud.Server.State;
+
+/// <summary>
+/// 实时快照中心与内存日志中心：慢订阅者自动丢旧保新，保证零内存积压与毫秒级推送。
+/// </summary>
+public sealed class SnapshotHub
+{
+    private readonly ConcurrentDictionary<Guid, Channel<string>> _snapshotSubs = new();
+    private readonly ConcurrentDictionary<Guid, Channel<string>> _cursorSubs = new();
+    private readonly object _lock = new();
+
+    private HudSnapshot _latest = new();
+    private string _latestJson = JsonSerializer.Serialize(new HudSnapshot());
+    private long _seq;
+    private long _updatedAtMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+    public (HudSnapshot Snapshot, string Json, long Seq, long AgeMs) GetLatest()
+    {
+        lock (_lock)
+        {
+            long age = Math.Max(0, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - _updatedAtMs);
+            return (_latest, _latestJson, _seq, age);
+        }
+    }
+
+    public int CursorSubscriberCount => _cursorSubs.Count;
+
+    public void PublishSnapshot(HudSnapshot snapshot)
+    {
+        string payload = JsonSerializer.Serialize(snapshot);
+        long seq;
+        lock (_lock)
+        {
+            _latest = snapshot;
+            _latestJson = payload;
+            _seq++;
+            seq = _seq;
+            _updatedAtMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        }
+        string envelope = $"{{\"seq\":{seq},\"age_ms\":0,\"state\":{payload}}}";
+        foreach (var ch in _snapshotSubs.Values)
+            ch.Writer.TryWrite(envelope);
+    }
+
+    public void PublishCursor(CursorPoint point)
+    {
+        if (_cursorSubs.IsEmpty) return;
+        string json = JsonSerializer.Serialize(point);
+        foreach (var ch in _cursorSubs.Values)
+            ch.Writer.TryWrite(json);
+    }
+
+    public (Guid Id, ChannelReader<string> Reader) SubscribeSnapshots()
+    {
+        var id = Guid.NewGuid();
+        var ch = Channel.CreateBounded<string>(new BoundedChannelOptions(1)
+        {
+            FullMode = BoundedChannelFullMode.DropOldest,
+            SingleReader = true
+        });
+        _snapshotSubs[id] = ch;
+        var (_, json, seq, age) = GetLatest();
+        ch.Writer.TryWrite($"{{\"seq\":{seq},\"age_ms\":{age},\"state\":{json}}}");
+        return (id, ch.Reader);
+    }
+
+    public void UnsubscribeSnapshots(Guid id)
+    {
+        if (_snapshotSubs.TryRemove(id, out var ch)) ch.Writer.TryComplete();
+    }
+
+    public (Guid Id, ChannelReader<string> Reader) SubscribeCursor()
+    {
+        var id = Guid.NewGuid();
+        var ch = Channel.CreateBounded<string>(new BoundedChannelOptions(1)
+        {
+            FullMode = BoundedChannelFullMode.DropOldest,
+            SingleReader = true
+        });
+        _cursorSubs[id] = ch;
+        return (id, ch.Reader);
+    }
+
+    public void UnsubscribeCursor(Guid id)
+    {
+        if (_cursorSubs.TryRemove(id, out var ch)) ch.Writer.TryComplete();
+    }
+}
+
+public sealed class AppLogStore
+{
+    private const int MaxEntries = 500;
+    private readonly LinkedList<LogEntry> _entries = new();
+    private readonly object _lock = new();
+    private readonly string? _logFile;
+
+    public AppLogStore(string? logDir = null)
+    {
+        if (!string.IsNullOrEmpty(logDir))
+        {
+            Directory.CreateDirectory(logDir);
+            _logFile = Path.Combine(logDir, "mo_hud.log");
+        }
+    }
+
+    public void Add(string message, string level = "INFO")
+    {
+        var entry = new LogEntry(DateTime.Now.ToString("HH:mm:ss.fff"), level, message);
+        lock (_lock)
+        {
+            _entries.AddLast(entry);
+            while (_entries.Count > MaxEntries) _entries.RemoveFirst();
+        }
+        if (_logFile is not null)
+        {
+            try
+            {
+                if (File.Exists(_logFile) && new FileInfo(_logFile).Length > 2 * 1024 * 1024)
+                    File.Move(_logFile, _logFile + ".1", overwrite: true);
+                File.AppendAllText(_logFile, $"[{entry.Timestamp}] [{entry.Level}] {entry.Message}{Environment.NewLine}");
+            }
+            catch { }
+        }
+    }
+
+    public IReadOnlyList<LogEntry> GetAll()
+    {
+        lock (_lock) return _entries.ToList();
+    }
+}

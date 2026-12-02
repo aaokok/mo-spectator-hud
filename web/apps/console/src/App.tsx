@@ -1,0 +1,194 @@
+import React, { useEffect, useState } from 'react';
+import {
+  hudApi,
+  type AppStatus,
+  type ControlState,
+  type HotkeyConfig,
+  type HudSnapshot,
+  type SuperCatalog,
+  type UnitCatalog
+} from '@mo-hud/shared';
+import { ConsoleShell, type ConsoleTab } from './layout/ConsoleShell';
+import { OverviewPage } from './features/OverviewPage';
+import { DisplayPage } from './features/DisplayPage';
+import { UnitsPage } from './features/UnitsPage';
+import { SupersPage } from './features/SupersPage';
+import { SystemPage } from './features/SystemPage';
+
+const INITIAL_CONTROL: ControlState = {
+  show_score: true,
+  show_units: true,
+  show_queues: true,
+  show_supers: true,
+  observer_gate: false,
+  match_name: 'MO 3.3.6 邀请赛',
+  score_l: 0,
+  score_r: 0,
+  mode_label: '',
+  layout_id: 'esports-default',
+  yield_top_left: false,
+  auto_hide_on_blur: true,
+  cursor_indicator: false,
+  cursor_only_when_covered: true,
+  show_wait_hint: true,
+  hide_queue_on_menu: true,
+  enable_unit_effects: true,
+  hidden_count_mode: 'keep',
+  unit_priority: ['hero', 'one', 'cnt'],
+  pinned_units: [],
+  hidden_units: [],
+  hidden_tags: [],
+  unit_icon_overrides: {},
+  super_priority: [],
+  hidden_supers: []
+};
+
+const THEME_STORAGE_KEY = 'mo-hud-console-theme';
+export type ConsoleTheme = 'light' | 'dark';
+
+function loadInitialTheme(): ConsoleTheme {
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
+export const App: React.FC = () => {
+  const [tab, setTab] = useState<ConsoleTab>('overview');
+  const [theme, setTheme] = useState<ConsoleTheme>(loadInitialTheme);
+  const [snapshot, setSnapshot] = useState<HudSnapshot | null>(null);
+  const [connected, setConnected] = useState(false);
+  const [control, setControl] = useState<ControlState>(INITIAL_CONTROL);
+  const [status, setStatus] = useState<AppStatus | null>(null);
+  const [unitCatalog, setUnitCatalog] = useState<UnitCatalog | null>(null);
+  const [superCatalog, setSuperCatalog] = useState<SuperCatalog | null>(null);
+  const [toast, setToast] = useState<string>('');
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // 忽略存储不可用
+    }
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
+  };
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(cur => (cur === msg ? '' : cur)), 2400);
+  };
+
+  useEffect(() => {
+    hudApi.getStatus().then(setStatus).catch(() => undefined);
+    hudApi.getControl().then(c => setControl({ ...INITIAL_CONTROL, ...c })).catch(() => undefined);
+    hudApi.loadUnitCatalog().then(setUnitCatalog).catch(() => undefined);
+    hudApi.loadSuperCatalog().then(setSuperCatalog).catch(() => undefined);
+
+    // 统一单连接 SSE：控制台仅占 1 条 HTTP 连接，为图标资源留足并发通道
+    const stopStream = hudApi.subscribeStream({
+      cursor: false,
+      onSnapshot: env => setSnapshot(env.state),
+      onControl: c => setControl({ ...INITIAL_CONTROL, ...c }),
+      onStatus: setConnected
+    });
+    const statusPoll = setInterval(() => {
+      hudApi.getStatus().then(setStatus).catch(() => undefined);
+    }, 3000);
+
+    return () => {
+      stopStream();
+      clearInterval(statusPoll);
+    };
+  }, []);
+
+  const handlePatchControl = (patch: Partial<ControlState>, msg?: string) => {
+    setControl(prev => ({ ...prev, ...patch }));
+    hudApi
+      .patchControl(patch)
+      .then(saved => {
+        setControl({ ...INITIAL_CONTROL, ...saved });
+        if (msg) showToast(msg);
+      })
+      .catch(() => showToast('配置保存失败'));
+  };
+
+  const handleSwitchFeed = (mode: string, mockPerTeam?: number) => {
+    hudApi
+      .setFeedMode(mode, mockPerTeam)
+      .then(st => {
+        setStatus(st);
+        showToast(mode === 'mock' ? `已切换为模拟演示 (${st.mock_per_team}v${st.mock_per_team})` : '已切换为实机内存采集');
+      })
+      .catch(() => showToast('数据源切换失败'));
+  };
+
+  const handleOverlayChange = (visible?: boolean, topmost?: boolean) => {
+    hudApi.setOverlay(visible, topmost).then(setStatus).catch(() => showToast('浮层控制失败'));
+  };
+
+  const handleUpdateHotkeys = (hk: Partial<HotkeyConfig>) => {
+    hudApi
+      .updateHotkeys(hk)
+      .then(updated => {
+        setStatus(prev => (prev ? { ...prev, hotkeys: updated } : prev));
+        showToast(updated.ok ? '热键设置已更新' : updated.error);
+      })
+      .catch(() => showToast('热键更新失败'));
+  };
+
+  const handleCopyObs = () => {
+    const url = status?.obs_url ?? `${window.location.origin}/overlay`;
+    navigator.clipboard?.writeText(url).then(
+      () => showToast(`已复制 OBS 地址：${url}`),
+      () => showToast(`OBS 地址：${url}`)
+    );
+  };
+
+  return (
+    <>
+      <ConsoleShell
+        activeTab={tab}
+        onTabChange={setTab}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+        status={status}
+        connected={connected}
+        onToggleOverlay={() => handleOverlayChange(!(status?.overlay_visible ?? true), undefined)}
+        onCopyObs={handleCopyObs}
+        onSwitchFeed={handleSwitchFeed}
+      >
+        {tab === 'overview' && (
+          <OverviewPage snapshot={snapshot} control={control} onPatchControl={handlePatchControl} />
+        )}
+        {tab === 'display' && (
+          <DisplayPage
+            control={control}
+            status={status}
+            onPatchControl={handlePatchControl}
+            onOverlayChange={handleOverlayChange}
+            onUpdateHotkeys={handleUpdateHotkeys}
+          />
+        )}
+        {tab === 'units' && (
+          <UnitsPage control={control} catalog={unitCatalog} onPatchControl={handlePatchControl} />
+        )}
+        {tab === 'supers' && (
+          <SupersPage control={control} catalog={superCatalog} onPatchControl={handlePatchControl} />
+        )}
+        {tab === 'system' && <SystemPage />}
+      </ConsoleShell>
+
+      {toast && (
+        <div className="fixed bottom-5 right-5 z-50 rounded-lg border border-sky-500/40 bg-white/95 px-4 py-2 text-xs font-medium text-sky-700 shadow-lg backdrop-blur-xs dark:border-sky-500/50 dark:bg-slate-900/95 dark:text-sky-200 dark:shadow-xl">
+          {toast}
+        </div>
+      )}
+    </>
+  );
+};

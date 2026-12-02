@@ -1,0 +1,10 @@
+{
+  "name": "@mo-hud/console",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

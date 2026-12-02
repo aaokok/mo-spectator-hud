@@ -1,0 +1,16 @@
+<Window x:Class="MoHud.Desktop.Windows.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="MO HUD Overlay"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        Topmost="True">
+    <Grid Background="Transparent">
+        <wv2:WebView2 x:Name="WebView" DefaultBackgroundColor="Transparent" />
+    </Grid>
+</Window>

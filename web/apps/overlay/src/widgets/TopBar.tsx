@@ -1,0 +1,444 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { formatDuration, type ControlState, type MatchViewModel, type PlayerView } from '@mo-hud/shared';
+
+export type HudThemeVariant = 'wing' | 'floating' | 'classic';
+
+interface TopBarProps {
+  model: MatchViewModel;
+  control: ControlState;
+  variant: HudThemeVariant;
+  leftPx: number;
+  topPx: number;
+  widthPx: number;
+}
+
+/** 轻量资金平滑插值组件（240ms 柔和滚动，零布局抖动） */
+const SmoothCash: React.FC<{ value: number }> = ({ value }) => {
+  const target = Math.round(value);
+  const [shown, setShown] = useState(target);
+  const curRef = useRef(target);
+
+  useEffect(() => {
+    let raf = 0;
+    const step = () => {
+      const diff = target - curRef.current;
+      if (Math.abs(diff) <= 2) {
+        curRef.current = target;
+        setShown(target);
+        return;
+      }
+      curRef.current += diff * 0.28;
+      setShown(Math.round(curRef.current));
+      raf = requestAnimationFrame(step);
+    };
+    if (curRef.current !== target) {
+      raf = requestAnimationFrame(step);
+    }
+    return () => cancelAnimationFrame(raf);
+  }, [target]);
+
+  return <span>${shown.toLocaleString('en-US')}</span>;
+};
+
+/* ============================================================
+   方案 A：现代赛事极简翼形（清晰半透 + 选手专属底色条 + 中央不上色）
+   ============================================================ */
+const WingPlayerChip: React.FC<{
+  player: PlayerView;
+  align: 'left' | 'right';
+  compact: boolean;
+  tight: boolean;
+}> = ({ player, align, compact, tight }) => {
+  const isRight = align === 'right';
+  const lowPower = player.lowPower;
+
+  return (
+    <div
+      className={`relative flex flex-1 items-center min-w-0 overflow-hidden ${
+        compact ? 'px-3 gap-2' : 'px-5 gap-3'
+      } ${isRight ? 'flex-row-reverse text-right border-l border-white/12' : 'flex-row text-left border-r border-white/12'} ${
+        player.defeated ? 'opacity-45 grayscale' : ''
+      }`}
+      style={{ borderBottom: `3px solid ${player.colorHex}` }}
+      title={`${player.displayName} · ${player.factionCn}`}
+    >
+      {/* 极轻选手色底晕（保持清晰半透，不遮挡底下路过的单位） */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.20]"
+        style={{ background: `linear-gradient(180deg, transparent 0%, ${player.colorHex} 100%)` }}
+      />
+
+      {!tight &&
+        (player.flagUrl ? (
+          <img
+            src={player.flagUrl}
+            alt={player.factionCn}
+            className={`relative z-10 block shrink-0 rounded-[2px] pixelated drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] ${
+              compact ? 'w-[38px] h-[20px]' : 'w-[50px] h-[26px]'
+            }`}
+          />
+        ) : (
+          <div className={`relative z-10 shrink-0 rounded-xs bg-slate-800/70 ${compact ? 'w-[38px] h-[20px]' : 'w-[50px] h-[26px]'}`} />
+        ))}
+
+      <div className={`relative z-10 flex flex-col gap-1 min-w-0 ${isRight ? 'items-end' : 'items-start'}`}>
+        <div
+          className={`max-w-full truncate font-extrabold text-white leading-[1.1] tracking-wide drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] ${
+            tight ? 'text-[13px]' : compact ? 'text-[14px]' : 'text-[17px]'
+          }`}
+        >
+          {player.displayName}
+        </div>
+        <div className={`flex items-center gap-1.5 whitespace-nowrap ${isRight ? 'flex-row-reverse' : 'flex-row'}`}>
+          <span
+            className={`inline-flex items-center gap-1 rounded-[5px] border font-mono font-bold tracking-tight ${
+              compact ? 'text-[12px] leading-[16px] px-1.5 py-[1px]' : 'text-[13px] leading-[17px] px-2 py-[1px]'
+            } ${
+              lowPower
+                ? 'border-rose-300/85 bg-rose-700/75 text-white'
+                : 'border-white/20 bg-black/50 text-slate-100'
+            }`}
+          >
+            <span className={`text-[11px] leading-none ${lowPower ? 'text-rose-200' : 'text-amber-300'}`}>⚡︎</span>
+            <span>
+              {player.powerUsed}/{player.powerCap}
+            </span>
+          </span>
+          <span
+            className={`inline-flex items-center gap-1 rounded-[5px] border border-white/20 bg-black/50 font-mono font-bold tracking-tight text-slate-100 ${
+              compact ? 'text-[12px] leading-[16px] px-1.5 py-[1px]' : 'text-[13px] leading-[17px] px-2 py-[1px]'
+            }`}
+          >
+            <span className="text-[10px] leading-none text-emerald-400">●</span>
+            <SmoothCash value={player.cash} />
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================
+   方案 C：轻透清晰悬浮（三段式镂空顶栏，视野遮挡最低）
+   ============================================================ */
+const FloatingPlayerIsland: React.FC<{
+  player: PlayerView;
+  align: 'left' | 'right';
+  compact: boolean;
+}> = ({ player, align, compact }) => {
+  const isRight = align === 'right';
+  const lowPower = player.lowPower;
+
+  return (
+    <div
+      data-hud-panel="1"
+      className={`relative flex items-center h-[58px] rounded-[10px] border border-white/24 bg-[#080c12]/[0.54] backdrop-blur-[2px] shadow-[0_6px_18px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.12)] overflow-hidden ${
+        compact ? 'px-2.5 gap-2 max-w-[260px]' : 'px-3.5 gap-2.5 min-w-[236px]'
+      } ${isRight ? 'flex-row-reverse text-right' : 'flex-row text-left'} ${player.defeated ? 'opacity-45 grayscale' : ''}`}
+      style={isRight ? { borderRightWidth: 3, borderRightColor: player.colorHex } : { borderLeftWidth: 3, borderLeftColor: player.colorHex }}
+      title={`${player.displayName} · ${player.factionCn}`}
+    >
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.16]"
+        style={{ background: `linear-gradient(180deg, transparent 0%, ${player.colorHex} 100%)` }}
+      />
+
+      {player.flagUrl && (
+        <img
+          src={player.flagUrl}
+          alt={player.factionCn}
+          className={`relative z-10 block shrink-0 rounded-[2px] pixelated drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] ${
+            compact ? 'w-[34px] h-[18px]' : 'w-[42px] h-[22px]'
+          }`}
+        />
+      )}
+
+      <div className={`relative z-10 flex flex-col gap-[3px] min-w-0 ${isRight ? 'items-end' : 'items-start'}`}>
+        <div className="max-w-full truncate text-[15px] font-extrabold leading-[1.1] text-white drop-shadow-[0_1px_3px_#000]">
+          {player.displayName}
+        </div>
+        <div className={`flex items-center gap-1.5 whitespace-nowrap ${isRight ? 'flex-row-reverse' : 'flex-row'}`}>
+          <span
+            className={`inline-flex items-center gap-1 rounded-[4px] px-1.5 py-[1px] font-mono text-[12px] font-bold leading-[15px] ${
+              lowPower ? 'border border-rose-300/85 bg-rose-700/80 text-white' : 'bg-black/48 text-slate-100'
+            }`}
+          >
+            <span className={`text-[10px] leading-none ${lowPower ? 'text-rose-200' : 'text-amber-300'}`}>⚡︎</span>
+            <span>
+              {player.powerUsed}/{player.powerCap}
+            </span>
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-[4px] bg-black/48 px-1.5 py-[1px] font-mono text-[12px] font-bold leading-[15px] text-slate-100">
+            <span className="text-[9px] leading-none text-emerald-400">●</span>
+            <SmoothCash value={player.cash} />
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================
+   经典通栏版（同步升级清晰半透，保留原 88px 结构）
+   ============================================================ */
+const ClassicPlayerChip: React.FC<{
+  player: PlayerView;
+  align: 'left' | 'right';
+  density: 'roomy' | 'normal' | 'dense' | 'tight';
+}> = ({ player, align, density }) => {
+  const isRight = align === 'right';
+  const lowPower = player.lowPower;
+
+  const flagSize =
+    density === 'roomy' ? 'w-[56px] h-[29px]' : density === 'dense' ? 'w-[38px] h-[20px]' : 'w-[48px] h-[25px]';
+  const nameSize =
+    density === 'roomy' ? 'text-[19px]' : density === 'dense' ? 'text-[14px]' : density === 'tight' ? 'text-[13px]' : 'text-[17px]';
+  const boxSize =
+    density === 'roomy'
+      ? 'text-[16px] leading-[22px] px-[9px]'
+      : density === 'dense'
+        ? 'text-[12px] leading-[17px] px-[5px]'
+        : density === 'tight'
+          ? 'text-[11px] leading-[15px] px-[4px]'
+          : 'text-[15px] leading-[20px] px-[8px]';
+  const chipPad =
+    density === 'roomy'
+      ? 'flex-none px-5 py-2 gap-3'
+      : density === 'dense'
+        ? 'flex-1 px-2.5 py-1.5 gap-2'
+        : density === 'tight'
+          ? 'flex-1 px-2 py-1 gap-1.5'
+          : 'flex-1 px-3.5 py-1.5 gap-2.5';
+
+  return (
+    <div
+      className={`relative flex items-center min-w-0 overflow-hidden ${chipPad} ${
+        isRight ? 'flex-row-reverse text-right border-l border-white/12' : 'flex-row text-left border-r border-white/12'
+      } ${player.defeated ? 'opacity-45 grayscale' : ''}`}
+      title={`${player.displayName} · ${player.factionCn}`}
+    >
+      <div
+        className="absolute inset-0 pointer-events-none opacity-30"
+        style={{ background: `linear-gradient(180deg, transparent 0%, ${player.colorHex} 100%)` }}
+      />
+
+      {density !== 'tight' &&
+        (player.flagUrl ? (
+          <img
+            src={player.flagUrl}
+            alt={player.factionCn}
+            className={`relative z-10 block shrink-0 pixelated drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)] ${flagSize}`}
+          />
+        ) : (
+          <div className={`relative z-10 shrink-0 rounded-xs bg-slate-800/75 ${flagSize}`} />
+        ))}
+
+      <div className={`relative z-10 flex flex-col gap-1 min-w-0 ${isRight ? 'items-end' : 'items-start'}`}>
+        <div className={`max-w-full truncate font-bold text-white leading-[1.15] tracking-wide drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] ${nameSize}`}>
+          {player.displayName}
+        </div>
+        <div className={`flex flex-col gap-0.5 whitespace-nowrap ${isRight ? 'items-end' : 'items-start'}`}>
+          <span
+            className={`inline-flex items-center gap-1.5 rounded border font-mono font-bold tracking-tight ${boxSize} ${
+              lowPower ? 'border-rose-300/90 bg-rose-700/72 text-white' : 'border-white/20 bg-black/50 text-slate-100'
+            }`}
+          >
+            <span className={`text-[12px] leading-none ${lowPower ? 'text-rose-200' : 'text-amber-300'}`}>⚡︎</span>
+            <span>
+              {player.powerUsed}/{player.powerCap}
+            </span>
+          </span>
+          <span
+            className={`inline-flex items-center gap-1.5 rounded border border-white/20 bg-black/50 font-mono font-bold tracking-tight text-slate-100 ${boxSize}`}
+          >
+            <span className="text-[11px] leading-none text-emerald-400">●</span>
+            <SmoothCash value={player.cash} />
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const TopBar: React.FC<TopBarProps> = ({ model, control, variant, leftPx, topPx, widthPx }) => {
+  const perTeam = Math.max(1, model.perTeam);
+  const modePill = control.mode_label.trim() || `${perTeam}V${perTeam}`;
+  const titleText = control.match_name.trim() || model.mapName;
+
+  /* ---------- 方案 A：现代赛事极简翼形（居中悬浮 + 清晰半透 + 选手专属底色条 + 中央不上色） ---------- */
+  if (variant === 'wing') {
+    const compact = perTeam >= 2;
+    const desiredW = perTeam <= 1 ? 1020 : perTeam === 2 ? 1360 : widthPx;
+    const shellW = Math.min(widthPx, desiredW);
+    const perPlayerW = (shellW - 260) / 2 / perTeam;
+    const tight = perPlayerW < 155;
+
+    return (
+      <div
+        className="absolute flex justify-center pointer-events-none"
+        style={{ left: leftPx, top: topPx + 6, width: widthPx }}
+      >
+        <header
+          data-hud-panel="1"
+          className="relative flex items-stretch h-[76px] bg-[#090d14]/[0.56] backdrop-blur-[2px] border border-white/18 rounded-b-[14px] shadow-[0_10px_26px_rgba(0,0,0,0.42)] overflow-hidden pointer-events-none"
+          style={{
+            width: shellW,
+            clipPath: 'polygon(0 0, 100% 0, calc(100% - 16px) 100%, 16px 100%)'
+          }}
+        >
+          {/* 左侧 A 队（每位选手自带底部 3px 专属色条） */}
+          <div className="flex flex-1 min-w-0 justify-start">
+            {model.teams[0].players.map(p => (
+              <WingPlayerChip key={`${p.index}:${p.country}`} player={p} align="left" compact={compact} tight={tight} />
+            ))}
+          </div>
+
+          {/* 中央比分舱（底部干净不上色） */}
+          <div
+            className={`flex flex-none items-center gap-3.5 px-5 bg-gradient-to-b from-[#04070c]/[0.68] to-[#0a0f18]/[0.56] border-x border-white/14 ${
+              control.show_score ? '' : 'invisible'
+            }`}
+          >
+            <span className="min-w-[30px] text-center font-mono text-[28px] font-extrabold leading-none text-[#ffd166] drop-shadow-[0_0_10px_rgba(255,209,102,0.38)]">
+              {control.score_l}
+            </span>
+            <div className="flex flex-col items-center gap-1 max-w-[190px]">
+              <div className="max-w-[190px] truncate text-[13.5px] font-bold tracking-wide text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                {titleText}
+              </div>
+              <div className="flex items-center gap-2 whitespace-nowrap">
+                <span className="px-2 py-[1px] rounded-full border border-white/65 font-mono text-[11px] font-bold leading-[15px] tracking-wider text-white">
+                  {modePill}
+                </span>
+                <span className="font-mono text-[13px] font-bold leading-none tracking-wider text-[#bae6fd]">
+                  {formatDuration(model.elapsedSec)}
+                </span>
+                {model.paused && (
+                  <span className="px-1.5 py-0.5 rounded bg-amber-400/25 text-[10px] font-bold text-amber-200">暂停</span>
+                )}
+              </div>
+            </div>
+            <span className="min-w-[30px] text-center font-mono text-[28px] font-extrabold leading-none text-[#ffd166] drop-shadow-[0_0_10px_rgba(255,209,102,0.38)]">
+              {control.score_r}
+            </span>
+          </div>
+
+          {/* 右侧 B 队 */}
+          <div className="flex flex-1 min-w-0 justify-end">
+            {model.teams[1].players.map(p => (
+              <WingPlayerChip key={`${p.index}:${p.country}`} player={p} align="right" compact={compact} tight={tight} />
+            ))}
+          </div>
+        </header>
+      </div>
+    );
+  }
+
+  /* ---------- 方案 C：轻透清晰悬浮（三段式悬浮，中间镂空透地图） ---------- */
+  if (variant === 'floating') {
+    const compact = perTeam >= 2;
+    return (
+      <div
+        className="absolute flex items-start justify-center gap-3.5 px-3 pointer-events-none"
+        style={{ left: leftPx, top: topPx + 8, width: widthPx }}
+      >
+        <div className="flex items-center gap-2 min-w-0">
+          {model.teams[0].players.map(p => (
+            <FloatingPlayerIsland key={`${p.index}:${p.country}`} player={p} align="left" compact={compact} />
+          ))}
+        </div>
+
+        <div
+          data-hud-panel="1"
+          className={`flex flex-none items-center gap-3 h-[58px] px-4 rounded-full border border-white/24 bg-[#06090e]/[0.58] backdrop-blur-[2px] shadow-[0_6px_18px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] ${
+            control.show_score ? '' : 'invisible'
+          }`}
+        >
+          <span className="min-w-[24px] text-center font-mono text-[24px] font-extrabold leading-none text-[#ffd166]">
+            {control.score_l}
+          </span>
+          <div className="flex flex-col items-center gap-0.5 max-w-[170px]">
+            <div className="max-w-[170px] truncate text-[12px] font-bold text-slate-50 drop-shadow-[0_1px_2px_#000]">
+              {titleText}
+            </div>
+            <div className="flex items-center gap-1.5 whitespace-nowrap">
+              <span className="px-1.5 py-[1px] rounded-full bg-white/15 font-mono text-[10px] font-bold leading-[13px] text-white">
+                {modePill}
+              </span>
+              <span className="font-mono text-[12.5px] font-bold leading-none text-[#bae6fd]">
+                {formatDuration(model.elapsedSec)}
+              </span>
+              {model.paused && (
+                <span className="px-1 py-0.5 rounded bg-amber-400/25 text-[9px] font-bold text-amber-200">暂停</span>
+              )}
+            </div>
+          </div>
+          <span className="min-w-[24px] text-center font-mono text-[24px] font-extrabold leading-none text-[#ffd166]">
+            {control.score_r}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2 min-w-0">
+          {model.teams[1].players.map(p => (
+            <FloatingPlayerIsland key={`${p.index}:${p.country}`} player={p} align="right" compact={compact} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------- 经典通栏布局（原版备选，升级清晰半透） ---------- */
+  const centerReserve = 290;
+  const perPlayerW = (widthPx - centerReserve) / 2 / perTeam;
+  const density: 'roomy' | 'normal' | 'dense' | 'tight' =
+    perPlayerW < 138 ? 'tight' : perTeam >= 4 ? 'dense' : perTeam <= 2 ? 'roomy' : 'normal';
+
+  return (
+    <header
+      data-hud-panel="1"
+      className="absolute flex items-stretch h-[88px] bg-[#090c10]/[0.62] backdrop-blur-[2px] border-b border-white/18 shadow-[0_8px_24px_rgba(0,0,0,0.45)] overflow-hidden pointer-events-none"
+      style={{ left: leftPx, top: topPx, width: widthPx }}
+    >
+      <div className="flex flex-1 min-w-0 justify-start">
+        {model.teams[0].players.map(p => (
+          <ClassicPlayerChip key={`${p.index}:${p.country}`} player={p} align="left" density={density} />
+        ))}
+      </div>
+
+      <div
+        className={`flex flex-none items-center gap-4 px-5 bg-gradient-to-b from-[#06080b]/[0.72] to-[#06080b]/[0.58] border-x border-white/14 ${
+          control.show_score ? '' : 'invisible'
+        }`}
+      >
+        <span className="min-w-[34px] text-center font-mono text-[30px] font-bold leading-none text-[#ffd166] drop-shadow-[0_0_12px_rgba(255,209,102,0.38)]">
+          {control.score_l}
+        </span>
+        <div className="flex flex-col items-center gap-1.5 max-w-[200px]">
+          <div className="max-w-[200px] truncate text-[15px] font-bold tracking-wide text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+            {titleText}
+          </div>
+          <div className="flex items-center gap-2 whitespace-nowrap">
+            <span className="px-2.5 py-[1px] rounded-full border-[1.5px] border-white/75 font-mono text-[12px] font-bold leading-[17px] tracking-wider text-white">
+              {modePill}
+            </span>
+            <span className="font-mono text-[14px] font-bold leading-none tracking-wider text-[#cfe0ef]">
+              {formatDuration(model.elapsedSec)}
+            </span>
+            {model.paused && (
+              <span className="px-1.5 py-0.5 rounded bg-amber-400/20 text-[10px] font-bold text-amber-300">暂停</span>
+            )}
+          </div>
+        </div>
+        <span className="min-w-[34px] text-center font-mono text-[30px] font-bold leading-none text-[#ffd166] drop-shadow-[0_0_12px_rgba(255,209,102,0.38)]">
+          {control.score_r}
+        </span>
+      </div>
+
+      <div className="flex flex-1 min-w-0 justify-end">
+        {model.teams[1].players.map(p => (
+          <ClassicPlayerChip key={`${p.index}:${p.country}`} player={p} align="right" density={density} />
+        ))}
+      </div>
+    </header>
+  );
+};
