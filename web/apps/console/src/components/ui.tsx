@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 export const SectionCard: React.FC<{
   title: string;
@@ -24,36 +24,48 @@ export const SwitchRow: React.FC<{
   checked: boolean;
   onChange: (next: boolean) => void;
   badge?: string;
-}> = ({ label, description, checked, onChange, badge }) => (
-  <div className="flex items-center justify-between gap-4 border-t border-slate-100 py-2.5 first:border-t-0 first:pt-0 dark:border-slate-800/80">
-    <div className="min-w-0">
-      <div className="flex items-center gap-2">
-        <span className="text-sm font-medium text-slate-800 dark:text-slate-100">{label}</span>
-        {badge && (
-          <span className="rounded bg-sky-50 px-1.5 py-0.5 text-[10px] font-medium text-sky-700 border border-sky-200/80 dark:border-transparent dark:bg-slate-800 dark:text-sky-300">
-            {badge}
+}> = ({ label, description, checked, onChange, badge }) => {
+  const id = useId();
+  const labelId = `${id}-label`;
+  const descId = `${id}-desc`;
+
+  return (
+    <div className="flex items-center justify-between gap-4 border-t border-slate-100 py-2.5 first:border-t-0 first:pt-0 dark:border-slate-800/80">
+      <div className="min-w-0">
+        <div className="flex items-center gap-2">
+          <span id={labelId} className="text-sm font-medium text-slate-800 dark:text-slate-100">
+            {label}
           </span>
-        )}
+          {badge && (
+            <span className="rounded bg-sky-50 px-1.5 py-0.5 text-[10px] font-medium text-sky-700 border border-sky-200/80 dark:border-transparent dark:bg-slate-800 dark:text-sky-300">
+              {badge}
+            </span>
+          )}
+        </div>
+        <p id={descId} className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          {description}
+        </p>
       </div>
-      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{description}</p>
-    </div>
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
-        checked ? 'bg-sky-600 dark:bg-sky-500' : 'bg-slate-300 dark:bg-slate-700'
-      }`}
-    >
-      <span
-        className={`inline-block h-4 w-4 rounded-full bg-white shadow transition-transform ${
-          checked ? 'translate-x-6' : 'translate-x-1'
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        aria-labelledby={labelId}
+        aria-describedby={descId}
+        onClick={() => onChange(!checked)}
+        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${
+          checked ? 'bg-sky-600 dark:bg-sky-500' : 'bg-slate-300 dark:bg-slate-700'
         }`}
-      />
-    </button>
-  </div>
-);
+      >
+        <span
+          className={`inline-block h-4 w-4 rounded-full bg-white shadow transition-transform ${
+            checked ? 'translate-x-6' : 'translate-x-1'
+          }`}
+        />
+      </button>
+    </div>
+  );
+};
 
 export const StatusPill: React.FC<{
   tone: 'ok' | 'warn' | 'error' | 'info';

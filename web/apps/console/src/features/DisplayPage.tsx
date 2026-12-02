@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { HUD_LAYOUT_OPTIONS, type AppStatus, type ControlState, type HotkeyConfig } from '@mo-hud/shared';
 import { SectionCard, SwitchRow } from '../components/ui';
 
@@ -17,19 +17,27 @@ export const DisplayPage: React.FC<DisplayPageProps> = ({
   onOverlayChange,
   onUpdateHotkeys
 }) => {
+  const matchNameId = useId();
+  const modeLabelId = useId();
+  const toggleVisibleId = useId();
+  const toggleTopmostId = useId();
+
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <div className="space-y-4">
         <SectionCard title="赛事标题与局分" subtitle="修改后立即经 SSE 同步至桌面浮层与 OBS">
           <div className="space-y-3">
             <div>
-              <label className="mb-1 block text-xs text-slate-500 dark:text-slate-400">赛事 / 场次标题</label>
+              <label htmlFor={matchNameId} className="mb-1 block text-xs text-slate-500 dark:text-slate-400">
+                赛事 / 场次标题
+              </label>
               <input
+                id={matchNameId}
                 type="text"
                 value={control.match_name}
                 onChange={e => onPatchControl({ match_name: e.target.value })}
                 placeholder="例如：MO 3.3.6 冬季杯 · BO5"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-sky-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
             </div>
 
@@ -39,6 +47,7 @@ export const DisplayPage: React.FC<DisplayPageProps> = ({
                 <div className="mt-2 flex items-center gap-2">
                   <button
                     type="button"
+                    aria-label="减少左队比分"
                     onClick={() => onPatchControl({ score_l: Math.max(0, control.score_l - 1) })}
                     className="h-8 w-8 rounded border border-slate-300 bg-white font-bold text-slate-700 hover:bg-slate-100 cursor-pointer dark:border-transparent dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
                   >
@@ -49,6 +58,7 @@ export const DisplayPage: React.FC<DisplayPageProps> = ({
                   </span>
                   <button
                     type="button"
+                    aria-label="增加左队比分"
                     onClick={() => onPatchControl({ score_l: Math.min(99, control.score_l + 1) })}
                     className="h-8 w-8 rounded bg-sky-600 font-bold text-white hover:bg-sky-500 cursor-pointer dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
                   >
@@ -62,6 +72,7 @@ export const DisplayPage: React.FC<DisplayPageProps> = ({
                 <div className="mt-2 flex items-center gap-2">
                   <button
                     type="button"
+                    aria-label="减少右队比分"
                     onClick={() => onPatchControl({ score_r: Math.max(0, control.score_r - 1) })}
                     className="h-8 w-8 rounded border border-slate-300 bg-white font-bold text-slate-700 hover:bg-slate-100 cursor-pointer dark:border-transparent dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
                   >
@@ -72,6 +83,7 @@ export const DisplayPage: React.FC<DisplayPageProps> = ({
                   </span>
                   <button
                     type="button"
+                    aria-label="增加右队比分"
                     onClick={() => onPatchControl({ score_r: Math.min(99, control.score_r + 1) })}
                     className="h-8 w-8 rounded bg-rose-600 font-bold text-white hover:bg-rose-500 cursor-pointer dark:bg-rose-500 dark:text-slate-950 dark:hover:bg-rose-400"
                   >
@@ -82,15 +94,16 @@ export const DisplayPage: React.FC<DisplayPageProps> = ({
             </div>
 
             <div>
-              <label className="mb-1 block text-xs text-slate-500 dark:text-slate-400">
+              <label htmlFor={modeLabelId} className="mb-1 block text-xs text-slate-500 dark:text-slate-400">
                 自定义模式标签（留空则自动识别 LAN/遭遇战）
               </label>
               <input
+                id={modeLabelId}
                 type="text"
                 value={control.mode_label}
                 onChange={e => onPatchControl({ mode_label: e.target.value })}
                 placeholder="留空自动"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-sky-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
             </div>
           </div>
@@ -119,7 +132,7 @@ export const DisplayPage: React.FC<DisplayPageProps> = ({
                 if (next === 'custom-reserved') return;
                 onPatchControl({ layout_id: next });
               }}
-              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 outline-none focus:border-sky-500 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 focus:border-sky-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-500 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
             >
               {HUD_LAYOUT_OPTIONS.map(opt => (
                 <option key={opt.id} value={opt.id} disabled={Boolean(opt.reserved)}>
@@ -203,21 +216,33 @@ export const DisplayPage: React.FC<DisplayPageProps> = ({
           />
           <div className="mt-3 grid grid-cols-2 gap-3 text-xs">
             <div>
-              <label className="mb-1 block text-slate-500 dark:text-slate-400">显示/隐藏浮层</label>
+              <label htmlFor={toggleVisibleId} className="mb-1 block text-slate-500 dark:text-slate-400">
+                显示/隐藏浮层
+              </label>
               <input
+                id={toggleVisibleId}
                 type="text"
                 defaultValue={status?.hotkeys?.toggle_visible ?? 'Ctrl+Alt+H'}
                 onBlur={e => onUpdateHotkeys({ toggle_visible: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-slate-800 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                spellCheck={false}
+                autoCorrect="off"
+                autoCapitalize="none"
+                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-slate-800 focus:border-sky-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
               />
             </div>
             <div>
-              <label className="mb-1 block text-slate-500 dark:text-slate-400">切换置顶状态</label>
+              <label htmlFor={toggleTopmostId} className="mb-1 block text-slate-500 dark:text-slate-400">
+                切换置顶状态
+              </label>
               <input
+                id={toggleTopmostId}
                 type="text"
                 defaultValue={status?.hotkeys?.toggle_topmost ?? 'Ctrl+Alt+T'}
                 onBlur={e => onUpdateHotkeys({ toggle_topmost: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-slate-800 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                spellCheck={false}
+                autoCorrect="off"
+                autoCapitalize="none"
+                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-slate-800 focus:border-sky-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
               />
             </div>
           </div>

@@ -263,8 +263,18 @@ const QueueSlot: React.FC<{
               {tail + 1}
             </span>
           )}
-          <span className="absolute inset-x-0 bottom-0 h-[3px] bg-black/75">
-            <i className={`block h-full bg-[#7ee787] ${stalled ? 'fx-q-stalled' : ''}`} style={{ width: `${pct}%` }} />
+          <span className="absolute inset-x-0 bottom-0 h-[3px] overflow-hidden bg-black/75">
+            {stalled ? (
+              <i
+                className="block h-full w-full fx-q-stalled transition-[clip-path] duration-300"
+                style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}
+              />
+            ) : (
+              <i
+                className="block h-full w-full origin-left bg-[#7ee787] transition-transform duration-300"
+                style={{ transform: `scaleX(${pct / 100})` }}
+              />
+            )}
           </span>
         </div>
       );
@@ -319,13 +329,18 @@ const QueueSlot: React.FC<{
           </span>
         ) : null}
 
-        <span className="absolute inset-x-0 bottom-0 h-[3px] bg-black/75">
-          <i
-            className={`block h-full bg-[#7ee787] shadow-[0_0_6px_rgba(126,231,135,0.5)] transition-[width] duration-300 ${
-              stalled ? 'fx-q-stalled' : ''
-            }`}
-            style={{ width: `${pct}%` }}
-          />
+        <span className="absolute inset-x-0 bottom-0 h-[3px] overflow-hidden bg-black/75">
+          {stalled ? (
+            <i
+              className="block h-full w-full fx-q-stalled transition-[clip-path] duration-300"
+              style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}
+            />
+          ) : (
+            <i
+              className="block h-full w-full origin-left bg-[#7ee787] shadow-[0_0_6px_rgba(126,231,135,0.5)] transition-transform duration-300"
+              style={{ transform: `scaleX(${pct / 100})` }}
+            />
+          )}
         </span>
       </div>
     );

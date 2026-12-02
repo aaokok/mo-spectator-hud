@@ -23,14 +23,13 @@
   pointer-events: none;
   background: linear-gradient(120deg, transparent 32%, rgba(250, 224, 150, 0.18) 50%, transparent 68%);
   transform: translateX(-140%);
-  animation: fx-sheen 6.5s ease-in-out infinite;
 }
 
 /* 英雄阵亡快速残影（0.75s 干脆收起，不长时间停留、零播报） */
 .fx-hero-ko {
   border-color: rgba(248, 113, 113, 0.85) !important;
   box-shadow: 0 0 8px rgba(248, 113, 113, 0.45) !important;
-  animation: fx-hero-ko 0.75s ease-out forwards;
+  opacity: 0.55;
 }
 .fx-hero-ko > img:first-child {
   filter: grayscale(1) brightness(0.58) contrast(1.15);
@@ -83,30 +82,57 @@
   box-shadow: 0 0 6px rgba(168, 85, 247, 0.22);
 }
 
-/* 仅右下角数字有极克制的增减微动效，单位图标本体保持静止 */
-.fx-cnt-inc {
-  animation: fx-cnt-inc 0.52s ease-out;
-}
-.fx-cnt-dec {
-  animation: fx-cnt-dec 0.52s ease-out;
+/* 低电/暂停斜纹琥珀进度条（伪元素 transform 平移，保持 GPU 合成且不触发每帧重绘） */
+.fx-q-stalled {
+  position: relative;
+  overflow: hidden;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
-/* 建造完工轻盈微光 */
-.fx-q-finish::after {
+.fx-q-stalled::before {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: 8;
-  pointer-events: none;
-  background: linear-gradient(125deg, transparent 18%, rgba(167, 243, 208, 0.78) 50%, transparent 82%);
-  animation: fx-finish-sweep 0.66s ease-out forwards;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: -17px;
+  background: repeating-linear-gradient(-45deg, #f59e0b 0 6px, #92400e 6px 12px);
 }
 
-/* 低电/暂停斜纹琥珀进度条 */
-.fx-q-stalled {
-  background: repeating-linear-gradient(-45deg, #f59e0b 0 6px, #92400e 6px 12px) !important;
-  background-size: 17px 17px !important;
-  animation: fx-stripe-move 0.75s linear infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .fx-hero-aura::after {
+    animation: fx-sheen 6.5s ease-in-out infinite;
+  }
+
+  .fx-hero-ko {
+    opacity: 1;
+    animation: fx-hero-ko 0.75s ease-out forwards;
+  }
+
+  /* 仅右下角数字有极克制的增减微动效，单位图标本体保持静止 */
+  .fx-cnt-inc {
+    animation: fx-cnt-inc 0.52s ease-out;
+  }
+
+  .fx-cnt-dec {
+    animation: fx-cnt-dec 0.52s ease-out;
+  }
+
+  /* 建造完工轻盈微光 */
+  .fx-q-finish::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    pointer-events: none;
+    background: linear-gradient(125deg, transparent 18%, rgba(167, 243, 208, 0.78) 50%, transparent 82%);
+    animation: fx-finish-sweep 0.66s ease-out forwards;
+  }
+
+  .fx-q-stalled::before {
+    animation: fx-stripe-move 0.75s linear infinite;
+  }
 }
 
 @keyframes fx-sheen {
@@ -159,17 +185,6 @@
 }
 
 @keyframes fx-stripe-move {
-  0% { background-position: 0 0; }
-  100% { background-position: 17px 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fx-hero-aura::after,
-  .fx-hero-ko,
-  .fx-cnt-inc,
-  .fx-cnt-dec,
-  .fx-q-finish::after,
-  .fx-q-stalled {
-    animation: none !important;
-  }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(17px); }
 }

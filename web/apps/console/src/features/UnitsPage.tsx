@@ -184,21 +184,30 @@ export const UnitsPage: React.FC<UnitsPageProps> = ({ control, catalog, onPatchC
   const selPinRank = activeSelectedId ? pinnedMap.get(activeSelectedId) : undefined;
 
   const selectClass =
-    'rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200';
+    'rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-sky-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200';
+
+  let renderedRowCount = 0;
 
   return (
     <div className="flex h-[calc(100vh-118px)] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900/75">
       {/* 顶部工具栏：搜索 + 筛选 + 计数口径 + 恢复默认 */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+      <search
+        aria-label="单位筛选"
+        className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-950/60"
+      >
         <input
-          type="text"
+          type="search"
+          aria-label="搜索单位 ID"
           value={query}
           onChange={e => setQuery(e.target.value)}
           placeholder="搜索单位 ID（如 APOC / TANY / LIBRA）"
-          className="min-w-[160px] flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+          spellCheck={false}
+          autoCorrect="off"
+          autoCapitalize="none"
+          className="min-w-[160px] flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-sky-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
         />
 
-        <select value={sideFilter} onChange={e => setSideFilter(e.target.value)} className={selectClass}>
+        <select aria-label="按阵营筛选" value={sideFilter} onChange={e => setSideFilter(e.target.value)} className={selectClass}>
           <option value="">阵营：全部</option>
           {SIDE_ORDER.map(k => (
             <option key={k} value={k}>
@@ -207,7 +216,7 @@ export const UnitsPage: React.FC<UnitsPageProps> = ({ control, catalog, onPatchC
           ))}
         </select>
 
-        <select value={clsFilter} onChange={e => setClsFilter(e.target.value)} className={selectClass}>
+        <select aria-label="按形态筛选" value={clsFilter} onChange={e => setClsFilter(e.target.value)} className={selectClass}>
           <option value="">形态：全部</option>
           {CLASS_ORDER.map(k => (
             <option key={k} value={k}>
@@ -217,6 +226,7 @@ export const UnitsPage: React.FC<UnitsPageProps> = ({ control, catalog, onPatchC
         </select>
 
         <select
+          aria-label="按状态筛选"
           value={stateFilter}
           onChange={e => setStateFilter(e.target.value as typeof stateFilter)}
           className={selectClass}
@@ -229,6 +239,7 @@ export const UnitsPage: React.FC<UnitsPageProps> = ({ control, catalog, onPatchC
         </select>
 
         <select
+          aria-label="隐藏单位计数口径"
           value={control.hidden_count_mode}
           onChange={e =>
             onPatchControl(
@@ -256,7 +267,7 @@ export const UnitsPage: React.FC<UnitsPageProps> = ({ control, catalog, onPatchC
             恢复默认
           </button>
         </div>
-      </div>
+      </search>
 
       {/* 批量分类隐藏条（红色横线 = 整类已在浮层隐藏） */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-slate-200 bg-slate-50/60 px-3.5 py-2 text-[11px] dark:border-slate-800 dark:bg-slate-950/35">
@@ -270,6 +281,7 @@ export const UnitsPage: React.FC<UnitsPageProps> = ({ control, catalog, onPatchC
                 <button
                   key={code}
                   type="button"
+                  aria-pressed={off}
                   onClick={() => toggleHideTag(code, label)}
                   title={off ? `点击恢复显示全部「${label}」` : `点击在浮层中批量隐藏全部「${label}」`}
                   className={`rounded-full border px-2.5 py-0.5 transition-colors cursor-pointer ${
@@ -309,12 +321,15 @@ export const UnitsPage: React.FC<UnitsPageProps> = ({ control, catalog, onPatchC
                     const isClone = Boolean(CLONE_UNITS[id]) || cat.tags.includes('clone');
                     const icon = resolveUnitIconUrl(id, catalog, { overrides: control.unit_icon_overrides });
                     const selected = id === activeSelectedId;
+                    const belowFold = renderedRowCount++ >= 16;
 
                     return (
                       <div
                         key={id}
                         onClick={() => setSelectedId(id)}
                         className={`flex items-center gap-2.5 rounded-lg border px-2 py-1.5 transition-colors cursor-pointer ${
+                          belowFold ? 'deferred-list-row ' : ''
+                        }${
                           selected
                             ? 'border-sky-400 bg-sky-50/90 dark:border-sky-500/50 dark:bg-sky-500/10'
                             : hid
@@ -322,48 +337,61 @@ export const UnitsPage: React.FC<UnitsPageProps> = ({ control, catalog, onPatchC
                               : 'border-transparent hover:border-slate-200 hover:bg-slate-50 dark:hover:border-slate-700/80 dark:hover:bg-slate-800/40'
                         }`}
                       >
-                        {icon ? (
-                          <img
-                            src={icon}
-                            alt={id}
-                            loading="lazy"
-                            className="h-[34px] w-[42px] shrink-0 rounded-[3px] bg-slate-900 pixelated"
-                          />
-                        ) : (
-                          <div className="grid h-[34px] w-[42px] shrink-0 place-items-center rounded-[3px] bg-slate-200 font-mono text-[9px] text-slate-500 dark:bg-slate-950">
-                            无图
-                          </div>
-                        )}
+                        <button
+                          type="button"
+                          onClick={e => {
+                            e.stopPropagation();
+                            setSelectedId(id);
+                          }}
+                          aria-current={selected ? 'true' : undefined}
+                          className="flex min-w-0 flex-1 items-center gap-2.5 rounded text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                        >
+                          {icon ? (
+                            <img
+                              src={icon}
+                              alt={id}
+                              width={42}
+                              height={34}
+                              decoding="async"
+                              loading={belowFold ? 'lazy' : 'eager'}
+                              className="h-[34px] w-[42px] shrink-0 rounded-[3px] bg-slate-900 pixelated"
+                            />
+                          ) : (
+                            <div className="grid h-[34px] w-[42px] shrink-0 place-items-center rounded-[3px] bg-slate-200 font-mono text-[9px] text-slate-500 dark:bg-slate-950">
+                              无图
+                            </div>
+                          )}
 
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">{id}</span>
-                            {pinRank !== undefined && (
-                              <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
-                                提前 #{pinRank + 1}
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">{id}</span>
+                              {pinRank !== undefined && (
+                                <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                                  提前 #{pinRank + 1}
+                                </span>
+                              )}
+                              {hid && (
+                                <span className="rounded bg-rose-100 px-1.5 py-0.5 text-[10px] text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">
+                                  {tagHid ? '分类隐藏' : '已隐藏'}
+                                </span>
+                              )}
+                              {hasOvr && (
+                                <span className="rounded bg-purple-100 px-1.5 py-0.5 text-[10px] text-purple-700 dark:bg-purple-500/20 dark:text-purple-300">
+                                  已换图
+                                </span>
+                              )}
+                            </div>
+                            <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400">
+                              <span>
+                                {SIDE_CN[cat.side] ?? '通用'} · {CLASS_CN[cat.cls] ?? '未分类'}
                               </span>
-                            )}
-                            {hid && (
-                              <span className="rounded bg-rose-100 px-1.5 py-0.5 text-[10px] text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">
-                                {tagHid ? '分类隐藏' : '已隐藏'}
-                              </span>
-                            )}
-                            {hasOvr && (
-                              <span className="rounded bg-purple-100 px-1.5 py-0.5 text-[10px] text-purple-700 dark:bg-purple-500/20 dark:text-purple-300">
-                                已换图
-                              </span>
-                            )}
+                              {isHero && <span className="font-medium text-amber-600 dark:text-amber-300">· 英雄</span>}
+                              {isOne && <span className="font-medium text-sky-600 dark:text-sky-300">· 限1</span>}
+                              {isSync && <span className="font-medium text-cyan-700 dark:text-cyan-300">· 纳米同步</span>}
+                              {isClone && <span className="font-medium text-indigo-600 dark:text-indigo-300">· 复制体</span>}
+                            </div>
                           </div>
-                          <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400">
-                            <span>
-                              {SIDE_CN[cat.side] ?? '通用'} · {CLASS_CN[cat.cls] ?? '未分类'}
-                            </span>
-                            {isHero && <span className="font-medium text-amber-600 dark:text-amber-300">· 英雄</span>}
-                            {isOne && <span className="font-medium text-sky-600 dark:text-sky-300">· 限1</span>}
-                            {isSync && <span className="font-medium text-cyan-700 dark:text-cyan-300">· 纳米同步</span>}
-                            {isClone && <span className="font-medium text-indigo-600 dark:text-indigo-300">· 复制体</span>}
-                          </div>
-                        </div>
+                        </button>
 
                         {/* 明确的操作按钮：提前 / 换图 / 隐藏 */}
                         <div className="flex shrink-0 items-center gap-1">
@@ -464,6 +492,7 @@ export const UnitsPage: React.FC<UnitsPageProps> = ({ control, catalog, onPatchC
                     <div className="flex gap-1">
                       <button
                         type="button"
+                        aria-label={`上移规则 ${meta.label}`}
                         disabled={idx === 0}
                         onClick={() => moveRuleOrder(idx, -1)}
                         className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[11px] text-slate-700 hover:border-sky-500 disabled:opacity-30 cursor-pointer dark:border-slate-700 dark:bg-transparent dark:text-slate-300"
@@ -472,6 +501,7 @@ export const UnitsPage: React.FC<UnitsPageProps> = ({ control, catalog, onPatchC
                       </button>
                       <button
                         type="button"
+                        aria-label={`下移规则 ${meta.label}`}
                         disabled={idx === ruleOrder.length - 1}
                         onClick={() => moveRuleOrder(idx, 1)}
                         className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[11px] text-slate-700 hover:border-sky-500 disabled:opacity-30 cursor-pointer dark:border-slate-700 dark:bg-transparent dark:text-slate-300"
@@ -517,12 +547,22 @@ export const UnitsPage: React.FC<UnitsPageProps> = ({ control, catalog, onPatchC
                       <span className="w-4 font-mono text-[10px] font-bold text-amber-600 dark:text-amber-300">
                         {idx + 1}
                       </span>
-                      {icon && <img src={icon} alt={id} className="h-[22px] w-[28px] rounded-[2px] bg-slate-900 pixelated" />}
+                      {icon && (
+                        <img
+                          src={icon}
+                          alt={id}
+                          width={28}
+                          height={22}
+                          decoding="async"
+                          className="h-[22px] w-[28px] rounded-[2px] bg-slate-900 pixelated"
+                        />
+                      )}
                       <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-slate-800 dark:text-slate-200">
                         {id}
                       </span>
                       <button
                         type="button"
+                        aria-label={`上移 ${id}`}
                         disabled={idx === 0}
                         onClick={() => movePinned(idx, -1)}
                         className="rounded px-1 text-[11px] text-slate-500 hover:bg-slate-200 hover:text-slate-900 disabled:opacity-25 cursor-pointer dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
@@ -531,6 +571,7 @@ export const UnitsPage: React.FC<UnitsPageProps> = ({ control, catalog, onPatchC
                       </button>
                       <button
                         type="button"
+                        aria-label={`下移 ${id}`}
                         disabled={idx === pinnedList.length - 1}
                         onClick={() => movePinned(idx, 1)}
                         className="rounded px-1 text-[11px] text-slate-500 hover:bg-slate-200 hover:text-slate-900 disabled:opacity-25 cursor-pointer dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
@@ -539,6 +580,7 @@ export const UnitsPage: React.FC<UnitsPageProps> = ({ control, catalog, onPatchC
                       </button>
                       <button
                         type="button"
+                        aria-label={`移除提前单位 ${id}`}
                         onClick={() => removePinned(id)}
                         className="rounded px-1 text-[11px] text-slate-500 hover:bg-rose-100 hover:text-rose-600 cursor-pointer dark:text-slate-400 dark:hover:bg-rose-500/20 dark:hover:text-rose-300"
                       >
@@ -558,7 +600,7 @@ export const UnitsPage: React.FC<UnitsPageProps> = ({ control, catalog, onPatchC
               <div className="mb-2.5 flex items-center gap-3">
                 <div className="grid h-[58px] w-[72px] shrink-0 place-items-center rounded-lg border border-slate-300 bg-slate-900 dark:border-slate-700 dark:bg-slate-950">
                   {selIcon ? (
-                    <img src={selIcon} alt={activeSelectedId} className="h-[48px] w-[60px] pixelated" />
+                    <img src={selIcon} alt={activeSelectedId} width={60} height={48} decoding="async" className="h-[48px] w-[60px] pixelated" />
                   ) : (
                     <span className="text-[10px] text-slate-400">无图</span>
                   )}

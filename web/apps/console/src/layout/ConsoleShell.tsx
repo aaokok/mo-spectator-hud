@@ -31,11 +31,11 @@ interface ConsoleShellProps {
 }
 
 const NAV_ITEMS: { id: ConsoleTab; label: string; icon: React.ReactNode }[] = [
-  { id: 'overview', label: '导播总览', icon: <LayoutDashboard className="h-4 w-4" /> },
-  { id: 'display', label: '直播画面', icon: <Monitor className="h-4 w-4" /> },
-  { id: 'units', label: '单位与特效', icon: <Shield className="h-4 w-4" /> },
-  { id: 'supers', label: '支援技能', icon: <Zap className="h-4 w-4" /> },
-  { id: 'system', label: '环境与日志', icon: <Activity className="h-4 w-4" /> }
+  { id: 'overview', label: '导播总览', icon: <LayoutDashboard className="h-4 w-4" aria-hidden="true" /> },
+  { id: 'display', label: '直播画面', icon: <Monitor className="h-4 w-4" aria-hidden="true" /> },
+  { id: 'units', label: '单位与特效', icon: <Shield className="h-4 w-4" aria-hidden="true" /> },
+  { id: 'supers', label: '支援技能', icon: <Zap className="h-4 w-4" aria-hidden="true" /> },
+  { id: 'system', label: '环境与日志', icon: <Activity className="h-4 w-4" aria-hidden="true" /> }
 ];
 
 export const ConsoleShell: React.FC<ConsoleShellProps> = ({
@@ -58,19 +58,20 @@ export const ConsoleShell: React.FC<ConsoleShellProps> = ({
       <aside className="flex w-56 shrink-0 flex-col border-r border-slate-200 bg-white/95 p-3 dark:border-slate-800 dark:bg-slate-950/90">
         <div className="mb-4 px-2 py-1">
           <div className="flex items-center gap-2 text-sm font-bold tracking-wide text-slate-900 dark:text-slate-100">
-            <Sliders className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+            <Sliders className="h-4 w-4 text-sky-600 dark:text-sky-400" aria-hidden="true" />
             MO HUD V2
           </div>
           <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">心灵终结 3.3.6 赛事导播台</p>
         </div>
 
-        <nav className="flex flex-1 flex-col gap-1">
+        <nav aria-label="控制台主导航" className="flex flex-1 flex-col gap-1">
           {NAV_ITEMS.map(item => {
             const active = item.id === activeTab;
             return (
               <button
                 key={item.id}
                 type="button"
+                aria-current={active ? 'page' : undefined}
                 onClick={() => onTabChange(item.id)}
                 className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors cursor-pointer ${
                   active
@@ -90,6 +91,7 @@ export const ConsoleShell: React.FC<ConsoleShellProps> = ({
           <div className="grid grid-cols-2 gap-1">
             <button
               type="button"
+              aria-pressed={!isMock}
               onClick={() => onSwitchFeed('real')}
               className={`rounded border px-2 py-1 font-medium transition-colors cursor-pointer ${
                 !isMock
@@ -101,6 +103,7 @@ export const ConsoleShell: React.FC<ConsoleShellProps> = ({
             </button>
             <button
               type="button"
+              aria-pressed={isMock}
               onClick={() => onSwitchFeed('mock', status?.mock_per_team ?? 1)}
               className={`rounded border px-2 py-1 font-medium transition-colors cursor-pointer ${
                 isMock
@@ -117,6 +120,7 @@ export const ConsoleShell: React.FC<ConsoleShellProps> = ({
                 <button
                   key={n}
                   type="button"
+                  aria-pressed={status?.mock_per_team === n}
                   onClick={() => onSwitchFeed('mock', n)}
                   className={`flex-1 rounded py-0.5 font-mono text-[11px] cursor-pointer ${
                     status?.mock_per_team === n
@@ -160,12 +164,12 @@ export const ConsoleShell: React.FC<ConsoleShellProps> = ({
             >
               {theme === 'light' ? (
                 <>
-                  <Moon className="h-3.5 w-3.5 text-indigo-500" />
+                  <Moon className="h-3.5 w-3.5 text-indigo-500" aria-hidden="true" />
                   暗色
                 </>
               ) : (
                 <>
-                  <Sun className="h-3.5 w-3.5 text-amber-400" />
+                  <Sun className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
                   亮色
                 </>
               )}
@@ -176,9 +180,9 @@ export const ConsoleShell: React.FC<ConsoleShellProps> = ({
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               {status?.overlay_visible ? (
-                <Eye className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                <Eye className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               ) : (
-                <EyeOff className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
+                <EyeOff className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
               )}
               {status?.overlay_visible ? '隐藏浮层' : '显示浮层'}
             </button>
@@ -187,7 +191,7 @@ export const ConsoleShell: React.FC<ConsoleShellProps> = ({
               onClick={onCopyObs}
               className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-500 cursor-pointer dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
             >
-              <Copy className="h-3.5 w-3.5" />
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               复制 OBS 地址
             </button>
           </div>

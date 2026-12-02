@@ -98,7 +98,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ snapshot, control, o
                 if (next === 'custom-reserved') return;
                 onPatchControl({ layout_id: next }, '已切换 HUD 布局方案');
               }}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 outline-none focus:border-sky-500 cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 focus:border-sky-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-500 cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               {HUD_LAYOUT_OPTIONS.map(opt => (
                 <option key={opt.id} value={opt.id} disabled={Boolean(opt.reserved)}>
@@ -171,7 +171,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ snapshot, control, o
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     {p.flagUrl && (
-                      <img src={p.flagUrl} alt={p.factionCn} className="h-4 w-7 rounded-[2px] pixelated" />
+                      <img src={p.flagUrl} alt={p.factionCn} width={28} height={16} decoding="async" className="h-4 w-7 rounded-[2px] pixelated" />
                     )}
                     <span className="truncate font-semibold text-slate-900 dark:text-slate-100">{p.displayName}</span>
                     <span className="text-slate-500 dark:text-slate-400">{p.factionCn}</span>

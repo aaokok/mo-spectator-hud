@@ -136,7 +136,7 @@ const UnitTile: React.FC<{
   return (
     <div
       data-unit-key={unitKey}
-      className={`relative w-[60px] h-[48px] rounded-[3px] overflow-hidden border border-white/20 bg-[#030508]/65 will-change-transform ${fx.wrapperClasses.join(' ')} ${
+      className={`relative w-[60px] h-[48px] rounded-[3px] overflow-hidden border border-white/20 bg-[#030508]/65 ${fx.wrapperClasses.join(' ')} ${
         isDying ? 'fx-hero-ko' : ''
       }`}
       title={`${unit.id} ×${unit.count}`}
@@ -205,7 +205,9 @@ const FlipUnitGrid: React.FC<{
 
     const nodes = grid.querySelectorAll<HTMLElement>('[data-unit-key]');
     const nextPos = new Map<string, { x: number; y: number }>();
+    const moves: Array<{ el: HTMLElement; dx: number; dy: number }> = [];
 
+    // 第一阶段：批量纯读几何坐标，避免循环内读写交替引发强制同步回流
     nodes.forEach(el => {
       const key = el.dataset.unitKey;
       if (!key) return;
@@ -218,17 +220,42 @@ const FlipUnitGrid: React.FC<{
         const dx = old.x - nx;
         const dy = old.y - ny;
         if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
-          el.style.transition = 'none';
-          el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-          requestAnimationFrame(() => {
-            el.style.transition = 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)';
-            el.style.transform = '';
-          });
+          moves.push({ el, dx, dy });
         }
       }
     });
 
     prevPosRef.current = nextPos;
+    if (moves.length === 0) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    // 第二阶段：批量写入初始位移，仅在过渡期间按需提升合成层
+    for (const { el, dx, dy } of moves) {
+      el.style.willChange = 'transform';
+      el.style.transition = 'none';
+      el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+    }
+
+    const rafId = requestAnimationFrame(() => {
+      for (const { el } of moves) {
+        el.style.transition = 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)';
+        el.style.transform = '';
+        el.addEventListener(
+          'transitionend',
+          () => {
+            el.style.willChange = '';
+          },
+          { once: true }
+        );
+      }
+    });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      for (const { el } of moves) {
+        el.style.willChange = '';
+      }
+    };
   }, [orderSig, cols]);
 
   const now = Date.now();

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   hudApi,
   type AppStatus,
@@ -64,6 +64,7 @@ export const App: React.FC = () => {
   const [unitCatalog, setUnitCatalog] = useState<UnitCatalog | null>(null);
   const [superCatalog, setSuperCatalog] = useState<SuperCatalog | null>(null);
   const [toast, setToast] = useState<string>('');
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -75,13 +76,22 @@ export const App: React.FC = () => {
     }
   }, [theme]);
 
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
   const handleToggleTheme = () => {
     setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
   };
 
   const showToast = (msg: string) => {
     setToast(msg);
-    setTimeout(() => setToast(cur => (cur === msg ? '' : cur)), 2400);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
+      setToast(cur => (cur === msg ? '' : cur));
+    }, 2400);
   };
 
   useEffect(() => {
@@ -184,11 +194,18 @@ export const App: React.FC = () => {
         {tab === 'system' && <SystemPage />}
       </ConsoleShell>
 
-      {toast && (
-        <div className="fixed bottom-5 right-5 z-50 rounded-lg border border-sky-500/40 bg-white/95 px-4 py-2 text-xs font-medium text-sky-700 shadow-lg backdrop-blur-xs dark:border-sky-500/50 dark:bg-slate-900/95 dark:text-sky-200 dark:shadow-xl">
-          {toast}
-        </div>
-      )}
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="pointer-events-none fixed bottom-5 right-5 z-50"
+      >
+        {toast && (
+          <div className="rounded-lg border border-sky-500/40 bg-white/95 px-4 py-2 text-xs font-medium text-sky-700 shadow-lg backdrop-blur-xs dark:border-sky-500/50 dark:bg-slate-900/95 dark:text-sky-200 dark:shadow-xl">
+            {toast}
+          </div>
+        )}
+      </div>
     </>
   );
 };

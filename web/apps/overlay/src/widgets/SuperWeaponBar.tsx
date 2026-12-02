@@ -131,17 +131,17 @@ const SuperCell: React.FC<{
         <>
           <div className="absolute inset-x-0 bottom-0 h-[10px] bg-[#04060a]/45 pointer-events-none" />
           <div
-            className="absolute left-0 bottom-0 h-[10px] pointer-events-none"
-            style={{ width: `${pct.toFixed(1)}%`, background: classicFillBg }}
+            className="absolute inset-x-0 bottom-0 h-[10px] origin-left pointer-events-none"
+            style={{ transform: `scaleX(${(pct / 100).toFixed(4)})`, background: classicFillBg }}
           />
         </>
       ) : (
         <>
           {/* 现代/悬浮版：无暗罩遮挡图标，保留极细 3px 亮底条 + 右下角精准倒计时 */}
-          <div className="absolute inset-x-0 bottom-0 h-[3px] bg-black/80 pointer-events-none">
+          <div className="absolute inset-x-0 bottom-0 h-[3px] overflow-hidden bg-black/80 pointer-events-none">
             <div
-              className="h-full transition-[width] duration-300"
-              style={{ width: `${pct.toFixed(1)}%`, backgroundColor: barColor }}
+              className="h-full w-full origin-left transition-transform duration-300"
+              style={{ transform: `scaleX(${(pct / 100).toFixed(4)})`, backgroundColor: barColor }}
             />
           </div>
           {cdText && (

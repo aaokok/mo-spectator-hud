@@ -147,7 +147,7 @@ export const SupersPage: React.FC<SupersPageProps> = ({ control, catalog, onPatc
   };
 
   const selectClass =
-    'rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200';
+    'rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-sky-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200';
 
   return (
     <div className="flex h-[calc(100vh-118px)] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900/75">
@@ -163,16 +163,23 @@ export const SupersPage: React.FC<SupersPageProps> = ({ control, catalog, onPatc
       </div>
 
       {/* 工具栏：搜索 + 排序 + 状态过滤 + 恢复默认 */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+      <search
+        aria-label="支援技能筛选"
+        className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-950/60"
+      >
         <input
-          type="text"
+          type="search"
+          aria-label="搜索支援技能节名或名称"
           value={query}
           onChange={e => setQuery(e.target.value)}
           placeholder="搜索节名或名称（如 Nuke / Iron / Chrono）"
-          className="min-w-[160px] flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+          spellCheck={false}
+          autoCorrect="off"
+          autoCapitalize="none"
+          className="min-w-[160px] flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-sky-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
         />
 
-        <select value={sortMode} onChange={e => setSortMode(e.target.value as SortMode)} className={selectClass}>
+        <select aria-label="排序方式" value={sortMode} onChange={e => setSortMode(e.target.value as SortMode)} className={selectClass}>
           <option value="hud">排序：HUD 显示顺序</option>
           <option value="group">排序：按费用分组</option>
           <option value="name">排序：名称 A→Z</option>
@@ -181,6 +188,7 @@ export const SupersPage: React.FC<SupersPageProps> = ({ control, catalog, onPatc
         </select>
 
         <select
+          aria-label="按状态筛选"
           value={stateFilter}
           onChange={e => setStateFilter(e.target.value as typeof stateFilter)}
           className={selectClass}
@@ -198,7 +206,7 @@ export const SupersPage: React.FC<SupersPageProps> = ({ control, catalog, onPatc
         >
           恢复默认
         </button>
-      </div>
+      </search>
 
       {/* 快捷条件筛选芯片（蓝色点亮 = 只看这一类） */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-slate-200 bg-slate-50/60 px-3.5 py-2 text-[11px] dark:border-slate-800 dark:bg-slate-950/35">
@@ -210,6 +218,7 @@ export const SupersPage: React.FC<SupersPageProps> = ({ control, catalog, onPatc
               <button
                 key={code}
                 type="button"
+                aria-pressed={on}
                 onClick={() => setCostFilter(on ? '' : code)}
                 className={`rounded-full border px-2.5 py-0.5 transition-colors cursor-pointer ${
                   on
@@ -236,6 +245,7 @@ export const SupersPage: React.FC<SupersPageProps> = ({ control, catalog, onPatc
               <button
                 key={code}
                 type="button"
+                aria-pressed={on}
                 onClick={() => setPowerFilter(on ? '' : code)}
                 className={`rounded-full border px-2.5 py-0.5 transition-colors cursor-pointer ${
                   on
@@ -265,6 +275,7 @@ export const SupersPage: React.FC<SupersPageProps> = ({ control, catalog, onPatc
               const selected = it.id === activeSelectedId;
               const prevGroup = idx > 0 ? costGroupOf(filtered[idx - 1]) : null;
               const curGroup = costGroupOf(it);
+              const belowFold = idx >= 16;
 
               return (
                 <React.Fragment key={it.id}>
@@ -276,6 +287,8 @@ export const SupersPage: React.FC<SupersPageProps> = ({ control, catalog, onPatc
                   <div
                     onClick={() => setSelectedId(it.id)}
                     className={`flex items-center gap-2.5 rounded-lg border px-2 py-1.5 transition-colors cursor-pointer ${
+                      belowFold ? 'deferred-list-row ' : ''
+                    }${
                       selected
                         ? 'border-sky-400 bg-sky-50/90 dark:border-sky-500/50 dark:bg-sky-500/10'
                         : hid
@@ -283,37 +296,50 @@ export const SupersPage: React.FC<SupersPageProps> = ({ control, catalog, onPatc
                           : 'border-transparent hover:border-slate-200 hover:bg-slate-50 dark:hover:border-slate-700/80 dark:hover:bg-slate-800/40'
                     }`}
                   >
-                    <img
-                      src={resolveSuperIconUrl(it.id)}
-                      alt={it.name}
-                      loading="lazy"
-                      className="h-[34px] w-[42px] shrink-0 rounded-[3px] bg-slate-900 pixelated"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="truncate font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">
-                          {it.id}
-                        </span>
-                        {rank !== undefined && (
-                          <span className="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
-                            优先 #{rank + 1}
+                    <button
+                      type="button"
+                      onClick={e => {
+                        e.stopPropagation();
+                        setSelectedId(it.id);
+                      }}
+                      aria-current={selected ? 'true' : undefined}
+                      className="flex min-w-0 flex-1 items-center gap-2.5 rounded text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                    >
+                      <img
+                        src={resolveSuperIconUrl(it.id)}
+                        alt={it.name || it.id}
+                        width={42}
+                        height={34}
+                        decoding="async"
+                        loading={belowFold ? 'lazy' : 'eager'}
+                        className="h-[34px] w-[42px] shrink-0 rounded-[3px] bg-slate-900 pixelated"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5">
+                          <span className="truncate font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">
+                            {it.id}
                           </span>
-                        )}
-                        {hid && (
-                          <span className="shrink-0 rounded bg-rose-100 px-1.5 py-0.5 text-[10px] text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">
-                            不显示
-                          </span>
-                        )}
-                        {!it.power && (
-                          <span className="shrink-0 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-                            不耗电
-                          </span>
-                        )}
+                          {rank !== undefined && (
+                            <span className="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                              优先 #{rank + 1}
+                            </span>
+                          )}
+                          {hid && (
+                            <span className="shrink-0 rounded bg-rose-100 px-1.5 py-0.5 text-[10px] text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">
+                              不显示
+                            </span>
+                          )}
+                          {!it.power && (
+                            <span className="shrink-0 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                              不耗电
+                            </span>
+                          )}
+                        </div>
+                        <div className="mt-0.5 truncate text-[10px] text-slate-500 dark:text-slate-400">
+                          {it.name || it.uiname || '—'} · {formatCond(it)} · 充能 {formatRecharge(it.recharge)}
+                        </div>
                       </div>
-                      <div className="mt-0.5 truncate text-[10px] text-slate-500 dark:text-slate-400">
-                        {it.name || it.uiname || '—'} · {formatCond(it)} · 充能 {formatRecharge(it.recharge)}
-                      </div>
-                    </div>
+                    </button>
 
                     <div className="flex shrink-0 items-center gap-1">
                       <button
@@ -400,22 +426,35 @@ export const SupersPage: React.FC<SupersPageProps> = ({ control, catalog, onPatc
                       onClick={() => setSelectedId(id)}
                       className="flex items-center gap-2 rounded border border-slate-200 bg-slate-50 px-2 py-1 hover:border-slate-300 cursor-pointer dark:border-slate-800 dark:bg-slate-950/75 dark:hover:border-slate-700"
                     >
-                      <span className="w-4 font-mono text-[10px] font-bold text-amber-600 dark:text-amber-300">
-                        {idx + 1}
-                      </span>
-                      <img
-                        src={resolveSuperIconUrl(id)}
-                        alt={id}
-                        className="h-[22px] w-[28px] shrink-0 rounded-[2px] bg-slate-900 pixelated"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <div className="truncate text-[11px] font-medium text-slate-800 dark:text-slate-200">
-                          {it?.name || id}
-                        </div>
-                        <div className="truncate font-mono text-[9px] text-slate-500">{id}</div>
-                      </div>
                       <button
                         type="button"
+                        onClick={e => {
+                          e.stopPropagation();
+                          setSelectedId(id);
+                        }}
+                        className="flex min-w-0 flex-1 items-center gap-2 rounded text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-500"
+                      >
+                        <span className="w-4 font-mono text-[10px] font-bold text-amber-600 dark:text-amber-300">
+                          {idx + 1}
+                        </span>
+                        <img
+                          src={resolveSuperIconUrl(id)}
+                          alt={id}
+                          width={28}
+                          height={22}
+                          decoding="async"
+                          className="h-[22px] w-[28px] shrink-0 rounded-[2px] bg-slate-900 pixelated"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="truncate text-[11px] font-medium text-slate-800 dark:text-slate-200">
+                            {it?.name || id}
+                          </div>
+                          <div className="truncate font-mono text-[9px] text-slate-500">{id}</div>
+                        </div>
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`上移 ${it?.name || id}`}
                         disabled={idx === 0}
                         onClick={e => {
                           e.stopPropagation();
@@ -427,6 +466,7 @@ export const SupersPage: React.FC<SupersPageProps> = ({ control, catalog, onPatc
                       </button>
                       <button
                         type="button"
+                        aria-label={`下移 ${it?.name || id}`}
                         disabled={idx === control.super_priority.length - 1}
                         onClick={e => {
                           e.stopPropagation();
@@ -438,6 +478,7 @@ export const SupersPage: React.FC<SupersPageProps> = ({ control, catalog, onPatc
                       </button>
                       <button
                         type="button"
+                        aria-label={`移除优先技能 ${it?.name || id}`}
                         onClick={e => {
                           e.stopPropagation();
                           removePriority(id);
@@ -461,7 +502,10 @@ export const SupersPage: React.FC<SupersPageProps> = ({ control, catalog, onPatc
                 <div className="grid h-[58px] w-[72px] shrink-0 place-items-center rounded-lg border border-slate-300 bg-slate-900 dark:border-slate-700 dark:bg-slate-950">
                   <img
                     src={resolveSuperIconUrl(selectedItem.id)}
-                    alt={selectedItem.name}
+                    alt={selectedItem.name || selectedItem.id}
+                    width={60}
+                    height={48}
+                    decoding="async"
                     className="h-[48px] w-[60px] pixelated"
                   />
                 </div>
