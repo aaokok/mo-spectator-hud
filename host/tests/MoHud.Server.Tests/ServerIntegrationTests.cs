@@ -20,6 +20,8 @@ internal sealed class StubHostController : IOverlayHostController
 
 public sealed class ServerIntegrationTests
 {
+    private sealed record WriteToken(string Token);
+
     [Fact]
     public async Task Server_ControlPatch_CsrfGuard_AndLiveSse_WorkEndToEnd()
     {
@@ -36,6 +38,18 @@ public sealed class ServerIntegrationTests
             int port = await server.StartAsync(paths, hub, ctrlStore, logs, new StubHostController(), 18770, 18790);
 
             using var http = new HttpClient { BaseAddress = new Uri($"http://127.0.0.1:{port}") };
+
+            using (var denied = await http.PostAsJsonAsync("/api/control/state", new { score_l = 99 }))
+                Assert.Equal(HttpStatusCode.Forbidden, denied.StatusCode);
+            using (var invalidHost = new HttpRequestMessage(HttpMethod.Get, "/api/app/write-token"))
+            {
+                invalidHost.Headers.Host = $"localhost:{port + 1}";
+                using var denied = await http.SendAsync(invalidHost);
+                Assert.Equal(HttpStatusCode.BadRequest, denied.StatusCode);
+            }
+            var authorization = await http.GetFromJsonAsync<WriteToken>("/api/app/write-token");
+            Assert.NotNull(authorization);
+            http.DefaultRequestHeaders.Add("X-MoHud-Write-Token", authorization.Token);
 
             // 1. 合法本机 POST 更新比分与提前单位队列并持久化
             var patchRes = await http.PostAsJsonAsync("/api/control/state", new
@@ -65,7 +79,7 @@ public sealed class ServerIntegrationTests
             // 3. 统一多路复用 SSE (/api/stream) 单连接同时推送 snapshot 与 control
             hub.PublishSnapshot(new HudSnapshot { Ok = true, Phase = "match", Frame = 777, Map = "测试图" });
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
-            using var sseReq = new HttpRequestMessage(HttpMethod.Get, "/api/stream");
+            using var sseReq = new HttpRequestMessage(HttpMethod.Get, "/api/stream?cursor=1");
             using var sseRes = await http.SendAsync(sseReq, HttpCompletionOption.ResponseHeadersRead, cts.Token);
             Assert.Equal("text/event-stream", sseRes.Content.Headers.ContentType?.MediaType);
 
@@ -89,6 +103,27 @@ public sealed class ServerIntegrationTests
             }
             Assert.True(gotSnapshot, "unified /api/stream should emit snapshot event");
             Assert.True(gotControl, "unified /api/stream should emit control event");
+
+            var patches = await Task.WhenAll(
+                http.PostAsJsonAsync("/api/control/state", new { score_l = 7 }),
+                http.PostAsJsonAsync("/api/control/state", new { score_r = 8 }));
+            foreach (var response in patches)
+            {
+                using (response) Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            }
+            var final = await http.GetFromJsonAsync<ControlState>("/api/control/state");
+            Assert.NotNull(final);
+            Assert.Equal(7, final.ScoreLeft);
+            Assert.Equal(8, final.ScoreRight);
+            var saved = System.Text.Json.JsonSerializer.Deserialize<ControlState>(File.ReadAllText(Path.Combine(tempDir, "control.json")));
+            Assert.NotNull(saved);
+            Assert.Equal(final.ScoreLeft, saved.ScoreLeft);
+            Assert.Equal(final.ScoreRight, saved.ScoreRight);
+
+            Assert.Equal(1, hub.CursorSubscriberCount);
+            using var stopTimeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+            await server.DisposeAsync().AsTask().WaitAsync(stopTimeout.Token);
+            Assert.Equal(0, hub.CursorSubscriberCount);
         }
         finally
         {

@@ -41,7 +41,7 @@ export function sortAndFilterUnits(
   units: UnitCountItem[],
   control: ControlState,
   catalog: UnitCatalog | null
-): { visible: UnitCountItem[]; hiddenCount: number } {
+): { visible: UnitCountItem[]; hiddenCount: number; tierById: ReadonlyMap<string, number> } {
   const hiddenSet = new Set(control.hidden_units);
   const hiddenTags = new Set(control.hidden_tags);
   const heroSet = new Set(catalog?.heroes ?? []);
@@ -94,7 +94,10 @@ export function sortAndFilterUnits(
     return b.count - a.count || a.id.localeCompare(b.id);
   });
 
-  return { visible: kept, hiddenCount };
+  const tierById = new Map(kept.map(unit => [unit.id, pinnedRank.has(unit.id)
+    ? pinnedRank.get(unit.id)! - pinnedList.length
+    : tierOf(unit.id)]));
+  return { visible: kept, hiddenCount, tierById };
 }
 
 function calcRowQuota(railH: number, playerCount: number, supersOn: boolean): [number, number] {
@@ -302,11 +305,13 @@ export const UnitRail: React.FC<UnitRailProps> = ({
   dyingHeroes
 }) => {
   const stabilizerRef = useRef<UnitOrderStabilizer | null>(null);
-  if (!stabilizerRef.current) {
-    stabilizerRef.current = new UnitOrderStabilizer();
-  }
+  // Compute against a private copy. Abandoned React renders must not advance sorting history.
+  const stabilizer = stabilizerRef.current?.fork() ?? new UnitOrderStabilizer();
+  useLayoutEffect(() => { stabilizerRef.current = stabilizer; }, [stabilizer]);
 
   const activePlayers = players.filter(p => !p.defeated);
+  const keyOf = (p: PlayerView) => JSON.stringify([p.index, p.name, p.uiname]);
+  stabilizer.retain(new Set(activePlayers.map(keyOf)));
   if (!control.show_units || activePlayers.length === 0) return null;
 
   const supersOn = Boolean(control.show_supers && perTeam <= 1);
@@ -317,10 +322,6 @@ export const UnitRail: React.FC<UnitRailProps> = ({
   const maxSupers = supersOn ? Math.max(cols, swRows * cols) : 0;
   const now = Date.now();
 
-  const priorityIds = new Set<string>([
-    ...(catalog?.heroes ?? []),
-    ...(control.pinned_units ?? [])
-  ]);
   const configSig = [
     control.unit_priority.join(','),
     (control.pinned_units ?? []).join(','),
@@ -334,17 +335,8 @@ export const UnitRail: React.FC<UnitRailProps> = ({
       style={{ left: leftPx, top: topPx, width: widthPx, height: heightPx }}
     >
       {activePlayers.map(player => {
-        const { visible: rawVisible, hiddenCount } = sortAndFilterUnits(player.unit_types, control, catalog);
-        for (const u of rawVisible) {
-          if (parseUnitCat(catalog?.cats[u.id]).tags.includes('hero')) {
-            priorityIds.add(u.id);
-          }
-        }
-        const visible = stabilizerRef.current!.stabilize(String(player.index), rawVisible, {
-          priorityIds,
-          configSig,
-          now
-        });
+        const { visible: rawVisible, hiddenCount, tierById } = sortAndFilterUnits(player.unit_types, control, catalog);
+        const visible = stabilizer.stabilize(keyOf(player), rawVisible, { tierById, configSig, now });
 
         // 合并该玩家当前仍在 0.75s 快速阵亡残影期内的英雄
         const dyingList: Array<{ unit: UnitCountItem; isDying: boolean }> = [];

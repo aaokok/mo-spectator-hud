@@ -3,6 +3,7 @@ import type { ControlState, HudSnapshot, UnitCatalog } from '@mo-hud/shared';
 import { resolveUnitEffects } from '../src/effects/unitEffects';
 import { resolveEffectiveCanvasSize } from '../src/layouts/DefaultEsportsLayout';
 import { sortAndFilterUnits } from '../src/widgets/UnitRail';
+import { UnitOrderStabilizer } from '../src/widgets/unitOrderStabilizer';
 
 const mockCatalog: UnitCatalog = {
   base: {
@@ -118,6 +119,23 @@ describe('unitEffects plugin registry', () => {
     const { visible, hiddenCount } = sortAndFilterUnits(units, ctrl, mockCatalog);
     expect(hiddenCount).toBe(1);
     expect(visible.map(u => u.id)).toEqual(['KINGS', 'E1', 'VOLKOV']);
+  });
+
+  it('honors the resolved priority tiers after a rule change during cooldown', () => {
+    const units = [
+      { id: 'VOLKOV', count: 1, hp: 500, maxhp: 500, veterancy: 0 },
+      { id: 'E1', count: 12, hp: 100, maxhp: 100, veterancy: 0 }
+    ];
+    const published = new UnitOrderStabilizer();
+    const run = (s: UnitOrderStabilizer, order: string[], now: number) => {
+      const { visible, tierById } = sortAndFilterUnits(units, { ...baseControl, unit_priority: order }, mockCatalog);
+      return s.stabilize('player', visible, { tierById, configSig: order.join(','), now }).map(u => u.id);
+    };
+    expect(run(published, ['hero', 'cnt'], 100)).toEqual(['VOLKOV', 'E1']);
+    const draft = published.fork();
+    expect(run(draft, ['cnt', 'hero'], 101)).toEqual(['E1', 'VOLKOV']);
+    expect(run(draft, ['cnt', 'hero'], 102)).toEqual(['E1', 'VOLKOV']);
+    expect(run(published, ['hero', 'cnt'], 102)).toEqual(['VOLKOV', 'E1']);
   });
 
   it('corrects windowed 1080p canvas dimensions when PrimarySurface reports 2K desktop size', () => {

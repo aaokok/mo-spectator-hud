@@ -33,18 +33,15 @@ public sealed class SnapshotHub
     public void PublishSnapshot(HudSnapshot snapshot)
     {
         string payload = JsonSerializer.Serialize(snapshot);
-        long seq;
         lock (_lock)
         {
             _latest = snapshot;
             _latestJson = payload;
             _seq++;
-            seq = _seq;
             _updatedAtMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            string envelope = $"{{\"seq\":{_seq},\"age_ms\":0,\"state\":{payload}}}";
+            foreach (var ch in _snapshotSubs.Values) ch.Writer.TryWrite(envelope);
         }
-        string envelope = $"{{\"seq\":{seq},\"age_ms\":0,\"state\":{payload}}}";
-        foreach (var ch in _snapshotSubs.Values)
-            ch.Writer.TryWrite(envelope);
     }
 
     public void PublishCursor(CursorPoint point)
@@ -63,9 +60,12 @@ public sealed class SnapshotHub
             FullMode = BoundedChannelFullMode.DropOldest,
             SingleReader = true
         });
-        _snapshotSubs[id] = ch;
-        var (_, json, seq, age) = GetLatest();
-        ch.Writer.TryWrite($"{{\"seq\":{seq},\"age_ms\":{age},\"state\":{json}}}");
+        lock (_lock)
+        {
+            _snapshotSubs[id] = ch;
+            var (_, json, seq, age) = GetLatest();
+            ch.Writer.TryWrite($"{{\"seq\":{seq},\"age_ms\":{age},\"state\":{json}}}");
+        }
         return (id, ch.Reader);
     }
 
@@ -98,6 +98,8 @@ public sealed class AppLogStore
     private readonly LinkedList<LogEntry> _entries = new();
     private readonly object _lock = new();
     private readonly string? _logFile;
+    private readonly object _fileLock = new();
+    private bool _fileFailed;
 
     public AppLogStore(string? logDir = null)
     {
@@ -116,15 +118,26 @@ public sealed class AppLogStore
             _entries.AddLast(entry);
             while (_entries.Count > MaxEntries) _entries.RemoveFirst();
         }
-        if (_logFile is not null)
+        if (_logFile is null) return;
+        lock (_fileLock)
         {
             try
             {
                 if (File.Exists(_logFile) && new FileInfo(_logFile).Length > 2 * 1024 * 1024)
                     File.Move(_logFile, _logFile + ".1", overwrite: true);
                 File.AppendAllText(_logFile, $"[{entry.Timestamp}] [{entry.Level}] {entry.Message}{Environment.NewLine}");
+                _fileFailed = false;
             }
-            catch { }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                if (_fileFailed) return;
+                _fileFailed = true;
+                lock (_lock)
+                {
+                    _entries.AddLast(new LogEntry(entry.Timestamp, "WARN", $"日志文件写入失败: {ex.Message}"));
+                    while (_entries.Count > MaxEntries) _entries.RemoveFirst();
+                }
+            }
         }
     }
 

@@ -21,6 +21,7 @@ public static class WindowInterop
     private const uint SwpNoActivate = 0x0010;
     private const uint SwpNoMove = 0x0002;
     private const uint SwpNoSize = 0x0001;
+    private const uint SwpNoZOrder = 0x0004;
     private const uint SwpShowWindow = 0x0040;
 
     public static void ApplyClickThroughOverlayStyle(nint hwnd)
@@ -31,15 +32,9 @@ public static class WindowInterop
         SetWindowLongPtr(hwnd, GwlExStyle, exStyle);
     }
 
-    public static void SetOverlayBounds(nint hwnd, PhysicalRect rect, bool topmost)
-    {
-        if (hwnd == 0 || rect.Width <= 0 || rect.Height <= 0) return;
-        SetWindowPos(
-            hwnd,
-            topmost ? HwndTopMost : HwndNoTopMost,
-            rect.X, rect.Y, rect.Width, rect.Height,
-            SwpNoActivate);
-    }
+    public static bool SetOverlayBounds(nint hwnd, PhysicalRect rect) =>
+        hwnd != 0 && rect.Width > 0 && rect.Height > 0 && SetWindowPos(
+            hwnd, 0, rect.X, rect.Y, rect.Width, rect.Height, SwpNoActivate | SwpNoZOrder);
 
     public static void SetTopMost(nint hwnd, bool topmost)
     {
@@ -61,8 +56,14 @@ public static class WindowInterop
             SwpNoActivate | SwpNoMove | SwpNoSize | SwpShowWindow);
     }
 
-    public static (int Pid, nint Hwnd, PhysicalRect Rect)? FindGameClientWindow()
+    public static (int Pid, nint Hwnd, PhysicalRect Rect)? FindGameClientWindow(int? preferredPid)
     {
+        if (preferredPid.HasValue)
+        {
+            int pid = preferredPid.Value;
+            var match = pid > 0 ? FindLargestVisibleWindow(pid) : null;
+            return match is { } window ? (pid, window.Hwnd, window.Rect) : null;
+        }
         foreach (string procName in new[] { "gamemd", "gamemd-spawn" })
         {
             var procs = Process.GetProcessesByName(procName);
@@ -79,11 +80,12 @@ public static class WindowInterop
         return null;
     }
 
+    public static bool IsWindowOfProcess(nint hwnd, int expectedPid) => hwnd != 0 && expectedPid > 0 &&
+        IsWindow(hwnd) && GetWindowThreadProcessId(hwnd, out uint pid) != 0 && pid == (uint)expectedPid;
+
     public static PhysicalRect? TryGetClientScreenRect(nint hwnd, int expectedPid)
     {
-        if (hwnd == 0 || !IsWindow(hwnd) || !IsWindowVisible(hwnd)) return null;
-        GetWindowThreadProcessId(hwnd, out uint pid);
-        if (pid != (uint)expectedPid) return null;
+        if (!IsWindowOfProcess(hwnd, expectedPid) || !IsWindowVisible(hwnd)) return null;
         if (!GetClientRect(hwnd, out Rect cr)) return null;
         int w = cr.Right - cr.Left;
         int h = cr.Bottom - cr.Top;

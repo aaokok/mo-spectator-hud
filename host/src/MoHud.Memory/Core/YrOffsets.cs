@@ -49,25 +49,26 @@ public static class YrOffsets
     public const int RadarRect = 0x149C;
     public const int RadarViewRect = 0x14DC;
 
-    // SessionClass / ScenarioClass / GameModeOptionsClass
+    // SessionClass / ScenarioClass / GameModeOptionsClass（对齐 reference/reports/字段与地址手册.md）
     public const int SessionGameMode = 0x0000;
-    public const int SessionMPlayerCount = 0x0018;
-    public const int SessionMaxPlayers = 0x001C;
-    public const int SessionOutOfSync = 0x002D;
-    public const int SessionFileName = 0x0090;
+    public const int SessionMaxPlayers = 0x0310;
+    public const int SessionMPlayerCount = 0x0314;
+    public const int SessionOutOfSync = 0x068A;
+    public const int SessionFileName = 0x06A8;
 
-    public const int ScenarioFileName = 0x0024;
-    public const int ScenarioName = 0x0128;
-    public const int ScenarioUiName = 0x0154;
+    public const int ScenarioElapsedStart = 0x0614;
+    public const int ScenarioElapsedLeft = 0x061C;
     public const int ScenarioIsPaused = 0x0630;
-    public const int ScenarioElapsedStart = 0x0648;
-    public const int ScenarioElapsedLeft = 0x0650;
+    public const int ScenarioHouseIndices = 0x1180;
+    public const int ScenarioFileName = 0x125C;
+    public const int ScenarioName = 0x1360;
+    public const int ScenarioUiName = 0x13BA;
 
-    public const int GmoMoney = 0x0000;
-    public const int GmoSpeed = 0x0008;
-    public const int GmoAiPlayers = 0x0010;
-    public const int GmoAiDiff = 0x0014;
-    public const int GmoShortGame = 0x002C;
+    public const int GmoMoney = 0x000C;
+    public const int GmoShortGame = 0x0012;
+    public const int GmoSpeed = 0x0018;
+    public const int GmoAiPlayers = 0x0024;
+    public const int GmoAiDiff = 0x0028;
 
     // HouseClass
     public const int HouseIndex = 0x0030;
@@ -109,7 +110,7 @@ public static class YrOffsets
     public const int HousePointTotal = 0x54E8;
     public const int HouseColorRgb = 0x56F9;
     public const int HouseAlliesMask = 0x5788;
-    public const int HouseSpawnPos = 0x15FEC;
+    public const int HouseSpawnPos = 0x16058;
     public const int HousePlainName = 0x15FF4;
     public const int HouseUiName = 0x1602A;
     public const int HouseAresExtPtr = 0x16084;

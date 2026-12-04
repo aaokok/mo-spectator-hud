@@ -7,28 +7,20 @@ using MoHud.Server.State;
 
 namespace MoHud.Server.Endpoints;
 
-/// <summary>
-/// 本地写接口 CSRF 校验：拦截非本机 Origin 发起的跨站写请求。
-/// </summary>
-public static class LocalOriginFilter
+internal static class LocalOriginFilter
 {
-    public static async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext ctx, EndpointFilterDelegate next)
-    {
-        var req = ctx.HttpContext.Request;
-        if (req.Headers.TryGetValue("Origin", out var originVals))
-        {
-            string origin = originVals.ToString();
-            if (!string.IsNullOrEmpty(origin) && !IsTrustedLocalOrigin(origin))
-                return Results.StatusCode(StatusCodes.Status403Forbidden);
-        }
-        return await next(ctx);
-    }
+    public static bool IsLoopbackHost(string host) =>
+        string.Equals(host, "localhost", StringComparison.OrdinalIgnoreCase) || host == "127.0.0.1";
 
-    public static bool IsTrustedLocalOrigin(string origin)
+    public static bool IsLoopbackOrigin(string origin) =>
+        Uri.TryCreate(origin, UriKind.Absolute, out var uri) && uri.Scheme == "http" &&
+        IsLoopbackHost(uri.Host) && string.Equals(origin, uri.GetLeftPart(UriPartial.Authority), StringComparison.OrdinalIgnoreCase);
+
+    public static bool HasWriteToken(HttpRequest request, string expected)
     {
-        if (!Uri.TryCreate(origin, UriKind.Absolute, out var uri)) return false;
-        string host = uri.Host.ToLowerInvariant();
-        return host is "127.0.0.1" or "localhost" or "::1";
+        var actual = request.Headers["X-MoHud-Write-Token"];
+        return actual.Count == 1 && System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+            System.Text.Encoding.UTF8.GetBytes(actual.ToString()), System.Text.Encoding.ASCII.GetBytes(expected));
     }
 }
 
@@ -57,13 +49,19 @@ public static class ControlAndAppEndpoints
 
         app.MapPost("/api/control/state", (JsonElement patch, ControlStore store, AppLogStore logs) =>
         {
-            var updated = store.Patch(patch);
-            logs.Add("控制台配置已更新");
-            return Results.Json(updated);
-        }).AddEndpointFilter(LocalOriginFilter.InvokeAsync);
+            try
+            {
+                var updated = store.Patch(patch);
+                logs.Add("控制台配置已更新");
+                return Results.Json(updated);
+            }
+            catch (JsonException ex) { return Results.BadRequest(new { error = ex.Message }); }
+        });
 
-        app.MapGet("/api/control/sse", async (HttpContext ctx, ControlStore store, CancellationToken ct) =>
+        app.MapGet("/api/control/sse", async (HttpContext ctx, ControlStore store, Microsoft.Extensions.Hosting.IHostApplicationLifetime lifetime, CancellationToken reqCt) =>
         {
+            using var linked = CancellationTokenSource.CreateLinkedTokenSource(reqCt, lifetime.ApplicationStopping);
+            var ct = linked.Token;
             LiveEndpoints.PrepareSseHeaders(ctx);
             var (subId, reader) = store.Subscribe();
             try
@@ -86,20 +84,26 @@ public static class ControlAndAppEndpoints
 
         app.MapPost("/api/app/feed-mode", async (FeedModeRequest req, IOverlayHostController host) =>
         {
-            await host.SwitchFeedModeAsync(req.Mode, req.MockPerTeam, req.JsonPath);
-            return Results.Json(host.GetStatus());
-        }).AddEndpointFilter(LocalOriginFilter.InvokeAsync);
+            try
+            {
+                await host.SwitchFeedModeAsync(req.Mode, req.MockPerTeam, req.JsonPath);
+                return Results.Json(host.GetStatus());
+            }
+            catch (ArgumentException ex) { return Results.BadRequest(new { error = ex.Message }); }
+            catch (InvalidDataException ex) { return Results.BadRequest(new { error = ex.Message }); }
+            catch (ObjectDisposedException) { return Results.StatusCode(StatusCodes.Status503ServiceUnavailable); }
+        });
 
         app.MapPost("/api/app/overlay", (OverlayToggleRequest req, IOverlayHostController host) =>
         {
             host.SetOverlayState(req.Visible, req.Topmost);
             return Results.Json(host.GetStatus());
-        }).AddEndpointFilter(LocalOriginFilter.InvokeAsync);
+        });
 
         app.MapPost("/api/app/hotkeys", (HotkeyUpdateRequest req, IOverlayHostController host) =>
         {
             var hk = host.UpdateHotkeys(req.Enabled, req.ToggleVisible, req.ToggleTopmost);
             return Results.Json(hk);
-        }).AddEndpointFilter(LocalOriginFilter.InvokeAsync);
+        });
     }
 }

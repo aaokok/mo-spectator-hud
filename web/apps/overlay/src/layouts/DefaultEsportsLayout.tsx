@@ -57,6 +57,8 @@ export function resolveEffectiveCanvasSize(screen: HudSnapshot['screen'] | undef
   if (!screen?.valid) return { valid: false, width: 0, height: 0 };
 
   const validDim = (w: number, h: number) => w >= 640 && h >= 480 && w <= 8192 && h <= 8192;
+  if (screen.canvas_verified && validDim(screen.width, screen.height))
+    return { valid: true, width: screen.width, height: screen.height };
   const vr = screen.view_rect;
   const sr = screen.sidebar_rect;
   const wr = screen.window_rect;

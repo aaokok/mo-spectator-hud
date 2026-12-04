@@ -15,7 +15,7 @@ namespace MoHud.Desktop.Services;
 /// <summary>
 /// 聚合强关联的桌面外壳服务：托盘菜单、Win32 全局热键、数据源切换、环境自检与 IOverlayHostController 实现。
 /// </summary>
-public sealed class ShellIntegrationService : IOverlayHostController, IDisposable, IAsyncDisposable
+public sealed class ShellIntegrationService : IOverlayHostController, IAsyncDisposable
 {
     private const int WmHotKey = 0x0312;
     private const int HotkeyIdVisible = 1001;
@@ -31,10 +31,14 @@ public sealed class ShellIntegrationService : IOverlayHostController, IDisposabl
     private ControlWindow? _controlWindow;
     private NotifyIcon? _trayIcon;
     private HwndSource? _hotkeySink;
-    private IGameDataFeed? _activeFeed;
-    private CancellationTokenSource _feedCts = new();
+    private volatile IGameDataFeed? _activeFeed;
+    private Action<HudSnapshot>? _activeHandler;
+    private readonly SemaphoreSlim _feedGate = new(1, 1);
+    private readonly object _publishLock = new();
+    private long _sourceGeneration;
+    private volatile bool _disposed;
     private HotkeyConfig _hotkeyConfig = new();
-    private string _feedMode = "mock";
+    private volatile string _feedMode = "mock";
     private int _mockPerTeam = 1;
     private int _sampleIntervalMs = 50;
 
@@ -62,36 +66,81 @@ public sealed class ShellIntegrationService : IOverlayHostController, IDisposabl
 
     public async Task SwitchFeedModeAsync(string mode, int? mockPerTeam = null, string? jsonPath = null)
     {
-        string normalized = mode.Trim().ToLowerInvariant();
-        if (normalized is not ("real" or "mock" or "file")) normalized = "mock";
-        if (mockPerTeam.HasValue) _mockPerTeam = Math.Clamp(mockPerTeam.Value, 1, 3);
-
-        if (_activeFeed is not null)
+        string normalized = mode?.Trim().ToLowerInvariant() ?? "";
+        if (normalized is not ("real" or "mock" or "file")) throw new ArgumentException("无效的数据源模式");
+        await _feedGate.WaitAsync().ConfigureAwait(false);
+        try
         {
-            _activeFeed.SnapshotProduced -= OnSnapshot;
-            await _activeFeed.DisposeAsync();
-            _activeFeed = null;
+            ObjectDisposedException.ThrowIf(_disposed, this);
+            int perTeam = Math.Clamp(mockPerTeam ?? _mockPerTeam, 1, 3);
+            IGameDataFeed next = normalized switch
+            {
+                "real" => new MemoryGameDataFeed(
+                    Path.Combine(_paths.AssetsDir, "config", "unit_count_rules.default.ini"),
+                    log: m => _logs.Add(m)) { SampleIntervalMs = _sampleIntervalMs },
+                "file" => await JsonFileDataFeed.OpenReplayAsync(
+                    Path.Combine(_paths.DataDir, "replays"),
+                    jsonPath,
+                    m => _logs.Add(m, "WARN")).ConfigureAwait(false),
+                _ => new MockGameDataFeed { PerTeam = perTeam, SampleIntervalMs = 100 }
+            };
+
+            long generation = _sourceGeneration + 1;
+            HudSnapshot? pending = null;
+            void Publish(HudSnapshot snap)
+            {
+                lock (_publishLock)
+                {
+                    if (_disposed) return;
+                    if (generation > _sourceGeneration) pending = snap;
+                    if (generation == _sourceGeneration) PublishSourceSnapshot(snap, generation);
+                }
+            }
+
+            next.SnapshotProduced += Publish;
+            try
+            {
+                await next.StartAsync(CancellationToken.None).ConfigureAwait(false);
+                ObjectDisposedException.ThrowIf(_disposed, this);
+            }
+            catch
+            {
+                await DisposeFeedAsync(next, Publish).ConfigureAwait(false);
+                throw;
+            }
+
+            var previous = _activeFeed;
+            var previousHandler = _activeHandler;
+            lock (_publishLock)
+            {
+                _activeFeed = next;
+                _activeHandler = Publish;
+                _mockPerTeam = perTeam;
+                _feedMode = next.Mode;
+                _sourceGeneration = generation;
+                PublishSourceSnapshot(pending ?? new HudSnapshot { Phase = "loading" }, generation);
+                pending = null;
+            }
+            await DisposeFeedAsync(previous, previousHandler).ConfigureAwait(false);
+            _logs.Add($"数据源已切换为: {_feedMode}" + (_feedMode == "mock" ? $" ({_mockPerTeam}v{_mockPerTeam})" : ""));
         }
-        await _feedCts.CancelAsync();
-        _feedCts.Dispose();
-        _feedCts = new CancellationTokenSource();
-
-        _feedMode = normalized;
-        _activeFeed = normalized switch
-        {
-            "real" => new MemoryGameDataFeed(
-                Path.Combine(_paths.AssetsDir, "config", "unit_count_rules.default.ini"),
-                log: m => _logs.Add(m))
-            { SampleIntervalMs = _sampleIntervalMs },
-            "file" when !string.IsNullOrWhiteSpace(jsonPath) => new JsonFileDataFeed(jsonPath)
-            { SampleIntervalMs = 100 },
-            _ => new MockGameDataFeed { PerTeam = _mockPerTeam, SampleIntervalMs = 100 }
-        };
-
-        _activeFeed.SnapshotProduced += OnSnapshot;
-        await _activeFeed.StartAsync(_feedCts.Token);
-        _logs.Add($"数据源已切换为: {_feedMode}" + (_feedMode == "mock" ? $" ({_mockPerTeam}v{_mockPerTeam})" : ""));
+        finally { _feedGate.Release(); }
     }
+
+    private void PublishSourceSnapshot(HudSnapshot snap, long generation) => _hub.PublishSnapshot(snap with
+    {
+        MatchId = $"{generation}:{snap.MatchId ?? snap.Pid.ToString(System.Globalization.CultureInfo.InvariantCulture)}"
+    });
+
+    private async ValueTask DisposeFeedAsync(IGameDataFeed? feed, Action<HudSnapshot>? handler, int timeoutMs = 1500)
+    {
+        if (feed is null) return;
+        if (handler is not null) feed.SnapshotProduced -= handler;
+        try { await feed.DisposeAsync().AsTask().WaitAsync(TimeSpan.FromMilliseconds(timeoutMs)).ConfigureAwait(false); }
+        catch (Exception ex) { _logs.Add($"采集源 {feed.Mode} 停止超时或失败: {ex.Message}", "WARN"); }
+    }
+
+    public int? PreferredGamePid => _activeFeed is MemoryGameDataFeed real ? real.AttachedPid : null;
 
     public AppStatus GetStatus()
     {
@@ -118,6 +167,11 @@ public sealed class ShellIntegrationService : IOverlayHostController, IDisposabl
 
     public HotkeyConfig UpdateHotkeys(bool? enabled, string? toggleVisible, string? toggleTopmost)
     {
+        var dispatcher = System.Windows.Application.Current.Dispatcher;
+        if (!dispatcher.CheckAccess()) return dispatcher.Invoke(() => UpdateHotkeys(enabled, toggleVisible, toggleTopmost));
+        if (_disposed || _hotkeySink is null) return _hotkeyConfig with { Ok = false, Error = "热键窗口不可用" };
+
+        var previous = _hotkeyConfig;
         _hotkeyConfig = _hotkeyConfig with
         {
             Enabled = enabled ?? _hotkeyConfig.Enabled,
@@ -125,7 +179,12 @@ public sealed class ShellIntegrationService : IOverlayHostController, IDisposabl
             ToggleTopmost = string.IsNullOrWhiteSpace(toggleTopmost) ? _hotkeyConfig.ToggleTopmost : toggleTopmost.Trim()
         };
         ApplyHotkeys();
-        return _hotkeyConfig;
+        if (_hotkeyConfig.Ok) return _hotkeyConfig;
+
+        string error = _hotkeyConfig.Error;
+        _hotkeyConfig = previous;
+        ApplyHotkeys();
+        return _hotkeyConfig with { Ok = false, Error = error };
     }
 
     public IReadOnlyList<EnvCheckItem> RunEnvCheck()
@@ -155,64 +214,54 @@ public sealed class ShellIntegrationService : IOverlayHostController, IDisposabl
         return items;
     }
 
-    private bool _disposed;
-
-    public void Dispose()
-    {
-        var feed = CleanupUiAndCancelFeed();
-        if (feed is not null)
-        {
-            _ = Task.Run(async () =>
-            {
-                try { await feed.DisposeAsync().AsTask().WaitAsync(TimeSpan.FromMilliseconds(600)).ConfigureAwait(false); }
-                catch { }
-            });
-        }
-    }
-
     public async ValueTask DisposeAsync()
     {
-        var feed = CleanupUiAndCancelFeed();
-        if (feed is not null)
+        var dispatcher = System.Windows.Application.Current?.Dispatcher;
+        if (dispatcher is not null && !dispatcher.HasShutdownStarted)
         {
-            try { await feed.DisposeAsync().AsTask().WaitAsync(TimeSpan.FromMilliseconds(600)).ConfigureAwait(false); }
-            catch { }
+            if (dispatcher.CheckAccess()) CleanupUi();
+            else await dispatcher.InvokeAsync(CleanupUi);
+        }
+        else
+        {
+            CleanupUi();
+        }
+
+        // 带超时获取切源锁，防止退出时因正在切源或采集卡顿而永久挂起
+        bool acquired = await _feedGate.WaitAsync(TimeSpan.FromMilliseconds(600)).ConfigureAwait(false);
+        try
+        {
+            var feed = _activeFeed;
+            var handler = _activeHandler;
+            _activeFeed = null;
+            _activeHandler = null;
+            await DisposeFeedAsync(feed, handler, timeoutMs: 700).ConfigureAwait(false);
+        }
+        finally
+        {
+            if (acquired) _feedGate.Release();
         }
     }
 
-    private IGameDataFeed? CleanupUiAndCancelFeed()
+    private void CleanupUi()
     {
-        if (_disposed) return null;
+        if (_disposed) return;
         _disposed = true;
-
         try { UnregisterAllHotkeys(); } catch { }
         try { _hotkeySink?.Dispose(); } catch { }
         _hotkeySink = null;
-
         if (_trayIcon is not null)
         {
             try
             {
                 _trayIcon.Visible = false;
+                _trayIcon.ContextMenuStrip?.Dispose();
                 _trayIcon.Dispose();
             }
             catch { }
             _trayIcon = null;
         }
-
-        var feed = _activeFeed;
-        _activeFeed = null;
-        if (feed is not null)
-        {
-            feed.SnapshotProduced -= OnSnapshot;
-        }
-
-        try { _feedCts.Cancel(); } catch { }
-        try { _feedCts.Dispose(); } catch { }
-        return feed;
     }
-
-    private void OnSnapshot(HudSnapshot snap) => _hub.PublishSnapshot(snap);
 
     private void SetupTray(string iconPath)
     {
@@ -229,7 +278,10 @@ public sealed class ShellIntegrationService : IOverlayHostController, IDisposabl
             _logs.Add($"已复制 OBS 地址: {url}");
         });
         menu.Items.Add("切换实机 / Mock 数据源", null, async (_, _) =>
-            await SwitchFeedModeAsync(_feedMode == "real" ? "mock" : "real"));
+        {
+            try { await SwitchFeedModeAsync(_feedMode == "real" ? "mock" : "real"); }
+            catch (Exception ex) { _logs.Add($"切换数据源失败: {ex.Message}", "WARN"); }
+        });
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("退出", null, (_, _) => _onExit());
 
@@ -286,7 +338,7 @@ public sealed class ShellIntegrationService : IOverlayHostController, IDisposabl
             return;
         }
         if (!RegisterHotKey(_hotkeySink.Handle, id, mods, vk))
-            errs.Add($"{label}热键({shortcut})已被占用");
+            errs.Add($"{label}热键({shortcut})注册失败 (Win32 {Marshal.GetLastWin32Error()})");
     }
 
     private void UnregisterAllHotkeys()

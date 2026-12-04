@@ -102,6 +102,7 @@ public sealed class MockGameDataFeed : IGameDataFeed
             Screen = new ScreenLayout
             {
                 Valid = true,
+                CanvasVerified = true,
                 Width = 1920,
                 Height = 1080,
                 Windowed = true,
@@ -165,16 +166,16 @@ public sealed class MockGameDataFeed : IGameDataFeed
 
         IReadOnlyList<SuperWeaponState> supers = isTeamA
             ? [
-                new() { Id = "IronCurtainSpecial", Pct = swLeft == 0 ? 100 : (2700 - swLeft) * 100 / 2700, Ready = swLeft == 0, Total = 2700, Left = swLeft },
-                new() { Id = "NukeSpecial", Pct = 76, Ready = false, Total = 9000, Left = 2160 },
+                new() { Id = "IronCurtainSpecial", Pct = swLeft == 0 ? 100 : (2700 - swLeft) * 100 / 2700, Ready = swLeft == 0, Total = 2700, Left = swLeft, RemainingSec = (int)Math.Ceiling(swLeft / 15.0) },
+                new() { Id = "NukeSpecial", Pct = 76, Ready = false, Total = 9000, Left = 2160, RemainingSec = (int)Math.Ceiling(2160 / 15.0) },
                 new() { Id = "ParaDropSpecial", Pct = 100, Ready = true, Total = 3600, Left = 0 },
-                new() { Id = "EMPulsSpecial", Pct = 42, Ready = false, Total = 4500, Left = 2610 }
+                new() { Id = "EMPulsSpecial", Pct = 42, Ready = false, Total = 4500, Left = 2610, RemainingSec = (int)Math.Ceiling(2610 / 15.0) }
               ]
             : [
-                new() { Id = "PsychicDominatorSpecial", Pct = 88, Ready = false, Total = 9000, Left = 1080 },
-                new() { Id = "BlasticadeSpecial", Pct = drainLeft * 100 / 600, Ready = true, Drain = 2, DrainTotal = 600, Total = 4500, Left = drainLeft },
+                new() { Id = "PsychicDominatorSpecial", Pct = 88, Ready = false, Total = 9000, Left = 1080, RemainingSec = (int)Math.Ceiling(1080 / 15.0) },
+                new() { Id = "BlasticadeSpecial", Pct = drainLeft * 100 / 600, Ready = true, Drain = 2, DrainTotal = 600, Total = 4500, Left = drainLeft, RemainingSec = (int)Math.Ceiling(drainLeft / 15.0) },
                 new() { Id = "GeneticMutatorSpecial", Pct = 100, Ready = true, Total = 5400, Left = 0 },
-                new() { Id = "NanochargeSpecial", Pct = 64, Ready = false, Total = 3600, Left = 1296 }
+                new() { Id = "NanochargeSpecial", Pct = 64, Ready = false, Total = 3600, Left = 1296, RemainingSec = (int)Math.Ceiling(1296 / 15.0) }
               ];
 
         return new PlayerSnapshot

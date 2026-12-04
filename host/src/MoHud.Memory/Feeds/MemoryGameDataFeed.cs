@@ -22,6 +22,11 @@ public sealed class MemoryGameDataFeed : IGameDataFeed
     private Task? _loopTask;
     private uint _lastFrame = uint.MaxValue;
     private long _lastEmitMs;
+    private long _matchEpoch;
+    private uint _scenario;
+    private uint _sampleFrame;
+    private bool _inScenario;
+    private bool _sampleRejected;
 
     public string Mode => "real";
     public int SampleIntervalMs { get; set; } = 50;
@@ -37,24 +42,28 @@ public sealed class MemoryGameDataFeed : IGameDataFeed
 
     public Task StartAsync(CancellationToken ct)
     {
-        _cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-        _loopTask = Task.Run(() => RunLoopAsync(_cts.Token), _cts.Token);
+        var source = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        _cts = source;
+        _loopTask = Task.Run(() => RunLoopAsync(source.Token), source.Token);
         return Task.CompletedTask;
     }
 
     public async Task StopAsync()
     {
-        if (_cts is not null)
+        var source = _cts;
+        _cts = null;
+        try
         {
-            await _cts.CancelAsync().ConfigureAwait(false);
-            if (_loopTask is not null)
-            {
-                try { await _loopTask.ConfigureAwait(false); } catch (OperationCanceledException) { }
-            }
-            _cts.Dispose();
-            _cts = null;
+            if (source is null) return;
+            await source.CancelAsync().ConfigureAwait(false);
+            if (_loopTask is not null) await _loopTask.ConfigureAwait(false);
         }
-        AttachedPid = 0;
+        catch (OperationCanceledException) when (source?.IsCancellationRequested == true) { }
+        finally
+        {
+            source?.Dispose();
+            AttachedPid = 0;
+        }
     }
 
     public ValueTask DisposeAsync() => new(StopAsync());
@@ -65,35 +74,74 @@ public sealed class MemoryGameDataFeed : IGameDataFeed
     public HudSnapshot CollectFromReader(IMemoryReader reader, string? gameInstallDir, bool clientRunning)
     {
         long nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-        var meta = _matchCollector.Collect(reader, gameInstallDir);
-        var houses = _houseCollector.Collect(reader, meta.ObserverPtr);
-        bool matchReady = houses.Count > 0 && (meta.Frame > 0 || meta.Screen.Valid);
-        string phase = _session.ComputePhase(reader.IsAttached, matchReady, clientRunning, nowMs);
+        if (!reader.TryReadUInt32(YrOffsets.Scenario, out uint scenario) ||
+            !reader.TryReadUInt32(YrOffsets.CurrentFrame, out uint frame))
+            throw new InvalidDataException("Missing match anchor");
 
+        if (scenario == 0)
+        {
+            if (_inScenario) ResetMatch();
+            return new HudSnapshot
+            {
+                Pid = reader.ProcessId,
+                TimestampMs = nowMs,
+                ClientRunning = clientRunning,
+                Phase = _session.ComputePhase(reader.IsAttached, false, clientRunning, nowMs)
+            };
+        }
+
+        if (!_inScenario || scenario != _scenario || unchecked((int)(frame - _sampleFrame)) < 0)
+        {
+            ResetMatch();
+            _scenario = scenario;
+            _inScenario = true;
+            _matchEpoch++;
+        }
+        _sampleFrame = frame;
+
+        var meta = _matchCollector.Collect(reader, gameInstallDir);
+        var houses = _houseCollector.Collect(reader, meta.ObserverPtr, meta.ScenarioHouseIndices);
+        bool matchReady = frame > 0 && houses.Any(h => !h.BaseSnapshot.IsObserverHouse);
         var (menuOpen, menuSignals) = ProcessSession.DetectMenu(reader, reader.ProcessId);
-        var ownerSet = houses.Select(h => h.HousePtr).ToHashSet();
-        var units = _unitCollector.Collect(reader, ownerSet);
-        var supers = _prodCollector.CollectSupers(reader, meta.Frame, ownerSet);
 
         var players = new List<PlayerSnapshot>(houses.Count);
-        foreach (var h in houses)
+        int skipped = 0;
+        if (matchReady)
         {
-            var queues = _prodCollector.CollectQueues(reader, h.PrimaryFactories);
-            units.ByOwner.TryGetValue(h.HousePtr, out var unitList);
-            supers.TryGetValue(h.HousePtr, out var superList);
+            var ownerSet = houses.Select(h => h.HousePtr).ToHashSet();
+            var units = _unitCollector.Collect(reader, ownerSet);
+            if (!reader.TryReadUInt32(YrOffsets.CurrentFrame, out uint productionFrame))
+                throw new InvalidDataException("Missing production frame anchor");
+            var supers = _prodCollector.CollectSupers(reader, productionFrame, ownerSet);
+            skipped = units.SkippedCount;
 
-            players.Add(h.BaseSnapshot with
+            foreach (var h in houses)
             {
-                Queues = queues,
-                UnitTypes = unitList ?? [],
-                Supers = superList ?? []
-            });
+                var queues = _prodCollector.CollectQueues(reader, h.PrimaryFactories, h.HousePtr);
+                units.ByOwner.TryGetValue(h.HousePtr, out var unitList);
+                supers.TryGetValue(h.HousePtr, out var superList);
+
+                players.Add(h.BaseSnapshot with
+                {
+                    Queues = queues,
+                    UnitTypes = unitList ?? [],
+                    Supers = superList ?? []
+                });
+            }
         }
+
+        // 仅在 Scenario 切换或帧号回退（读档/切局）时拒帧，避免后期千单位扫描耗时 > 8 帧导致误拒雪崩
+        if (!reader.TryReadUInt32(YrOffsets.Scenario, out uint verifyScenario) || verifyScenario != scenario ||
+            !reader.TryReadUInt32(YrOffsets.CurrentFrame, out uint verifyFrame) || unchecked((int)(verifyFrame - frame)) < 0)
+            throw new InvalidDataException("Match changed during sampling");
+
+        string phase = _session.ComputePhase(reader.IsAttached, matchReady, clientRunning, nowMs);
 
         return new HudSnapshot
         {
             Ok = matchReady,
             Pid = reader.ProcessId,
+            MatchId = $"{reader.ProcessId}:{_matchEpoch}",
             TimestampMs = nowMs,
             Phase = phase,
             ClientRunning = clientRunning,
@@ -112,7 +160,7 @@ public sealed class MemoryGameDataFeed : IGameDataFeed
             SessionFile = meta.SessionFile,
             Options = meta.Options,
             Observer = meta.Observer,
-            UnitAggSkipped = units.SkippedCount,
+            UnitAggSkipped = skipped,
             Screen = meta.Screen,
             NodeNames = meta.NodeNames,
             Players = players
@@ -138,7 +186,7 @@ public sealed class MemoryGameDataFeed : IGameDataFeed
                 _log?.Invoke($"游戏进程已退出 (PID={reader.ProcessId})，回到等待态");
                 reader.Detach();
                 AttachedPid = 0;
-                ClearAllCaches();
+                ResetMatch();
             }
 
             if (!reader.IsAttached)
@@ -147,7 +195,7 @@ public sealed class MemoryGameDataFeed : IGameDataFeed
                 if (located is not null && reader.Attach(located.Value.Pid))
                 {
                     AttachedPid = located.Value.Pid;
-                    ClearAllCaches();
+                    ResetMatch();
                     _log?.Invoke($"已只读附加游戏进程 gamemd.exe (PID={AttachedPid})");
                 }
             }
@@ -158,10 +206,19 @@ public sealed class MemoryGameDataFeed : IGameDataFeed
                 // 逻辑帧变化或距上次推送超过 500ms（保证暂停/加载态保活）即刻采集推送
                 if (frame != _lastFrame || nowMs - _lastEmitMs >= 500)
                 {
-                    var snap = CollectFromReader(reader, _session.GameInstallDir, true);
-                    _lastFrame = frame;
-                    _lastEmitMs = nowMs;
-                    SnapshotProduced?.Invoke(snap);
+                    try
+                    {
+                        var snap = CollectFromReader(reader, _session.GameInstallDir, true);
+                        SnapshotProduced?.Invoke(snap);
+                        _lastFrame = frame;
+                        _lastEmitMs = nowMs;
+                        _sampleRejected = false;
+                    }
+                    catch (Exception ex) when (ex is InvalidDataException or ArgumentException or System.Text.Json.JsonException)
+                    {
+                        if (!_sampleRejected) _log?.Invoke($"已跳过瞬时撕裂采样: {ex.Message}");
+                        _sampleRejected = true;
+                    }
                 }
                 await Task.Delay(Math.Clamp(SampleIntervalMs, 16, 1000), ct);
             }
@@ -185,9 +242,17 @@ public sealed class MemoryGameDataFeed : IGameDataFeed
         }
     }
 
-    private void ClearAllCaches()
+    private void ResetMatch()
     {
+        _inScenario = false;
+        _scenario = 0;
         _lastFrame = uint.MaxValue;
+        _matchCollector.ResetSpawnMetadata();
+        ClearCollectorCaches();
+    }
+
+    private void ClearCollectorCaches()
+    {
         _houseCollector.ClearCache();
         _unitCollector.ClearCache();
         _prodCollector.ClearCache();

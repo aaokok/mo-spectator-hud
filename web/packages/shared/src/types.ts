@@ -22,6 +22,7 @@ export interface ScreenLayout {
   width: number;
   height: number;
   windowed: boolean;
+  canvas_verified?: boolean;
   sidebar_side: number;
   view_rect: [number, number, number, number];
   sidebar_rect: [number, number, number, number];
@@ -66,6 +67,7 @@ export interface SuperWeaponState {
   suspended: boolean;
   total: number;
   left: number;
+  remaining_sec?: number | null;
   drain: number;
   drain_total: number;
   manual: boolean;
@@ -124,6 +126,7 @@ export interface HudSnapshot {
   phase: 'no_client' | 'lobby' | 'loading' | 'match' | 'post_match' | string;
   client_running: boolean;
   frame: number;
+  match_id?: string | null;
   elapsed_sec: number;
   paused: boolean;
   menu_open: boolean;

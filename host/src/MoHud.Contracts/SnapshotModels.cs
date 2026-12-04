@@ -11,6 +11,7 @@ public sealed record HudSnapshot
     [JsonPropertyName("ok")] public bool Ok { get; init; }
     [JsonPropertyName("pid")] public int Pid { get; init; }
     [JsonPropertyName("ts")] public long TimestampMs { get; init; }
+    [JsonPropertyName("match_id")] public string? MatchId { get; init; }
     [JsonPropertyName("phase")] public string Phase { get; init; } = "no_client";
     [JsonPropertyName("client_running")] public bool ClientRunning { get; init; }
     [JsonPropertyName("frame")] public uint Frame { get; init; }
@@ -58,6 +59,7 @@ public sealed record ScreenLayout
     [JsonPropertyName("valid")] public bool Valid { get; init; }
     [JsonPropertyName("width")] public int Width { get; init; }
     [JsonPropertyName("height")] public int Height { get; init; }
+    [JsonPropertyName("canvas_verified")] public bool CanvasVerified { get; init; }
     [JsonPropertyName("windowed")] public bool Windowed { get; init; }
     [JsonPropertyName("sidebar_side")] public int SidebarSide { get; init; } = 1;
     [JsonPropertyName("view_rect")] public int[] ViewRect { get; init; } = [0, 0, 0, 0];
@@ -144,6 +146,7 @@ public sealed record SuperWeaponState
     [JsonPropertyName("suspended")] public bool Suspended { get; init; }
     [JsonPropertyName("total")] public int Total { get; init; }
     [JsonPropertyName("left")] public int Left { get; init; }
+    [JsonPropertyName("remaining_sec")] public int? RemainingSec { get; init; }
     [JsonPropertyName("drain")] public int Drain { get; init; }
     [JsonPropertyName("drain_total")] public int DrainTotal { get; init; }
     [JsonPropertyName("manual")] public bool Manual { get; init; } = true;

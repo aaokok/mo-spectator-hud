@@ -17,8 +17,6 @@ public sealed class ControlStore
 
     private ControlState _current;
 
-    public event Action<ControlState>? Changed;
-
     public ControlStore(string dataDir)
     {
         Directory.CreateDirectory(dataDir);
@@ -33,28 +31,22 @@ public sealed class ControlStore
 
     public ControlState Replace(ControlState next)
     {
-        ControlState sanitized = Sanitize(next);
-        string json;
-        lock (_lock)
-        {
-            _current = sanitized;
-            json = JsonSerializer.Serialize(_current, JsonOpts);
-            SaveAtomically(_filePath, json);
-        }
-
-        string compact = JsonSerializer.Serialize(sanitized);
-        foreach (var ch in _subs.Values)
-            ch.Writer.TryWrite(compact);
-        Changed?.Invoke(sanitized);
-        return sanitized;
+        lock (_lock) return Commit(Sanitize(next));
     }
 
     public ControlState Patch(JsonElement patchObj)
     {
-        if (patchObj.ValueKind != JsonValueKind.Object) return Get();
-        ControlState current = Get();
-        var merged = MergePatch(current, patchObj);
-        return Replace(merged);
+        if (patchObj.ValueKind != JsonValueKind.Object) throw new JsonException("配置补丁必须是 JSON 对象");
+        lock (_lock) return Commit(Sanitize(MergePatch(_current, patchObj)));
+    }
+
+    private ControlState Commit(ControlState next)
+    {
+        string compact = JsonSerializer.Serialize(next);
+        SaveAtomically(_filePath, JsonSerializer.Serialize(next, JsonOpts));
+        _current = next;
+        foreach (var ch in _subs.Values) ch.Writer.TryWrite(compact);
+        return next;
     }
 
     public (Guid Id, ChannelReader<string> Reader) Subscribe()
@@ -65,8 +57,11 @@ public sealed class ControlStore
             FullMode = BoundedChannelFullMode.DropOldest,
             SingleReader = true
         });
-        _subs[id] = ch;
-        ch.Writer.TryWrite(JsonSerializer.Serialize(Get()));
+        lock (_lock)
+        {
+            _subs[id] = ch;
+            ch.Writer.TryWrite(JsonSerializer.Serialize(_current));
+        }
         return (id, ch.Reader);
     }
 
@@ -80,6 +75,8 @@ public sealed class ControlStore
         var baseNode = JsonSerializer.SerializeToNode(baseState)!.AsObject();
         foreach (var prop in patch.EnumerateObject())
         {
+            if (baseNode.ContainsKey(prop.Name) && prop.Value.ValueKind == JsonValueKind.Null)
+                throw new JsonException($"{prop.Name} 不接受 null");
             baseNode[prop.Name] = System.Text.Json.Nodes.JsonNode.Parse(prop.Value.GetRawText());
         }
         return baseNode.Deserialize<ControlState>() ?? baseState;
@@ -108,9 +105,25 @@ public sealed class ControlStore
             HiddenCountMode = countMode,
             UnitPriority = validPrio,
             PinnedUnits = pinned,
-            LayoutId = string.IsNullOrWhiteSpace(s.LayoutId) ? "esports-default" : s.LayoutId.Trim()
+            MatchName = s.MatchName ?? new ControlState().MatchName,
+            ModeLabel = s.ModeLabel ?? "",
+            HiddenUnits = CleanList(s.HiddenUnits),
+            HiddenTags = CleanList(s.HiddenTags),
+            HiddenSupers = CleanList(s.HiddenSupers),
+            SuperPriority = CleanList(s.SuperPriority),
+            UnitIconOverrides = (s.UnitIconOverrides ?? new Dictionary<string, string>())
+                .Where(pair => !string.IsNullOrWhiteSpace(pair.Key) && !string.IsNullOrWhiteSpace(pair.Value))
+                .ToDictionary(pair => pair.Key, pair => pair.Value),
+            LayoutId = s.LayoutId?.Trim() switch
+            {
+                null or "" or "esports-default" or "custom-reserved" => new ControlState().LayoutId,
+                var layoutId => layoutId
+            }
         };
     }
+
+    private static IReadOnlyList<string> CleanList(IReadOnlyList<string>? items) =>
+        (items ?? []).Where(x => !string.IsNullOrWhiteSpace(x)).ToArray();
 
     private static ControlState LoadFromDisk(string path)
     {

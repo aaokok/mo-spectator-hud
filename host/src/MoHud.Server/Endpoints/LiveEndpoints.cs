@@ -67,6 +67,8 @@ public static class LiveEndpoints
                 if (cursorReader is not null)
                     tasks.Add(PumpChannelAsync(cursorReader, "cursor", SendAsync, ct));
 
+                await Task.WhenAny(tasks);
+                await linkedCts.CancelAsync();
                 await Task.WhenAll(tasks);
             }
             catch (OperationCanceledException) { }
@@ -139,7 +141,7 @@ public static class LiveEndpoints
         {
             host.UpdateCursorRegions(regions);
             return Results.NoContent();
-        }).AddEndpointFilter(LocalOriginFilter.InvokeAsync);
+        });
     }
 
     private static async Task PumpChannelAsync(
@@ -178,7 +180,17 @@ public static class LiveEndpoints
     internal static async Task WriteSseEventAsync(HttpContext ctx, string eventName, string data, CancellationToken ct)
     {
         string frame = $"event: {eventName}\ndata: {data}\n\n";
-        await ctx.Response.Body.WriteAsync(Encoding.UTF8.GetBytes(frame), ct);
-        await ctx.Response.Body.FlushAsync(ct);
+        using var writeDeadline = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        writeDeadline.CancelAfter(TimeSpan.FromSeconds(5));
+        try
+        {
+            await ctx.Response.Body.WriteAsync(Encoding.UTF8.GetBytes(frame), writeDeadline.Token);
+            await ctx.Response.Body.FlushAsync(writeDeadline.Token);
+        }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+        {
+            ctx.Abort();
+            throw;
+        }
     }
 }

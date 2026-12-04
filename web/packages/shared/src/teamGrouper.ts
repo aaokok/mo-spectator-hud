@@ -28,6 +28,7 @@ export interface MatchViewModel {
   menuOpen: boolean;
   ffa: boolean;
   perTeam: number;
+  teamSizes: readonly [number, number];
   teams: [TeamColumn, TeamColumn];
 }
 
@@ -38,7 +39,8 @@ function bitSet(mask: number, index: number): boolean {
 /**
  * 按 HouseClass.ArrayIndex 互置位并查集分队（team 字段游戏内恒 0 不可用）。
  */
-export function groupPlayersByAlliance(players: PlayerSnapshot[]): PlayerSnapshot[][] {
+export function groupPlayersByAlliance(roster: PlayerSnapshot[]): PlayerSnapshot[][] {
+  const players = [...roster].sort((a, b) => a.index - b.index);
   const parent = players.map((_, i) => i);
   const find = (i: number): number => {
     let cur = i;
@@ -81,7 +83,7 @@ export function packIntoTwoColumns(groups: PlayerSnapshot[][]): { columns: [Play
       ffa: false
     };
   }
-  const sorted = [...groups].sort((a, b) => b.length - a.length);
+  const sorted = [...groups].sort((a, b) => b.length - a.length || a[0].index - b[0].index);
   const cols: [PlayerSnapshot[], PlayerSnapshot[]] = [[], []];
   for (const g of sorted) {
     const target = cols[0].length <= cols[1].length ? 0 : 1;
@@ -109,10 +111,53 @@ function toPlayerView(p: PlayerSnapshot, teamKey: 'A' | 'B'): PlayerView {
   };
 }
 
-export function buildMatchViewModel(snapshot: HudSnapshot): MatchViewModel {
+/** Keep the broadcast sides assigned at the start of a match, including vacant slots. */
+export class MatchRoster {
+  private readonly sides = new Map<number, 0 | 1>();
+  private ffa = false;
+
+  reset() {
+    this.sides.clear();
+    this.ffa = false;
+  }
+
+  assign(groups: PlayerSnapshot[][]) {
+    if (this.sides.size === 0) {
+      const packed = packIntoTwoColumns(groups);
+      for (const p of packed.columns[0]) this.sides.set(p.index, 0);
+      for (const p of packed.columns[1]) this.sides.set(p.index, 1);
+      this.ffa = packed.ffa;
+    }
+    const columns: [PlayerSnapshot[], PlayerSnapshot[]] = [[], []];
+    const sizes: [number, number] = [0, 0];
+    for (const side of this.sides.values()) sizes[side]++;
+    if (groups.some(group => group.some(player => !this.sides.has(player.index)))) this.ffa ||= groups.length > 2;
+    for (const group of groups) {
+      const votes = [0, 0];
+      for (const player of group) {
+        const side = this.sides.get(player.index);
+        if (side !== undefined) votes[side]++;
+      }
+      const preferred = votes[0] === votes[1] ? (sizes[0] <= sizes[1] ? 0 : 1) : (votes[0] > votes[1] ? 0 : 1);
+      for (const player of group) {
+        let side = this.sides.get(player.index);
+        if (side === undefined) {
+          side = preferred;
+          this.sides.set(player.index, side);
+          sizes[side]++;
+        }
+        columns[side].push(player);
+      }
+    }
+    for (const col of columns) col.sort((a, b) => a.index - b.index);
+    return { columns, ffa: this.ffa, sizes };
+  }
+}
+
+export function buildMatchViewModel(snapshot: HudSnapshot, displayRoster = new MatchRoster()): MatchViewModel {
   const roster = (snapshot.players ?? []).filter(p => !p.is_observer_house);
   const groups = groupPlayersByAlliance(roster);
-  const { columns, ffa } = packIntoTwoColumns(groups);
+  const { columns, ffa, sizes } = displayRoster.assign(groups);
 
   const teamA: TeamColumn = {
     key: 'A',
@@ -125,7 +170,7 @@ export function buildMatchViewModel(snapshot: HudSnapshot): MatchViewModel {
     players: columns[1].map(p => toPlayerView(p, 'B'))
   };
 
-  const perTeam = Math.max(1, Math.min(3, Math.max(teamA.players.length, teamB.players.length)));
+  const perTeam = Math.max(1, ...sizes);
   const mapName = (snapshot.map_uiname || '').trim()
     || (snapshot.map || '').trim()
     || (snapshot.map_file || '').trim()
@@ -140,6 +185,7 @@ export function buildMatchViewModel(snapshot: HudSnapshot): MatchViewModel {
     menuOpen: Boolean(snapshot.menu_open),
     ffa,
     perTeam,
+    teamSizes: sizes,
     teams: [teamA, teamB]
   };
 }

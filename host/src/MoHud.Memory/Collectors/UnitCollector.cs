@@ -1,4 +1,3 @@
-using System.Buffers.Binary;
 using MoHud.Contracts;
 using MoHud.Memory.Core;
 using MoHud.Memory.Rules;
@@ -19,16 +18,12 @@ public sealed class UnitCollector
     private sealed class AggBucket
     {
         public string Id { get; }
-        public int MaxUnitHp { get; }
+        public long TotalMaxHp;
         public int Count;
-        public int TotalHp;
+        public long TotalHp;
         public int MaxVet;
 
-        public AggBucket(string id, int maxUnitHp)
-        {
-            Id = id;
-            MaxUnitHp = Math.Max(1, maxUnitHp);
-        }
+        public AggBucket(string id) => Id = id;
     }
 
     private readonly UnitFilterRules _rules;
@@ -57,8 +52,8 @@ public sealed class UnitCollector
                 {
                     Id = b.Id,
                     Count = b.Count,
-                    Hp = b.TotalHp,
-                    MaxHp = b.Count * b.MaxUnitHp,
+                    Hp = (int)Math.Min(b.TotalHp, int.MaxValue),
+                    MaxHp = (int)Math.Min(b.TotalMaxHp, int.MaxValue),
                     Veterancy = b.MaxVet
                 })
                 .ToList();
@@ -75,44 +70,46 @@ public sealed class UnitCollector
         IReadOnlySet<uint> validOwners,
         Dictionary<uint, Dictionary<string, AggBucket>> dest)
     {
-        if (!reader.TryReadUInt32(arrayAddr + YrOffsets.VecItems, out uint items) || items == 0) return 0;
-        if (!reader.TryReadInt32(arrayAddr + YrOffsets.VecCount, out int count) || count <= 0 || count > 8192) return 0;
-
-        var ptrBuf = new byte[count * 4];
-        if (!reader.TryReadBytes(items, ptrBuf)) return 0;
+        if (!reader.TryReadPointerVector(arrayAddr, 8192, out var pointers))
+            throw new InvalidDataException("Unit vector changed during sampling");
 
         int skipped = 0;
-        for (int i = 0; i < count; i++)
+        foreach (uint objPtr in pointers)
         {
-            uint objPtr = BinaryPrimitives.ReadUInt32LittleEndian(ptrBuf.AsSpan(i * 4, 4));
-            if (objPtr == 0) continue;
+            if (objPtr == 0 || !MemoryReaderExtensions.IsPointerRange(objPtr, (uint)typePtrOffset + 4))
+                continue;
 
             if (!reader.TryReadByte(objPtr + YrOffsets.ObjIsAlive, out byte isAlive) || isAlive == 0) continue;
             if (!reader.TryReadUInt32(objPtr + YrOffsets.TechnoOwner, out uint owner) || !validOwners.Contains(owner)) continue;
 
-            reader.TryReadByte(objPtr + YrOffsets.ObjInLimbo, out byte inLimboByte);
+            if (!reader.TryReadByte(objPtr + YrOffsets.ObjInLimbo, out byte inLimboByte) ||
+                !reader.TryReadUInt32(objPtr + YrOffsets.TechnoTransporter, out uint transporter))
+                continue;
+
             bool inLimbo = inLimboByte != 0;
-            reader.TryReadUInt32(objPtr + YrOffsets.TechnoTransporter, out uint transporter);
             bool hasTransporter = transporter != 0;
 
             // R15：非载具内乘员的 limbo（工厂排队/待部署）剔除；载具内乘员放行
             if (inLimbo && !hasTransporter) continue;
 
-            if (!reader.TryReadUInt32(objPtr + (uint)typePtrOffset, out uint typePtr) || typePtr == 0) continue;
-            var meta = ReadTypeMeta(reader, typePtr);
-            if (string.IsNullOrEmpty(meta.Id)) continue;
+            if (!reader.TryReadUInt32(objPtr + (uint)typePtrOffset, out uint typePtr) ||
+                !MemoryReaderExtensions.IsPointerRange(typePtr, YrOffsets.TypeSpawned + 1))
+                continue;
 
-            // R16：子机与特殊单位规则剔除
+            var meta = ReadTypeMeta(reader, typePtr);
+            if (meta is null || string.IsNullOrEmpty(meta.Id)) continue;
+
+            // R16：子机与特殊单位规则剔除（必须在血量校验前过滤，防止假载荷 Strength=0 误伤整帧）
             if (meta.Spawned || _rules.ShouldExclude(meta.Id, inLimbo, hasTransporter))
             {
                 skipped++;
                 continue;
             }
 
-            // 血量与老兵度（Veterancy @+0x150 为 float 4B，严禁读成 double）
-            reader.TryReadInt32(objPtr + YrOffsets.ObjHealth, out int hp);
+            // 血量与老兵度（VeterancyStruct @+0x150 为 float 4B：>=1.0 老兵，>=2.0 精英）
+            if (!reader.TryReadInt32(objPtr + YrOffsets.ObjHealth, out int hp)) continue;
             reader.TryReadSingle(objPtr + YrOffsets.TechnoVeterancy, out float vetRaw);
-            int vet = vetRaw >= 1.5f ? 2 : vetRaw >= 0.5f ? 1 : 0;
+            int vet = !float.IsFinite(vetRaw) ? 0 : vetRaw >= 2f ? 2 : vetRaw >= 1f ? 1 : 0;
 
             string canonicalId = _rules.NormalizeMorphId(meta.Id);
             if (!dest.TryGetValue(owner, out var ownerMap))
@@ -122,23 +119,26 @@ public sealed class UnitCollector
             }
             if (!ownerMap.TryGetValue(canonicalId, out var bucket))
             {
-                bucket = new AggBucket(canonicalId, meta.Strength);
+                bucket = new AggBucket(canonicalId);
                 ownerMap[canonicalId] = bucket;
             }
 
             bucket.Count++;
             bucket.TotalHp += Math.Max(0, hp);
+            bucket.TotalMaxHp += meta.Strength;
             if (vet > bucket.MaxVet) bucket.MaxVet = vet;
         }
         return skipped;
     }
 
-    private TypeMeta ReadTypeMeta(IMemoryReader reader, uint typePtr)
+    private TypeMeta? ReadTypeMeta(IMemoryReader reader, uint typePtr)
     {
         if (_typeCache.TryGetValue(typePtr, out var cached)) return cached;
         string id = reader.ReadAsciiString(typePtr + YrOffsets.TypeId, 24);
-        reader.TryReadInt32(typePtr + YrOffsets.TypeStrength, out int strength);
-        reader.TryReadByte(typePtr + YrOffsets.TypeSpawned, out byte spawned);
+        if (string.IsNullOrEmpty(id)) return null;
+        if (!reader.TryReadInt32(typePtr + YrOffsets.TypeStrength, out int strength) ||
+            !reader.TryReadByte(typePtr + YrOffsets.TypeSpawned, out byte spawned))
+            return null;
         var meta = new TypeMeta(id, strength > 0 ? strength : 1, spawned != 0);
         _typeCache[typePtr] = meta;
         return meta;

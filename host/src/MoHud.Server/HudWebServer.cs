@@ -39,9 +39,10 @@ public sealed class HudWebServer : IAsyncDisposable
         Exception? lastErr = null;
         for (int port = preferredPort; port <= maxPort; port++)
         {
+            WebApplication? app = null;
             try
             {
-                var app = BuildApp(port, paths, snapshotHub, controlStore, logStore, hostController);
+                app = BuildApp(port, paths, snapshotHub, controlStore, logStore, hostController);
                 await app.StartAsync();
                 _app = app;
                 Port = port;
@@ -51,6 +52,7 @@ public sealed class HudWebServer : IAsyncDisposable
             catch (Exception ex)
             {
                 lastErr = ex;
+                if (app is not null) await app.DisposeAsync();
             }
         }
         throw new InvalidOperationException($"端口 {preferredPort}-{maxPort} 全部不可用", lastErr);
@@ -95,22 +97,52 @@ public sealed class HudWebServer : IAsyncDisposable
 
         var app = builder.Build();
 
-        // 本地前端开发服务器（Vite）跨域调试支持
+        var token = Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32));
+        var devOrigins = (Environment.GetEnvironmentVariable("MOHUD_DEV_ORIGINS") ?? "")
+            .Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+            .Where(LocalOriginFilter.IsLoopbackOrigin).ToHashSet(StringComparer.OrdinalIgnoreCase);
         app.Use(async (ctx, next) =>
         {
-            if (ctx.Request.Headers.TryGetValue("Origin", out var origin) &&
-                LocalOriginFilter.IsTrustedLocalOrigin(origin.ToString()))
+            var host = ctx.Request.Host;
+            if (host.Port != ctx.Connection.LocalPort || !LocalOriginFilter.IsLoopbackHost(host.Host))
+            {
+                ctx.Response.StatusCode = StatusCodes.Status400BadRequest;
+                return;
+            }
+
+            string origin = ctx.Request.Headers.Origin.ToString();
+            bool dev = devOrigins.Contains(origin);
+            bool trustedOrigin = dev || string.Equals(origin, $"http://{host.Value}", StringComparison.OrdinalIgnoreCase);
+            if (dev)
             {
                 ctx.Response.Headers.AccessControlAllowOrigin = origin;
-                ctx.Response.Headers.AccessControlAllowMethods = "GET, POST, OPTIONS";
-                ctx.Response.Headers.AccessControlAllowHeaders = "Content-Type";
+                ctx.Response.Headers.Vary = "Origin";
                 if (HttpMethods.IsOptions(ctx.Request.Method))
                 {
+                    ctx.Response.Headers.AccessControlAllowMethods = "GET, POST";
+                    ctx.Response.Headers.AccessControlAllowHeaders = "Content-Type, X-MoHud-Write-Token";
                     ctx.Response.StatusCode = StatusCodes.Status204NoContent;
                     return;
                 }
             }
+
+            bool api = ctx.Request.Path.StartsWithSegments("/api");
+            bool tokenRequest = ctx.Request.Path == "/api/app/write-token";
+            if (api && (tokenRequest || !HttpMethods.IsGet(ctx.Request.Method) && !HttpMethods.IsHead(ctx.Request.Method)))
+            {
+                if ((ctx.Request.Headers.ContainsKey("Origin") && !trustedOrigin) ||
+                    (!tokenRequest && !LocalOriginFilter.HasWriteToken(ctx.Request, token)))
+                {
+                    ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
+                    return;
+                }
+            }
             await next();
+        });
+        app.MapGet("/api/app/write-token", (HttpContext ctx) =>
+        {
+            ctx.Response.Headers.CacheControl = "no-store";
+            return Results.Json(new { token });
         });
 
         app.MapLiveEndpoints();

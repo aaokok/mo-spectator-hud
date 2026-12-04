@@ -25,7 +25,7 @@ const INITIAL_CONTROL: ControlState = {
   score_l: 0,
   score_r: 0,
   mode_label: '',
-  layout_id: 'esports-default',
+  layout_id: 'esports-wing',
   yield_top_left: false,
   auto_hide_on_blur: true,
   cursor_indicator: false,

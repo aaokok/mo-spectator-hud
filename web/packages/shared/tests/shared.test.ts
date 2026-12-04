@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildMatchViewModel,
+  groupPlayersByAlliance,
+  MatchRoster,
   getFactionCn,
   getFlagUrl,
   getStolenTechLevel,
@@ -104,6 +106,23 @@ describe('@mo-hud/shared', () => {
     expect(vm.ffa).toBe(false);
     expect(vm.teams[0].players.map(p => p.displayName)).toEqual(['A1', 'A2']);
     expect(vm.teams[1].players.map(p => p.displayName)).toEqual(['B1', 'B2']);
+  });
+
+  it('keeps FFA sides deterministic across reordered packets and departures', () => {
+    const players = [0, 1, 2, 3, 4].map(index => makePlayer({ index, allies_mask: 1 << index }));
+    players[0].allies_mask |= 1 << 1; // unilateral alliance must not merge the players
+    const roster = new MatchRoster();
+    const groups = groupPlayersByAlliance(players);
+    expect(groups).toHaveLength(5);
+    const indices = (r: ReturnType<MatchRoster['assign']>) => r.columns.map(col => col.map(p => p.index));
+    const first = roster.assign(groups);
+    expect(first.ffa).toBe(true);
+    expect(indices(first)).toEqual([[0, 2, 4], [1, 3]]);
+    expect(indices(new MatchRoster().assign(groupPlayersByAlliance([...players].reverse())))).toEqual(indices(first));
+    const departed = roster.assign(groupPlayersByAlliance(players.slice(2).reverse()));
+    expect(departed.ffa).toBe(true);
+    expect(departed.sizes).toEqual([3, 2]);
+    expect(indices(departed)).toEqual([[2, 4], [3]]);
   });
 
   it('decodes Ares 32-bit StolenTech pairs accurately', () => {

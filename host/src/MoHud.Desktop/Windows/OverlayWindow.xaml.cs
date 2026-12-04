@@ -55,11 +55,7 @@ public partial class OverlayWindow : Window
         try { Close(); } catch { }
     }
 
-    public void ApplyPhysicalBounds(PhysicalRect rect, bool topmost)
-    {
-        if (Hwnd == 0) return;
-        WindowInterop.SetOverlayBounds(Hwnd, rect, topmost);
-    }
+    public bool ApplyPhysicalBounds(PhysicalRect rect) => WindowInterop.SetOverlayBounds(Hwnd, rect);
 
     public void ApplyVisibility(bool visible, bool topmost)
     {

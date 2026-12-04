@@ -100,6 +100,7 @@ public sealed class MemoryCollectorsTests
         mem.Alloc(0x00AC1000u, 0x400);
         mem.Alloc(0x00B72F40u, 0x100);
 
+        const uint scenarioPtr = 0x0F000000u;
         const uint housePtr = 0x10000000u;
         const uint houseTypePtr = 0x11000000u;
         const uint aresExtPtr = 0x12000000u;
@@ -114,6 +115,7 @@ public sealed class MemoryCollectorsTests
         const uint superPtr = 0x18100000u;
         const uint swTypePtr = 0x18200000u;
 
+        mem.Alloc(scenarioPtr, 0x2000);
         mem.Alloc(housePtr, 0x17000);
         mem.Alloc(houseTypePtr, 0x200);
         mem.Alloc(aresExtPtr, 0x100);
@@ -130,8 +132,15 @@ public sealed class MemoryCollectorsTests
 
         // 帧与 House 数组
         mem.WriteUInt32(YrOffsets.CurrentFrame, 900);
+        mem.WriteUInt32(YrOffsets.Scenario, scenarioPtr);
+        mem.WriteAscii(scenarioPtr + 0x125C, "fixture.map");
+        mem.WriteUtf16(scenarioPtr + 0x1360, "Fixture Map");
+        mem.WriteAscii(scenarioPtr + 0x13BA, "FixtureUiName");
+        mem.WriteInt32(scenarioPtr + 0x0614, 600);
+        mem.WriteInt32(scenarioPtr + 0x061C, 60);
         mem.WriteUInt32(YrOffsets.HouseArray + YrOffsets.VecItems, houseItemsPtr);
         mem.WriteInt32(YrOffsets.HouseArray + YrOffsets.VecCount, 1);
+        mem.WriteInt32(YrOffsets.HouseArray + YrOffsets.VecCapacity, 16);
         mem.WriteUInt32(houseItemsPtr, housePtr);
 
         // House 数据
@@ -151,6 +160,7 @@ public sealed class MemoryCollectorsTests
         // Unit 表（1 辆精英天启 + 1 架应被过滤的 Spawned 子机）
         mem.WriteUInt32(YrOffsets.UnitArray + YrOffsets.VecItems, unitItemsPtr);
         mem.WriteInt32(YrOffsets.UnitArray + YrOffsets.VecCount, 2);
+        mem.WriteInt32(YrOffsets.UnitArray + YrOffsets.VecCapacity, 16);
         mem.WriteUInt32(unitItemsPtr, unit1Ptr);
         mem.WriteUInt32(unitItemsPtr + 4, unit2SpawnedPtr);
 
@@ -173,10 +183,12 @@ public sealed class MemoryCollectorsTests
         // FactoryClass (27 / 54 = 50%)
         mem.WriteInt32(factoryPtr + YrOffsets.FactoryProgress, 27);
         mem.WriteUInt32(factoryPtr + YrOffsets.FactoryObject, unit1Ptr);
+        mem.WriteUInt32(factoryPtr + YrOffsets.FactoryOwner, housePtr);
 
         // SuperClass (UseChargeDrain 停用回充：rawReady=1 但 drain=0 && rem>0 -> 应修正为 ready=false)
         mem.WriteUInt32(YrOffsets.SuperArray + YrOffsets.VecItems, superItemsPtr);
         mem.WriteInt32(YrOffsets.SuperArray + YrOffsets.VecCount, 1);
+        mem.WriteInt32(YrOffsets.SuperArray + YrOffsets.VecCapacity, 16);
         mem.WriteUInt32(superItemsPtr, superPtr);
         mem.WriteByte(superPtr + YrOffsets.SuperIsPresent, 1);
         mem.WriteUInt32(superPtr + YrOffsets.SuperOwner, housePtr);
@@ -194,6 +206,9 @@ public sealed class MemoryCollectorsTests
 
         Assert.True(snap.Ok);
         Assert.Equal("match", snap.Phase);
+        Assert.Equal("fixture.map", snap.MapFile);
+        Assert.Equal("Fixture Map", snap.Map);
+        Assert.Equal("FixtureUiName", snap.MapUiName);
         Assert.Single(snap.Players);
         Assert.Equal(1, snap.UnitAggSkipped);
 
@@ -205,7 +220,7 @@ public sealed class MemoryCollectorsTests
 
         Assert.Single(p.UnitTypes);
         Assert.Equal("APOC", p.UnitTypes[0].Id);
-        Assert.Equal(2, p.UnitTypes[0].Veterancy);
+        Assert.Equal(1, p.UnitTypes[0].Veterancy); // Elite requires 2.0.
 
         Assert.True(p.Queues.ContainsKey("vehicle"));
         Assert.Equal(50, p.Queues["vehicle"].Pct);
@@ -213,6 +228,81 @@ public sealed class MemoryCollectorsTests
         Assert.Single(p.Supers);
         Assert.False(p.Supers[0].Ready); // Ares ChargeDrain 修正生效
         Assert.Equal(60, p.Supers[0].Pct);
+
+        // Same process, same scenario/object addresses, lower frame: cached type metadata must be reloaded.
+        mem.WriteUInt32(YrOffsets.CurrentFrame, 100);
+        mem.WriteInt32(superPtr + YrOffsets.SuperTimerStart, 20);
+        mem.WriteAscii(apocTypePtr + YrOffsets.TypeId, "HTNK");
+        mem.WriteSingle(unit1Ptr + YrOffsets.TechnoVeterancy, 2f);
+        mem.WriteAscii(swTypePtr + YrOffsets.TypeId, "TestSpecial");
+        var nextMatch = feed.CollectFromReader(mem, null, true);
+        Assert.Equal(snap.Pid, nextMatch.Pid);
+        Assert.NotEqual(snap.MatchId, nextMatch.MatchId);
+        var nextUnit = Assert.Single(Assert.Single(nextMatch.Players).UnitTypes);
+        Assert.Equal("HTNK", nextUnit.Id);
+        Assert.Equal(2, nextUnit.Veterancy);
+        Assert.Equal("TestSpecial", Assert.Single(Assert.Single(nextMatch.Players).Supers).Id);
+        Assert.Equal("HTNK", nextMatch.Players[0].Queues["vehicle"].Id);
+
+        mem.WriteInt32(YrOffsets.UnitArray + YrOffsets.VecCount, 17);
+        Assert.Throws<InvalidDataException>(() => feed.CollectFromReader(mem, null, true));
+    }
+
+    [Fact]
+    public void FrameTimer_HandlesWrapFutureAndStoppedTimers()
+    {
+        Assert.True(ProductionCollector.TryGetRemainingFrames(1, unchecked((int)0xFFFFFFFEu), 10, out int remaining));
+        Assert.Equal(7, remaining);
+        Assert.False(ProductionCollector.TryGetRemainingFrames(4, 5, 10, out _));
+        Assert.False(ProductionCollector.TryGetRemainingFrames(4, 1, -1, out _));
+        Assert.True(ProductionCollector.TryGetRemainingFrames(50, -1, 10, out remaining));
+        Assert.Equal(10, remaining);
+    }
+
+    [Fact]
+    public void Canvas_UsesConsistentWindowDimensions_AndClockUsesSystemTicks()
+    {
+        Assert.Equal((1920, 1080), MatchAndScreenCollector.ResolveCanvasSize(2560, 1440, 1440,
+            [0, 0, 1752, 1048], [1752, 158, 168, 922], [0, 0, 1920, 1080]));
+        Assert.Equal(2, MatchAndScreenCollector.ResolveElapsedSeconds(2000, 62, 62));
+        Assert.Equal(2, MatchAndScreenCollector.ResolveElapsedSeconds(10000, -1, 125));
+    }
+
+    [Fact]
+    public async Task FileReplay_ValidatesInputAndRecoversAfterAnInvalidUpdate()
+    {
+        string dir = Path.Combine(Path.GetTempPath(), "mohud-replay-test-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            string file = Path.Combine(dir, "match.json");
+            await Assert.ThrowsAsync<ArgumentException>(() => JsonFileDataFeed.OpenReplayAsync(dir, Path.GetFullPath(file)));
+            await File.WriteAllTextAsync(file, """{"schema":1}""");
+            await Assert.ThrowsAsync<InvalidDataException>(() => JsonFileDataFeed.OpenReplayAsync(dir, "match.json"));
+            await File.WriteAllTextAsync(file, """{"schema":2,"frame":10}""");
+            var failed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var initial = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var recovered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            await using var feed = await JsonFileDataFeed.OpenReplayAsync(dir, "match.json", _ => failed.TrySetResult());
+            feed.SampleIntervalMs = 50;
+            feed.SnapshotProduced += snapshot =>
+            {
+                if (snapshot.Frame == 10) initial.TrySetResult();
+                if (snapshot.Frame == 20) recovered.TrySetResult();
+            };
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+            await feed.StartAsync(timeout.Token);
+            await initial.Task.WaitAsync(timeout.Token);
+            await File.WriteAllTextAsync(file, """{"schema":1}""", timeout.Token);
+            await failed.Task.WaitAsync(timeout.Token);
+            await File.WriteAllTextAsync(file, """{"schema":2,"frame":20}""", timeout.Token);
+            await recovered.Task.WaitAsync(timeout.Token);
+        }
+        finally
+        {
+            File.Delete(Path.Combine(dir, "match.json"));
+            Directory.Delete(dir);
+        }
     }
 
     [Fact]
@@ -240,6 +330,16 @@ public sealed class MemoryCollectorsTests
             windowRect: [0, 0, 1920, 1080]);
         Assert.Equal((1920, 1080), windowed);
 
+        // 即使 WindowBounds 也误报为 2K 桌面尺寸，只要 view+sidebar 为 1920x1080 仍必须以游戏画布为准
+        var oversizedWindowBounds = MatchAndScreenCollector.ResolveCanvasSize(
+            primaryW: 2560,
+            primaryH: 1440,
+            sidebarSurfH: 1080,
+            viewRect: [0, 0, 1752, 1048],
+            sidebarRect: [1752, 158, 168, 922],
+            windowRect: [0, 0, 2560, 1440]);
+        Assert.Equal((1920, 1080), oversizedWindowBounds);
+
         // 2K 全屏下各表面一致，保持 2560x1440
         var fullscreen2k = MatchAndScreenCollector.ResolveCanvasSize(
             primaryW: 2560,
@@ -249,5 +349,79 @@ public sealed class MemoryCollectorsTests
             sidebarRect: [2392, 158, 168, 1282],
             windowRect: [0, 0, 2560, 1440]);
         Assert.Equal((2560, 1440), fullscreen2k);
+    }
+
+    [Fact]
+    public void SessionOptionsAndDummyZeroStrengthUnit_AreParsedWithoutRejectingFrame()
+    {
+        using var mem = new FakeMemoryReader();
+        mem.Alloc(0x0087F7E0u, 0x2000);
+        mem.Alloc(0x00886F80u, 0x1000);
+        mem.Alloc(0x0089F970u, 0x100);
+        mem.Alloc(0x008B4100u, 0x100);
+        mem.Alloc(0x00A80220u, 0x10000);
+        mem.Alloc(0x00AC1000u, 0x400);
+        mem.Alloc(0x00B72F40u, 0x100);
+
+        const uint scenarioPtr = 0x0F000000u;
+        const uint housePtr = 0x10000000u;
+        const uint houseItemsPtr = 0x13000000u;
+        const uint unitItemsPtr = 0x14000000u;
+        const uint dummyUnitPtr = 0x15200000u;
+        const uint dummyTypePtr = 0x16200000u;
+
+        mem.Alloc(scenarioPtr, 0x2000);
+        mem.Alloc(housePtr, 0x17000);
+        mem.Alloc(houseItemsPtr, 0x40);
+        mem.Alloc(unitItemsPtr, 0x40);
+        mem.Alloc(dummyUnitPtr, 0x800);
+        mem.Alloc(dummyTypePtr, 0x1000);
+
+        mem.WriteUInt32(YrOffsets.CurrentFrame, 300);
+        mem.WriteUInt32(YrOffsets.Scenario, scenarioPtr);
+        mem.WriteInt32(scenarioPtr + YrOffsets.ScenarioHouseIndices + 4, 2); // spawn slot 1 -> house index 2
+
+        // Session & GameModeOptions 修正后偏移验证
+        mem.WriteInt32(YrOffsets.Session + YrOffsets.SessionMaxPlayers, 6);
+        mem.WriteInt32(YrOffsets.Session + YrOffsets.SessionMPlayerCount, 4);
+        mem.WriteByte(YrOffsets.Session + YrOffsets.SessionOutOfSync, 1);
+        mem.WriteAscii(YrOffsets.Session + YrOffsets.SessionFileName, "real_mp.map");
+        mem.WriteInt32(YrOffsets.GameModeOptions + YrOffsets.GmoMoney, 25000);
+        mem.WriteInt32(YrOffsets.GameModeOptions + YrOffsets.GmoSpeed, 5);
+        mem.WriteByte(YrOffsets.GameModeOptions + YrOffsets.GmoShortGame, 1);
+
+        mem.WriteUInt32(YrOffsets.HouseArray + YrOffsets.VecItems, houseItemsPtr);
+        mem.WriteInt32(YrOffsets.HouseArray + YrOffsets.VecCount, 1);
+        mem.WriteInt32(YrOffsets.HouseArray + YrOffsets.VecCapacity, 8);
+        mem.WriteUInt32(houseItemsPtr, housePtr);
+        mem.WriteInt32(housePtr + YrOffsets.HouseIndex, 2);
+        mem.WriteInt32(housePtr + YrOffsets.HouseSideIndex, 1);
+        mem.WriteByte(housePtr + YrOffsets.HouseIsHuman, 1);
+
+        // Strength=0 且 Spawned=0 的假载荷单位（SALA_1）应被正常过滤，不得整帧拒收
+        mem.WriteUInt32(YrOffsets.UnitArray + YrOffsets.VecItems, unitItemsPtr);
+        mem.WriteInt32(YrOffsets.UnitArray + YrOffsets.VecCount, 1);
+        mem.WriteInt32(YrOffsets.UnitArray + YrOffsets.VecCapacity, 8);
+        mem.WriteUInt32(unitItemsPtr, dummyUnitPtr);
+        mem.WriteByte(dummyUnitPtr + YrOffsets.ObjIsAlive, 1);
+        mem.WriteUInt32(dummyUnitPtr + YrOffsets.TechnoOwner, housePtr);
+        mem.WriteUInt32(dummyUnitPtr + YrOffsets.UnitTypePtr, dummyTypePtr);
+        mem.WriteAscii(dummyTypePtr + YrOffsets.TypeId, "SALA_1");
+        mem.WriteInt32(dummyTypePtr + YrOffsets.TypeStrength, 0);
+        mem.WriteByte(dummyTypePtr + YrOffsets.TypeSpawned, 0);
+
+        var feed = new MemoryGameDataFeed();
+        var snap = feed.CollectFromReader(mem, null, true);
+
+        Assert.True(snap.Ok);
+        Assert.Equal(6, snap.PlayersMax);
+        Assert.Equal(4, snap.PlayersInSession);
+        Assert.True(snap.OutOfSync);
+        Assert.Equal("real_mp.map", snap.SessionFile);
+        Assert.Equal(25000, snap.Options.Money);
+        Assert.Equal(5, snap.Options.Speed);
+        Assert.Equal(1, snap.Options.ShortGame);
+        Assert.Equal(1, snap.UnitAggSkipped);
+        Assert.Equal(1, Assert.Single(snap.Players).Spawn);
     }
 }

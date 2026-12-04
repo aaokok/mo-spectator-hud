@@ -142,41 +142,37 @@ async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
   return (await res.json()) as T;
 }
 
+let tokenRequest: Promise<string> | undefined;
+
+async function postJson<T>(url: string, data: unknown, retry = true): Promise<T> {
+  tokenRequest ??= fetchJson<{ token: string }>('/api/app/write-token', { cache: 'no-store' })
+    .then(payload => payload.token)
+    .catch(error => { tokenRequest = undefined; throw error; });
+  const token = await tokenRequest;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-MoHud-Write-Token': token },
+    body: JSON.stringify(data)
+  });
+  if (res.status === 403 && retry) {
+    tokenRequest = undefined;
+    return postJson<T>(url, data, false);
+  }
+  if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
+  return (res.status === 204 ? undefined : await res.json()) as T;
+}
+
 export const hudApi = {
   getControl: () => fetchJson<ControlState>('/api/control/state'),
-  patchControl: (patch: Partial<ControlState>) =>
-    fetchJson<ControlState>('/api/control/state', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(patch)
-    }),
+  patchControl: (patch: Partial<ControlState>) => postJson<ControlState>('/api/control/state', patch),
   getStatus: () => fetchJson<AppStatus>('/api/app/status'),
   getLogs: () => fetchJson<LogEntry[]>('/api/app/logs'),
   getEnvCheck: () => fetchJson<EnvCheckItem[]>('/api/app/envcheck'),
   setFeedMode: (mode: string, mock_per_team?: number, json_path?: string) =>
-    fetchJson<AppStatus>('/api/app/feed-mode', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mode, mock_per_team, json_path })
-    }),
-  setOverlay: (visible?: boolean, topmost?: boolean) =>
-    fetchJson<AppStatus>('/api/app/overlay', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ visible, topmost })
-    }),
-  updateHotkeys: (payload: Partial<HotkeyConfig>) =>
-    fetchJson<HotkeyConfig>('/api/app/hotkeys', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }),
-  reportCursorRegions: (regions: UiRect[]) =>
-    fetch('/api/cursor/regions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(regions)
-    }).catch(() => undefined),
+    postJson<AppStatus>('/api/app/feed-mode', { mode, mock_per_team, json_path }),
+  setOverlay: (visible?: boolean, topmost?: boolean) => postJson<AppStatus>('/api/app/overlay', { visible, topmost }),
+  updateHotkeys: (payload: Partial<HotkeyConfig>) => postJson<HotkeyConfig>('/api/app/hotkeys', payload),
+  reportCursorRegions: (regions: UiRect[]) => postJson<void>('/api/cursor/regions', regions).catch(() => undefined),
   loadUnitCatalog: () => fetchJson<UnitCatalog>('/data/unit_catalog.json'),
   loadSuperCatalog: () => fetchJson<SuperCatalog>('/data/super_catalog.json'),
   subscribeStream: (handlers: UnifiedStreamHandlers) => connectUnifiedStream(handlers),

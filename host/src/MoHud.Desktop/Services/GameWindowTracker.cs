@@ -9,7 +9,7 @@ namespace MoHud.Desktop.Services;
 /// <summary>
 /// 围绕游戏窗口的实时跟踪服务：100ms 客户区贴位 + 失焦自动隐藏 + 15ms 遮挡光标采样。
 /// </summary>
-public sealed class GameWindowTracker : IDisposable
+public sealed class GameWindowTracker : IAsyncDisposable
 {
     private readonly Dispatcher _dispatcher;
     private readonly OverlayWindow _overlay;
@@ -22,12 +22,16 @@ public sealed class GameWindowTracker : IDisposable
     private long _regionsUpdatedAtMs;
 
     private CancellationTokenSource? _cts;
+    private Task? _loops;
+    private PhysicalRect? _lastRect;
+    private volatile bool _closing;
+    private readonly Func<int?> _preferredPid;
     private volatile bool _userVisible = true;
     private volatile bool _topmost = true;
     private volatile bool _autoHidden;
     private volatile bool _userPinned;
     private volatile int _gamePid;
-    private nint _gameHwnd;
+    private volatile nint _gameHwnd;
 
     public bool UserVisible => _userVisible;
     public bool Topmost => _topmost;
@@ -40,24 +44,27 @@ public sealed class GameWindowTracker : IDisposable
         OverlayWindow overlay,
         SnapshotHub hub,
         ControlStore controlStore,
-        Action<string> log)
+        Action<string> log, Func<int?> preferredPid)
     {
         _dispatcher = dispatcher;
         _overlay = overlay;
         _hub = hub;
         _controlStore = controlStore;
         _log = log;
+        _preferredPid = preferredPid;
     }
 
     public void Start()
     {
-        _cts = new CancellationTokenSource();
-        _ = Task.Run(() => FollowLoopAsync(_cts.Token));
-        _ = Task.Run(() => CursorLoopAsync(_cts.Token));
+        var source = new CancellationTokenSource();
+        _cts = source;
+        _loops = Task.WhenAll(Task.Run(() => FollowLoopAsync(source.Token)), Task.Run(() => CursorLoopAsync(source.Token)));
     }
 
     public void SetOverlayState(bool? visible, bool? topmost)
     {
+        if (!_dispatcher.CheckAccess()) { _dispatcher.Invoke(() => SetOverlayState(visible, topmost)); return; }
+        if (_closing) return;
         if (visible.HasValue)
         {
             _userVisible = visible.Value;
@@ -70,11 +77,16 @@ public sealed class GameWindowTracker : IDisposable
 
     public void ToggleVisible()
     {
+        if (!_dispatcher.CheckAccess()) { _dispatcher.Invoke(ToggleVisible); return; }
         bool currentlyShown = _userVisible && (!_autoHidden || _userPinned);
         SetOverlayState(!currentlyShown, null);
     }
 
-    public void ToggleTopmost() => SetOverlayState(null, !_topmost);
+    public void ToggleTopmost()
+    {
+        if (!_dispatcher.CheckAccess()) { _dispatcher.Invoke(ToggleTopmost); return; }
+        SetOverlayState(null, !_topmost);
+    }
 
     public void UpdateCursorRegions(IReadOnlyList<UiRect> regions)
     {
@@ -85,90 +97,78 @@ public sealed class GameWindowTracker : IDisposable
         }
     }
 
-    public void Dispose()
+    public async ValueTask DisposeAsync()
     {
-        _cts?.Cancel();
-        _cts?.Dispose();
+        _closing = true;
+        var source = _cts;
+        _cts = null;
+        if (source is null) return;
+        try
+        {
+            await source.CancelAsync();
+            if (_loops is not null) await _loops;
+        }
+        catch (OperationCanceledException) when (source.IsCancellationRequested) { }
+        finally { source.Dispose(); }
     }
 
-    private void ApplyVisibilityOnUi()
-    {
-        bool show = _userVisible && (!_autoHidden || _userPinned);
-        bool top = _topmost;
-        _dispatcher.BeginInvoke(() => _overlay.ApplyVisibility(show, top));
-    }
+    private void ApplyVisibilityOnUi() => _overlay.ApplyVisibility(_userVisible && !_autoHidden, _topmost);
 
     private async Task FollowLoopAsync(CancellationToken ct)
     {
-        PhysicalRect? lastRect = null;
-        bool hadGame = false;
-
         while (!ct.IsCancellationRequested)
         {
-            await Task.Delay(hadGame ? 100 : 400, ct);
-
+            await Task.Delay(_gameHwnd != 0 ? 100 : 400, ct);
+            int? preferred = _preferredPid();
+            var hwnd = _gameHwnd;
+            int pid = _gamePid;
             (int Pid, nint Hwnd, PhysicalRect Rect)? found = null;
-            if (_gameHwnd != 0 && _gamePid > 0)
+            bool exists = hwnd != 0 && (!preferred.HasValue || preferred.Value == pid) && WindowInterop.IsWindowOfProcess(hwnd, pid);
+            bool minimized = exists && WindowInterop.IsWindowMinimized(hwnd);
+            if (exists && !minimized && WindowInterop.TryGetClientScreenRect(hwnd, pid) is { } rect)
+                found = (pid, hwnd, rect);
+            if (!minimized) found ??= WindowInterop.FindGameClientWindow(preferred);
+            if (found is { } window)
             {
-                var r = WindowInterop.TryGetClientScreenRect(_gameHwnd, _gamePid);
-                if (r is not null) found = (_gamePid, _gameHwnd, r.Value);
+                minimized = WindowInterop.IsWindowMinimized(window.Hwnd);
+                bool focused = WindowInterop.IsForegroundOfSameProcess(window.Hwnd);
+                await _dispatcher.InvokeAsync(() => ApplyObservation(window.Pid, window.Hwnd, window.Rect, focused, minimized),
+                    DispatcherPriority.Background, ct);
             }
-            found ??= WindowInterop.FindGameClientWindow();
-
-            if (found is not null)
+            else if (minimized)
             {
-                var (pid, hwnd, rect) = found.Value;
-                _gamePid = pid;
-                _gameHwnd = hwnd;
-
-                if (!hadGame)
-                {
-                    hadGame = true;
-                    _log($"定位到游戏窗口 (PID={pid})，浮层开始自动贴位跟随");
-                }
-
-                bool minimized = WindowInterop.IsWindowMinimized(hwnd);
-                bool focused = WindowInterop.IsForegroundOfSameProcess(hwnd);
-                if (focused) _userPinned = false;
-
-                bool blurHide = _controlStore.Get().AutoHideOnBlur;
-                bool wantHidden = blurHide && !_userPinned && (!focused || minimized);
-                if (wantHidden != _autoHidden)
-                {
-                    _autoHidden = wantHidden;
-                    ApplyVisibilityOnUi();
-                }
-
-                if (!minimized && lastRect != rect)
-                {
-                    lastRect = rect;
-                    bool top = _topmost;
-                    _ = _dispatcher.BeginInvoke(() => _overlay.ApplyPhysicalBounds(rect, top));
-                }
+                await _dispatcher.InvokeAsync(() => ApplyObservation(pid, hwnd, null, false, true), DispatcherPriority.Background, ct);
             }
             else
             {
-                if (hadGame)
-                {
-                    hadGame = false;
-                    _log("游戏窗口已关闭，浮层保持当前状态");
-                }
-                _gamePid = 0;
-                _gameHwnd = 0;
-                lastRect = null;
-                _userPinned = false;
-                if (_autoHidden)
-                {
-                    _autoHidden = false;
-                    ApplyVisibilityOnUi();
-                }
+                await _dispatcher.InvokeAsync(() => ApplyObservation(0, 0, null, false, false), DispatcherPriority.Background, ct);
             }
         }
+    }
+
+    private void ApplyObservation(int pid, nint hwnd, PhysicalRect? rect, bool focused, bool minimized)
+    {
+        if (_closing) return;
+        if (pid != _gamePid)
+            _log(pid == 0 ? "游戏窗口已关闭" : $"定位到游戏窗口 (PID={pid})，浮层开始自动贴位跟随");
+        if (hwnd != _gameHwnd || minimized) _lastRect = null;
+        _gamePid = pid;
+        _gameHwnd = hwnd;
+        if (focused || hwnd == 0) _userPinned = false;
+        bool hidden = hwnd != 0 && _controlStore.Get().AutoHideOnBlur && !_userPinned && (!focused || minimized);
+        if (_autoHidden != hidden)
+        {
+            _autoHidden = hidden;
+            ApplyVisibilityOnUi();
+        }
+        if (!minimized && rect is { } bounds && bounds != _lastRect && _overlay.ApplyPhysicalBounds(bounds))
+            _lastRect = bounds;
     }
 
     private async Task CursorLoopAsync(CancellationToken ct)
     {
         bool sentOn = false;
+        long lastSent = 0;
         (int X, int Y) last = (int.MinValue, int.MinValue);
 
         while (!ct.IsCancellationRequested)
@@ -222,12 +222,19 @@ public sealed class GameWindowTracker : IDisposable
                         sentOn = false;
                     }
                 }
-                else if (!sentOn || last != (x, y))
+                else if (!sentOn || last != (x, y) || Environment.TickCount64 - lastSent >= 500)
                 {
                     _hub.PublishCursor(new CursorPoint(true, x, y));
                     sentOn = true;
                     last = (x, y);
+                    lastSent = Environment.TickCount64;
                 }
+            }
+
+            else if (sentOn)
+            {
+                _hub.PublishCursor(new CursorPoint(false));
+                sentOn = false;
             }
 
             await Task.Delay(15, ct);

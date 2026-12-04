@@ -73,7 +73,7 @@ public static class MemoryReaderExtensions
     /// </summary>
     public static string ReadAsciiString(this IMemoryReader reader, uint address, int maxBytes)
     {
-        if (address == 0 || maxBytes <= 0) return "";
+        if (maxBytes <= 0 || !IsPointerRange(address, (uint)maxBytes)) return "";
         var buf = new byte[maxBytes];
         int readTotal = ReadPageSafe(reader, address, buf);
         if (readTotal <= 0) return "";
@@ -87,7 +87,7 @@ public static class MemoryReaderExtensions
     /// </summary>
     public static string ReadUtf16String(this IMemoryReader reader, uint address, int maxChars)
     {
-        if (address == 0 || maxChars <= 0) return "";
+        if (maxChars <= 0 || maxChars > int.MaxValue / 2 || !IsPointerRange(address, (uint)(maxChars * 2))) return "";
         var buf = new byte[maxChars * 2];
         int readTotal = ReadPageSafe(reader, address, buf);
         if (readTotal < 2) return "";
@@ -102,6 +102,33 @@ public static class MemoryReaderExtensions
             }
         }
         return Encoding.Unicode.GetString(buf, 0, len * 2).Trim();
+    }
+
+    public static bool IsPointerRange(uint address, uint length) =>
+        address >= 0x10000 && length > 0 && (ulong)address + length <= 1UL << 32;
+
+    public static bool TryReadPointerVector(
+        this IMemoryReader reader,
+        uint address,
+        int maxCount,
+        out uint[] pointers,
+        int? take = null)
+    {
+        pointers = [];
+        Span<byte> header = stackalloc byte[16]; // Items(+0x04) .. Count(+0x10)
+        Span<byte> verify = stackalloc byte[16];
+        if (!IsPointerRange(address, 20) || !reader.TryReadBytes(address + YrOffsets.VecItems, header)) return false;
+        uint items = BinaryPrimitives.ReadUInt32LittleEndian(header);
+        int capacity = BinaryPrimitives.ReadInt32LittleEndian(header[4..]);
+        int count = BinaryPrimitives.ReadInt32LittleEndian(header[12..]);
+        if (count < 0 || count > maxCount || capacity < count) return false;
+        int size = Math.Min(count, take ?? count);
+        var bytes = new byte[size * 4];
+        if (size > 0 && (!IsPointerRange(items, (uint)bytes.Length) || !reader.TryReadBytes(items, bytes))) return false;
+        if (!reader.TryReadBytes(address + YrOffsets.VecItems, verify) || !header.SequenceEqual(verify)) return false;
+        pointers = new uint[size];
+        for (int i = 0; i < size; i++) pointers[i] = BinaryPrimitives.ReadUInt32LittleEndian(bytes.AsSpan(i * 4));
+        return true;
     }
 
     private static int ReadPageSafe(IMemoryReader reader, uint address, byte[] dest)
@@ -161,7 +188,7 @@ public sealed class Win32MemoryReader : IMemoryReader
 
     public bool TryReadBytes(uint address, Span<byte> buffer)
     {
-        if (_handle == 0 || address == 0 || buffer.IsEmpty) return false;
+        if (_handle == 0 || !MemoryReaderExtensions.IsPointerRange(address, (uint)buffer.Length)) return false;
         var rented = new byte[buffer.Length];
         if (!ReadProcessMemory(_handle, (nint)address, rented, (nuint)rented.Length, out nuint read)
             || (int)read != rented.Length)

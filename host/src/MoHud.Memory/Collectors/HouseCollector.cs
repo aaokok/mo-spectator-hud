@@ -18,29 +18,32 @@ public sealed class HouseCollector
 
     public void ClearCache() => _houseTypeCache.Clear();
 
-    public IReadOnlyList<HouseRecord> Collect(IMemoryReader reader, uint observerPtr)
+    public IReadOnlyList<HouseRecord> Collect(
+        IMemoryReader reader,
+        uint observerPtr,
+        IReadOnlyList<int>? scenarioHouseIndices = null)
     {
-        if (!reader.TryReadUInt32(YrOffsets.HouseArray + YrOffsets.VecItems, out uint items) || items == 0)
-            return [];
-        if (!reader.TryReadInt32(YrOffsets.HouseArray + YrOffsets.VecCount, out int count) || count <= 0 || count > 64)
-            return [];
+        if (!reader.TryReadPointerVector(YrOffsets.HouseArray, 64, out var pointers))
+            throw new InvalidDataException("House vector changed during sampling");
 
-        var ptrBuf = new byte[count * 4];
-        if (!reader.TryReadBytes(items, ptrBuf)) return [];
-
-        var records = new List<HouseRecord>(count);
+        var records = new List<HouseRecord>(pointers.Length);
         Span<byte> rgb = stackalloc byte[3];
-        for (int slot = 0; slot < count; slot++)
+        var seen = new HashSet<int>();
+        for (int slot = 0; slot < pointers.Length; slot++)
         {
-            uint hp = BinaryPrimitives.ReadUInt32LittleEndian(ptrBuf.AsSpan(slot * 4, 4));
-            if (hp == 0) continue;
+            uint hp = pointers[slot];
+            if (hp == 0 || !MemoryReaderExtensions.IsPointerRange(hp, (uint)YrOffsets.HousePowerSurplus + 4))
+                continue;
 
-            reader.TryReadInt32(hp + YrOffsets.HouseSideIndex, out int side);
-            reader.TryReadByte(hp + YrOffsets.HouseIsHuman, out byte humanByte);
+            if (!reader.TryReadInt32(hp + YrOffsets.HouseSideIndex, out int side) ||
+                !reader.TryReadByte(hp + YrOffsets.HouseIsHuman, out byte humanByte))
+                continue;
             bool isHuman = humanByte != 0;
             if (side < 0 && !isHuman) continue; // 过滤 Neutral / Special 房
 
-            reader.TryReadInt32(hp + YrOffsets.HouseIndex, out int index);
+            if (!reader.TryReadInt32(hp + YrOffsets.HouseIndex, out int index) || index is < 0 or >= 64 || !seen.Add(index))
+                continue;
+
             reader.TryReadUInt32(hp + YrOffsets.HouseType, out uint typePtr);
             var (country, faction) = ReadHouseType(reader, typePtr);
 
@@ -48,7 +51,8 @@ public sealed class HouseCollector
             reader.TryReadByte(hp + YrOffsets.HouseIsInControl, out byte inCtrl);
             reader.TryReadInt32(hp + YrOffsets.HouseTeamId, out int teamId);
             reader.TryReadUInt32(hp + YrOffsets.HouseAlliesMask, out uint alliesMask);
-            reader.TryReadInt32(hp + YrOffsets.HouseSpawnPos, out int spawn);
+
+            int spawn = ResolveSpawnPosition(reader, hp, index, scenarioHouseIndices);
 
             int[] color = reader.TryReadBytes(hp + YrOffsets.HouseColorRgb, rgb)
                 ? [rgb[0], rgb[1], rgb[2]]
@@ -94,6 +98,7 @@ public sealed class HouseCollector
             uint stolenTech = 0;
             bool stolenTechOk = false;
             if (reader.TryReadUInt32(hp + YrOffsets.HouseAresExtPtr, out uint extPtr) &&
+                MemoryReaderExtensions.IsPointerRange(extPtr, YrOffsets.AresHouseStolenTech + 4) &&
                 reader.IsReadableAddress(extPtr + YrOffsets.AresHouseStolenTech, 4) &&
                 reader.TryReadUInt32(extPtr + YrOffsets.AresHouseStolenTech, out uint bits))
             {
@@ -168,14 +173,33 @@ public sealed class HouseCollector
         return records;
     }
 
+    private static int ResolveSpawnPosition(
+        IMemoryReader reader,
+        uint hp,
+        int houseIndex,
+        IReadOnlyList<int>? scenarioHouseIndices)
+    {
+        if (scenarioHouseIndices is { Count: > 0 })
+        {
+            for (int i = 0; i < scenarioHouseIndices.Count; i++)
+            {
+                if (scenarioHouseIndices[i] == houseIndex) return i;
+            }
+            // 若 Scenario.HouseIndices 全为默认值 0（例如最小化单测），回退读 HouseClass.StartingPoint
+            if (scenarioHouseIndices.Any(v => v != 0)) return -1;
+        }
+        return reader.TryReadInt32(hp + YrOffsets.HouseSpawnPos, out int rawSpawn) ? rawSpawn : -1;
+    }
+
     private (string Country, string Faction) ReadHouseType(IMemoryReader reader, uint typePtr)
     {
-        if (typePtr == 0) return ("", "");
+        if (!MemoryReaderExtensions.IsPointerRange(typePtr, (uint)YrOffsets.HouseTypeParentCountry + 24))
+            return ("", "");
         if (_houseTypeCache.TryGetValue(typePtr, out var cached)) return cached;
         string country = reader.ReadAsciiString(typePtr + YrOffsets.HouseTypeId, 24);
         string parent = reader.ReadAsciiString(typePtr + YrOffsets.HouseTypeParentCountry, 24);
         var val = (country, string.IsNullOrEmpty(parent) ? country : parent);
-        _houseTypeCache[typePtr] = val;
+        if (!string.IsNullOrEmpty(country)) _houseTypeCache[typePtr] = val;
         return val;
     }
 

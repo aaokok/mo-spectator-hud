@@ -262,7 +262,7 @@ const ClassicPlayerChip: React.FC<{
 
 export const TopBar: React.FC<TopBarProps> = ({ model, control, variant, leftPx, topPx, widthPx }) => {
   const perTeam = Math.max(1, model.perTeam);
-  const modePill = control.mode_label.trim() || `${perTeam}V${perTeam}`;
+  const modePill = control.mode_label.trim() || (model.ffa ? 'FFA' : `${model.teamSizes[0]}V${model.teamSizes[1]}`);
   const titleText = control.match_name.trim() || model.mapName;
 
   /* ---------- 方案 A：现代赛事极简翼形（居中悬浮 + 清晰半透 + 选手专属底色条 + 中央不上色） ---------- */

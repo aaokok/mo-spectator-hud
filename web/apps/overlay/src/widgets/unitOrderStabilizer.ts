@@ -38,6 +38,7 @@ interface ActivityEvent {
 interface PlayerStabilityState {
   order: string[];
   counts: Map<string, number>;
+  tiers: ReadonlyMap<string, number>;
   events: ActivityEvent[];
   combatUntil: number;
   lastReorderAt: number;
@@ -45,8 +46,8 @@ interface PlayerStabilityState {
 }
 
 export interface StabilizeOptions {
-  /** 高优先级单位 ID（如英雄、手动置顶），变动时不受冷却压制 */
-  priorityIds: ReadonlySet<string>;
+  /** 按控制台规则解析的档位，迟滞仅作用于同档单位。 */
+  tierById: ReadonlyMap<string, number>;
   /** 排序规则签名，控制台改规则时立即刷新排位 */
   configSig: string;
   /** 当前时间戳（ms），便于测试注入 */
@@ -67,6 +68,14 @@ export class UnitOrderStabilizer {
     this.cfg = { ...DEFAULT_STABILIZER_CONFIG, ...config };
   }
 
+  fork(): UnitOrderStabilizer {
+    const copy = new UnitOrderStabilizer(this.cfg);
+    for (const [key, state] of this.states) {
+      copy.states.set(key, { ...state, counts: new Map(state.counts), events: [...state.events] });
+    }
+    return copy;
+  }
+
   reset(playerKey?: string): void {
     if (playerKey !== undefined) {
       this.states.delete(playerKey);
@@ -75,13 +84,18 @@ export class UnitOrderStabilizer {
     }
   }
 
+  retain(playerKeys: ReadonlySet<string>) {
+    for (const key of this.states.keys()) if (!playerKeys.has(key)) this.states.delete(key);
+  }
+
   stabilize(
     playerKey: string,
     targetOrdered: UnitCountItem[],
     options: StabilizeOptions
   ): UnitCountItem[] {
     const now = options.now ?? Date.now();
-    const { priorityIds, configSig } = options;
+    const { tierById, configSig } = options;
+    const tier = (id: string) => tierById.get(id) ?? 0;
 
     const itemMap = new Map<string, UnitCountItem>();
     for (const u of targetOrdered) {
@@ -90,7 +104,8 @@ export class UnitOrderStabilizer {
 
     const state = this.states.get(playerKey);
     // 首次出现、规则变更、或列表清空：直接对齐目标顺序
-    if (!state || state.configSig !== configSig || targetOrdered.length === 0) {
+    const tierChanged = state && targetOrdered.some(unit => state.tiers.has(unit.id) && state.tiers.get(unit.id) !== tier(unit.id));
+    if (!state || tierChanged || state.configSig !== configSig || targetOrdered.length === 0) {
       const freshCounts = new Map<string, number>();
       const freshOrder: string[] = [];
       for (const u of targetOrdered) {
@@ -100,6 +115,7 @@ export class UnitOrderStabilizer {
       this.states.set(playerKey, {
         order: freshOrder,
         counts: freshCounts,
+        tiers: tierById,
         events: [],
         combatUntil: 0,
         lastReorderAt: now,
@@ -154,63 +170,42 @@ export class UnitOrderStabilizer {
       state.counts.set(u.id, u.count);
     }
 
-    // 3. 检测高优先级（英雄/置顶）是否有变化：有变化则无视冷却立即归位
-    const targetPrio = targetOrdered.filter(u => priorityIds.has(u.id)).map(u => u.id);
-    const prevPrio = state.order.filter(id => itemMap.has(id) && priorityIds.has(id));
-    const prioChanged =
-      targetPrio.length !== prevPrio.length || targetPrio.some((id, idx) => id !== prevPrio[idx]);
-
     const cooldown = inCombat ? this.cfg.combatCooldownMs : this.cfg.calmCooldownMs;
-    const canReorder = prioChanged || now - state.lastReorderAt >= cooldown;
-
-    // 先构建“保序基底”：高优先级始终按目标顺序置前，普通兵种保持旧相对顺序、新兵种顺接末尾
-    const baseNormalOrder: string[] = [];
-    const placed = new Set<string>(targetPrio);
-    for (const id of state.order) {
+    const canReorder = now - state.lastReorderAt >= cooldown;
+    const placed = new Set<string>();
+    const base: string[] = [];
+    for (const id of [...state.order, ...targetOrdered.map(u => u.id)]) {
       if (!placed.has(id) && itemMap.has(id)) {
-        baseNormalOrder.push(id);
         placed.add(id);
+        base.push(id);
       }
     }
-    for (const u of targetOrdered) {
-      if (!placed.has(u.id)) {
-        baseNormalOrder.push(u.id);
-        placed.add(u.id);
-      }
-    }
-
-    let nextOrder: string[];
-    if (!canReorder) {
-      nextOrder = [...targetPrio, ...baseNormalOrder];
-    } else if (!inCombat) {
-      // 平时模式：冷却到点即完全对齐理想顺序
-      nextOrder = targetOrdered.map(u => u.id);
-      state.lastReorderAt = now;
-    } else {
-      // 战斗模式：仅当同档后方兵种领先 >= 迟滞门槛时才允许超车
-      const targetRank = new Map<string, number>();
-      targetOrdered.forEach((u, i) => targetRank.set(u.id, i));
-
-      const normal = [...baseNormalOrder];
-      const delta = this.cfg.combatHysteresisDelta;
-      let swapped = true;
-      while (swapped) {
-        swapped = false;
-        for (let i = 0; i < normal.length - 1; i++) {
-          const a = itemMap.get(normal[i])!;
-          const b = itemMap.get(normal[i + 1])!;
-          const bAheadInTarget = (targetRank.get(b.id) ?? 0) < (targetRank.get(a.id) ?? 0);
-          if (bAheadInTarget && b.count >= a.count + delta) {
-            normal[i] = b.id;
-            normal[i + 1] = a.id;
-            swapped = true;
+    base.sort((a, b) => tier(a) - tier(b));
+    let nextOrder = base;
+    if (canReorder) {
+      if (!inCombat) {
+        nextOrder = targetOrdered.map(u => u.id);
+      } else {
+        const targetRank = new Map(targetOrdered.map((u, index) => [u.id, index]));
+        const delta = this.cfg.combatHysteresisDelta;
+        let swapped: boolean;
+        do {
+          swapped = false;
+          for (let i = 0; i < base.length - 1; i++) {
+            const a = itemMap.get(base[i])!;
+            const b = itemMap.get(base[i + 1])!;
+            if (tier(a.id) === tier(b.id) && targetRank.get(b.id)! < targetRank.get(a.id)! && b.count >= a.count + delta) {
+              base[i] = b.id;
+              base[i + 1] = a.id;
+              swapped = true;
+            }
           }
-        }
+        } while (swapped);
       }
-
-      nextOrder = [...targetPrio, ...normal];
-      state.lastReorderAt = now;
+      if (nextOrder.some((id, index) => id !== base[index]) || nextOrder.some((id, index) => id !== state.order[index]))
+        state.lastReorderAt = now;
     }
+    state.tiers = tierById;
 
     state.order = nextOrder;
     return nextOrder.map(id => itemMap.get(id)!).filter(Boolean);

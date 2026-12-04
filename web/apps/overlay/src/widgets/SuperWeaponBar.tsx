@@ -30,9 +30,8 @@ export function orderSupers(list: SuperWeaponState[], control: ControlState): Su
     .map(x => x.s);
 }
 
-/** YR/MO 逻辑帧速：15 fps（1 分钟 = 900 帧） */
-function formatRemainingFrames(leftFrames: number): string {
-  const sec = Math.ceil(Math.max(0, leftFrames) / 15);
+function formatRemainingSeconds(seconds: number): string {
+  const sec = Math.ceil(Math.max(0, seconds));
   if (sec <= 0) return '';
   const m = Math.floor(sec / 60);
   const r = sec % 60;
@@ -97,7 +96,7 @@ const SuperCell: React.FC<{
           : 'linear-gradient(90deg, rgba(27,92,131,0.62), rgba(47,154,216,0.62))';
 
   const src = resolveSuperIconUrl(sw.id);
-  const cdText = !isReady && !isDraining && sw.left > 0 ? formatRemainingFrames(sw.left) : '';
+  const cdText = !isReady && sw.left > 0 ? formatRemainingSeconds(sw.remaining_sec ?? sw.left * 0.016) : '';
 
   return (
     <div

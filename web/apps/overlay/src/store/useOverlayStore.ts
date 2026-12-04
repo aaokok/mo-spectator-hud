@@ -1,6 +1,9 @@
 import { create } from 'zustand';
 import {
+  buildMatchViewModel,
+  MatchRoster,
   parseUnitCat,
+  type MatchViewModel,
   type ControlState,
   type CursorPoint,
   type HudSnapshot,
@@ -25,6 +28,8 @@ export interface DyingHeroEntry {
 
 export interface OverlayStoreState {
   snapshot: HudSnapshot | null;
+  model: MatchViewModel | null;
+  matchRevision: number;
   lastReceivedAt: number;
   connected: boolean;
   control: ControlState;
@@ -93,8 +98,12 @@ function isHeroUnit(id: string, catalog: UnitCatalog | null): boolean {
   return parseUnitCat(catalog.cats[id]).tags.includes('hero');
 }
 
-export const useOverlayStore = create<OverlayStoreState>((set, get) => ({
+export const useOverlayStore = create<OverlayStoreState>((set, get) => {
+  const roster = new MatchRoster();
+  return {
   snapshot: null,
+  model: null,
+  matchRevision: 0,
   lastReceivedAt: 0,
   connected: false,
   control: DEFAULT_CONTROL,
@@ -116,12 +125,19 @@ export const useOverlayStore = create<OverlayStoreState>((set, get) => ({
     const prevHeroes = state.prevHeroes;
     const prevQueues = state.prevQueueHeads;
     const catalog = state.unitCatalog;
-    const sameMatch = Boolean(
-      state.snapshot?.ok &&
-      snap.ok &&
-      state.snapshot.frame <= snap.frame + 15 &&
-      state.snapshot.map === snap.map
-    );
+    const previous = state.snapshot;
+    const sameMatch = Boolean(previous?.ok && snap.ok && previous.pid === snap.pid && snap.frame >= previous.frame &&
+      (previous.match_id || snap.match_id
+        ? previous.match_id === snap.match_id
+        : (previous.map_file || previous.map) === (snap.map_file || snap.map)));
+    if (!sameMatch) roster.reset();
+    const model = buildMatchViewModel(snap, roster);
+    if (sameMatch && previous?.frame === snap.frame) {
+      set({ snapshot: snap, model, lastReceivedAt: now });
+      return;
+    }
+    const previousPlayers = new Map((previous?.players ?? []).map(p => [p.index, p]));
+    const livePlayers = new Set<number>();
 
     const nextCounts: Record<string, number> = {};
     const nextHeroes: Record<string, { playerIndex: number; unit: UnitCountItem }> = {};
@@ -143,13 +159,18 @@ export const useOverlayStore = create<OverlayStoreState>((set, get) => ({
     }
 
     for (const p of snap.players ?? []) {
+      if (p.is_observer_house) continue;
+      const previousPlayer = previousPlayers.get(p.index);
+      const samePlayer = previousPlayer && previousPlayer.uiname === p.uiname && previousPlayer.name === p.name;
+      if (samePlayer) livePlayers.add(p.index);
       const alive = !p.flags?.defeated && !p.flags?.gameover;
 
       for (const u of p.unit_types ?? []) {
         const key = `${p.index}:${u.id}`;
         nextCounts[key] = u.count;
-        if (sameMatch && prev[key] !== undefined && u.count !== prev[key]) {
-          const dir: 'inc' | 'dec' = u.count > prev[key] ? 'inc' : 'dec';
+        const previousCount = prev[key] ?? 0;
+        if (sameMatch && samePlayer && u.count !== previousCount) {
+          const dir: 'inc' | 'dec' = u.count > previousCount ? 'inc' : 'dec';
           const oldMark = state.unitDeltas[key];
           const keepAnim =
             oldMark && oldMark.dir === dir && now - oldMark.animAt < DELTA_RETRIGGER_MS;
@@ -163,6 +184,12 @@ export const useOverlayStore = create<OverlayStoreState>((set, get) => ({
         }
       }
 
+      if (sameMatch && samePlayer) {
+        for (const unit of previousPlayer.unit_types ?? []) {
+          const key = `${p.index}:${unit.id}`;
+          if (nextCounts[key] === undefined) delete nextDeltas[key];
+        }
+      }
       if (alive && p.queues) {
         for (const [chKey, q] of Object.entries(p.queues)) {
           if (!q?.id) continue;
@@ -175,15 +202,30 @@ export const useOverlayStore = create<OverlayStoreState>((set, get) => ({
     // 英雄从场上消失 -> 快速 750ms 阵亡残影（干脆不拖沓、零播报）
     if (sameMatch) {
       for (const [key, entry] of Object.entries(prevHeroes)) {
-        if (!nextHeroes[key] && !nextDying[key]) {
+        if (livePlayers.has(entry.playerIndex) && !nextHeroes[key] && !nextDying[key]) {
           nextDying[key] = { playerIndex: entry.playerIndex, unit: { ...entry.unit, count: 0 }, until: now + HERO_KO_MS };
         }
       }
-      // 建造通道进度从 >=72% 完工消失或切回低进度 -> 触发轻盈完工微光
+      // 建造通道完工扫光：
+      // 1) 建筑/防御会停在 100% 待放置：观测到从 <100% 进入 100% 触发一次；
+      // 2) 步兵/载具/飞机/海军与 Mock 源完工当帧直接清空或切下个队列：从 [78%, 100%) 消失/切项/大幅回落同样触发
+      for (const [qKey, curQ] of Object.entries(nextQueues)) {
+        const playerIndex = Number(qKey.split(':', 1)[0]);
+        const oldQ = prevQueues[qKey];
+        if (livePlayers.has(playerIndex) && curQ.pct === 100 && oldQ?.id === curQ.id && oldQ.pct < 100) {
+          nextFinished[qKey] = now + FINISH_FLASH_MS;
+        }
+      }
       for (const [qKey, oldQ] of Object.entries(prevQueues)) {
+        if (nextFinished[qKey]) continue;
+        const playerIndex = Number(qKey.split(':', 1)[0]);
+        if (!livePlayers.has(playerIndex)) continue;
         const curQ = nextQueues[qKey];
-        const finished = oldQ.pct >= 72 && (!curQ || curQ.id !== oldQ.id || curQ.pct < oldQ.pct - 40);
-        if (finished) {
+        const rolledOver =
+          oldQ.pct >= 78 &&
+          oldQ.pct < 100 &&
+          (!curQ || curQ.id !== oldQ.id || curQ.pct < oldQ.pct - 40);
+        if (rolledOver) {
           nextFinished[qKey] = now + FINISH_FLASH_MS;
         }
       }
@@ -191,6 +233,8 @@ export const useOverlayStore = create<OverlayStoreState>((set, get) => ({
 
     set({
       snapshot: snap,
+      model,
+      matchRevision: state.matchRevision + (!sameMatch && (snap.ok || previous?.ok) ? 1 : 0),
       lastReceivedAt: now,
       prevUnitCounts: nextCounts,
       prevHeroes: nextHeroes,
@@ -205,6 +249,8 @@ export const useOverlayStore = create<OverlayStoreState>((set, get) => ({
     const now = Date.now();
     const state = get();
     let changed = false;
+    const unitDeltas = Object.fromEntries(Object.entries(state.unitDeltas).filter(([, mark]) => mark.until > now));
+    changed = Object.keys(unitDeltas).length !== Object.keys(state.unitDeltas).length;
 
     const nextDying: Record<string, DyingHeroEntry> = {};
     for (const [k, v] of Object.entries(state.dyingHeroes)) {
@@ -219,12 +265,13 @@ export const useOverlayStore = create<OverlayStoreState>((set, get) => ({
     }
 
     if (changed) {
-      set({ dyingHeroes: nextDying, finishedQueues: nextFinished });
+      set({ unitDeltas, dyingHeroes: nextDying, finishedQueues: nextFinished });
     }
   },
 
-  setConnected: (connected) => set({ connected }),
+  setConnected: (connected) => set(connected ? { connected } : { connected, cursor: { on: false, x: 0, y: 0 } }),
   setControl: (control) => set({ control: { ...DEFAULT_CONTROL, ...control } }),
   setCursor: (cursor) => set({ cursor }),
   setCatalogs: (unitCatalog, superCatalog) => set({ unitCatalog, superCatalog })
-}));
+  };
+});

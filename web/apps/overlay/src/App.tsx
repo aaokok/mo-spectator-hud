@@ -1,11 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { buildMatchViewModel, hudApi, type ControlState, type HudSnapshot, type UiRect } from '@mo-hud/shared';
+import { hudApi, type ControlState, type HudSnapshot, type UiRect } from '@mo-hud/shared';
 import { useOverlayStore } from './store/useOverlayStore';
 import { resolveLayout } from './layouts/DefaultEsportsLayout';
 import { OverlayChrome } from './widgets/OverlayChrome';
 
 export const App: React.FC = () => {
   const snapshot = useOverlayStore(s => s.snapshot);
+  const model = useOverlayStore(s => s.model);
+  const matchRevision = useOverlayStore(s => s.matchRevision);
   const lastReceivedAt = useOverlayStore(s => s.lastReceivedAt);
   const control = useOverlayStore(s => s.control);
   const cursor = useOverlayStore(s => s.cursor);
@@ -99,7 +101,6 @@ export const App: React.FC = () => {
     return () => clearInterval(id);
   }, [reportCursorRegions]);
 
-  const model = useMemo(() => (snapshot ? buildMatchViewModel(snapshot) : null), [snapshot]);
   const observerBlocked = Boolean(
     control.observer_gate && snapshot?.ok && !snapshot.observer?.is_observer
   );
@@ -123,6 +124,7 @@ export const App: React.FC = () => {
           }}
         >
           <LayoutComponent
+            key={matchRevision}
             snapshot={snapshot}
             model={model}
             control={control}
