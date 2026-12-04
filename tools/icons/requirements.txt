@@ -1,0 +1,2 @@
+# 仅在需要从加密 MIX 补提缺失图标（tools/icons/mix/memmix.py）时安装
+pycryptodome>=3.19

@@ -1,0 +1,2956 @@
+{
+ "units": {
+  "AMCV": {
+   "class": "vehicle",
+   "cameo": "mcvicon.pcx"
+  },
+  "AHMV": {
+   "class": "vehicle",
+   "cameo": "ahmvicon.pcx"
+  },
+  "CMIN": {
+   "class": "vehicle",
+   "cameo": "ahrvicon.pcx"
+  },
+  "MTNK": {
+   "class": "vehicle",
+   "cameo": "gtnkicon.pcx"
+  },
+  "KTNK": {
+   "class": "vehicle",
+   "cameo": "predicon.pcx"
+  },
+  "ETNK": {
+   "class": "vehicle",
+   "cameo": "etnkicon.pcx"
+  },
+  "FV": {
+   "class": "vehicle",
+   "cameo": "strkicon.pcx"
+  },
+  "AMC": {
+   "class": "vehicle",
+   "cameo": "archicon.pcx"
+  },
+  "UMIN": {
+   "class": "vehicle",
+   "cameo": "wminicon.pcx"
+  },
+  "ROBO": {
+   "class": "vehicle",
+   "cameo": "roboicon.pcx"
+  },
+  "SHAD": {
+   "class": "vehicle",
+   "cameo": "shadicon.pcx"
+  },
+  "MGTK": {
+   "class": "vehicle",
+   "cameo": "rtnkicon.pcx"
+  },
+  "COMA": {
+   "class": "vehicle",
+   "cameo": "warhicon.pcx"
+  },
+  "HOWI": {
+   "class": "vehicle",
+   "cameo": "zephicon.pcx"
+  },
+  "BASS": {
+   "class": "vehicle",
+   "cameo": "bassicon.pcx"
+  },
+  "ABRM": {
+   "class": "vehicle",
+   "cameo": "abrmicon.pcx"
+  },
+  "AERO": {
+   "class": "vehicle",
+   "cameo": "aeroicon.pcx"
+  },
+  "SREF": {
+   "class": "vehicle",
+   "cameo": "sreficon.pcx"
+  },
+  "CHRTNK": {
+   "class": "vehicle",
+   "cameo": "ctnkicon.pcx"
+  },
+  "THOR": {
+   "class": "vehicle",
+   "cameo": "thoricon.pcx"
+  },
+  "VCARR": {
+   "class": "vehicle",
+   "cameo": "hailicon.pcx"
+  },
+  "BLZZ": {
+   "class": "vehicle",
+   "cameo": "blzzicon.pcx"
+  },
+  "BFRT": {
+   "class": "vehicle",
+   "cameo": "bfrticon.pcx"
+  },
+  "LCRF": {
+   "class": "vehicle",
+   "cameo": "lcrficon.pcx"
+  },
+  "DEST": {
+   "class": "vehicle",
+   "cameo": "desticon.pcx"
+  },
+  "DLPH": {
+   "class": "vehicle",
+   "cameo": "dlphicon.pcx"
+  },
+  "AEGIS": {
+   "class": "vehicle",
+   "cameo": "agisicon.pcx"
+  },
+  "CARRIER": {
+   "class": "vehicle",
+   "cameo": "carricon.pcx"
+  },
+  "HCRUIS": {
+   "class": "vehicle",
+   "cameo": "hcrsicon.pcx"
+  },
+  "AHVYBOT": {
+   "class": "vehicle",
+   "cameo": "hevyicon.pcx"
+  },
+  "CHRP": {
+   "class": "vehicle",
+   "cameo": "chrpicon.pcx"
+  },
+  "SMCV": {
+   "class": "vehicle",
+   "cameo": "smcvicon.pcx"
+  },
+  "SCAR": {
+   "class": "vehicle",
+   "cameo": "lynxicon.pcx"
+  },
+  "HARV": {
+   "class": "vehicle",
+   "cameo": "harvicon.pcx"
+  },
+  "HTNK": {
+   "class": "vehicle",
+   "cameo": "htnkicon.pcx"
+  },
+  "JTNK": {
+   "class": "vehicle",
+   "cameo": "jtnkicon.pcx"
+  },
+  "CTNK": {
+   "class": "vehicle",
+   "cameo": "qtnkicon.pcx"
+  },
+  "HTK": {
+   "class": "vehicle",
+   "cameo": "htkicon.pcx"
+  },
+  "DRON": {
+   "class": "vehicle",
+   "cameo": "drncicon.pcx"
+  },
+  "BOREK": {
+   "class": "vehicle",
+   "cameo": "boriicon.pcx"
+  },
+  "SCHP": {
+   "class": "vehicle",
+   "cameo": "schpicon.pcx"
+  },
+  "BGGY": {
+   "class": "vehicle",
+   "cameo": "bggyicon.pcx"
+  },
+  "DTRUCK": {
+   "class": "vehicle",
+   "cameo": "trkaicon.pcx"
+  },
+  "BURA": {
+   "class": "vehicle",
+   "cameo": "buraicon.pcx"
+  },
+  "V3": {
+   "class": "vehicle",
+   "cameo": "v3icon.pcx"
+  },
+  "TTNK": {
+   "class": "vehicle",
+   "cameo": "ttnkicon.pcx"
+  },
+  "WOLF": {
+   "class": "vehicle",
+   "cameo": "wolficon.pcx"
+  },
+  "APOC": {
+   "class": "vehicle",
+   "cameo": "cataicon.pcx"
+  },
+  "EMPR": {
+   "class": "vehicle",
+   "cameo": "empricon.pcx"
+  },
+  "SENT": {
+   "class": "vehicle",
+   "cameo": "senticon.pcx"
+  },
+  "EDRN": {
+   "class": "vehicle",
+   "cameo": "edrnicon.pcx"
+  },
+  "RAVA": {
+   "class": "vehicle",
+   "cameo": "ravaicon.pcx"
+  },
+  "CNTR": {
+   "class": "vehicle",
+   "cameo": "centicon.pcx"
+  },
+  "MWF": {
+   "class": "vehicle",
+   "cameo": "mwficon.pcx"
+  },
+  "ZEP": {
+   "class": "vehicle",
+   "cameo": "zepicon.pcx"
+  },
+  "SAPC": {
+   "class": "vehicle",
+   "cameo": "sapcicon.png"
+  },
+  "SUB": {
+   "class": "vehicle",
+   "cameo": "subicon.pcx"
+  },
+  "SWLF": {
+   "class": "vehicle",
+   "cameo": "swlficon.pcx"
+  },
+  "DRED": {
+   "class": "vehicle",
+   "cameo": "dredicon.pcx"
+  },
+  "AKULA": {
+   "class": "vehicle",
+   "cameo": "akulicon.pcx"
+  },
+  "SDRN": {
+   "class": "vehicle",
+   "cameo": "rpdrnicon.pcx"
+  },
+  "SYCKLE": {
+   "class": "vehicle",
+   "cameo": "syckicon.pcx"
+  },
+  "ARMA": {
+   "class": "vehicle",
+   "cameo": "armaicon.pcx"
+  },
+  "PCV": {
+   "class": "vehicle",
+   "cameo": "ypcvicon.pcx"
+  },
+  "SALA": {
+   "class": "vehicle",
+   "cameo": "salaicon.pcx"
+  },
+  "XPCV": {
+   "class": "vehicle",
+   "cameo": "ypcvicon.pcx"
+  },
+  "YMIN": {
+   "class": "vehicle",
+   "cameo": "yminicon.pcx"
+  },
+  "QUAD": {
+   "class": "vehicle",
+   "cameo": "hzqdicon.pcx"
+  },
+  "LTNK": {
+   "class": "vehicle",
+   "cameo": "ltnkicon.pcx"
+  },
+  "STNK": {
+   "class": "vehicle",
+   "cameo": "stnkicon.pcx"
+  },
+  "QTNK": {
+   "class": "vehicle",
+   "cameo": "manticon.pcx"
+  },
+  "YTNK": {
+   "class": "vehicle",
+   "cameo": "ytnkicon.pcx"
+  },
+  "STING": {
+   "class": "vehicle",
+   "cameo": "stngicon.pcx"
+  },
+  "TRIKE": {
+   "class": "vehicle",
+   "cameo": "trikicon.pcx"
+  },
+  "DRIL": {
+   "class": "vehicle",
+   "cameo": "drilicon.pcx"
+  },
+  "SHADOW": {
+   "class": "vehicle",
+   "cameo": "shdwicon.pcx"
+  },
+  "MARA": {
+   "class": "vehicle",
+   "cameo": "maraicon.pcx"
+  },
+  "TELE": {
+   "class": "vehicle",
+   "cameo": "teleicon.pcx"
+  },
+  "COYO": {
+   "class": "vehicle",
+   "cameo": "oxidicon.pcx"
+  },
+  "SCAV": {
+   "class": "vehicle",
+   "cameo": "scavicon.pcx"
+  },
+  "PLAG": {
+   "class": "vehicle",
+   "cameo": "plagicon.pcx"
+  },
+  "DEVO": {
+   "class": "vehicle",
+   "cameo": "colsicon.pcx"
+  },
+  "BASIL": {
+   "class": "vehicle",
+   "cameo": "basiicon.pcx"
+  },
+  "YAHCR": {
+   "class": "vehicle",
+   "cameo": "gehnicon.pcx"
+  },
+  "MIND": {
+   "class": "vehicle",
+   "cameo": "mindicon.pcx"
+  },
+  "DISK": {
+   "class": "vehicle",
+   "cameo": "diskicon.pcx"
+  },
+  "YHVR": {
+   "class": "vehicle",
+   "cameo": "yhvricon.pcx"
+  },
+  "SLED": {
+   "class": "vehicle",
+   "cameo": "ysubicon.pcx"
+  },
+  "SQD": {
+   "class": "vehicle",
+   "cameo": "sqdicon.pcx"
+  },
+  "BSUB": {
+   "class": "vehicle",
+   "cameo": "reshicon.pcx"
+  },
+  "GOTTER": {
+   "class": "vehicle",
+   "cameo": "irklicon.pcx"
+  },
+  "NAUT": {
+   "class": "vehicle",
+   "cameo": "nauticon.pcx"
+  },
+  "FMCV": {
+   "class": "vehicle",
+   "cameo": "fmcvicon.pcx"
+  },
+  "BUZZ": {
+   "class": "vehicle",
+   "cameo": "buzzicon.pcx"
+  },
+  "COND": {
+   "class": "vehicle",
+   "cameo": "condicon.pcx"
+  },
+  "ICBM": {
+   "class": "vehicle",
+   "cameo": "icbmicon.pcx"
+  },
+  "SHINBOT": {
+   "class": "vehicle",
+   "cameo": "shinboticon.pcx"
+  },
+  "AMWC": {
+   "class": "vehicle",
+   "cameo": "amwcicon.pcx"
+  },
+  "UTOPIA": {
+   "class": "vehicle",
+   "cameo": "utopiaicon.pcx"
+  },
+  "AMWB": {
+   "class": "vehicle",
+   "cameo": "amwbicon.pcx"
+  },
+  "MAMM": {
+   "class": "vehicle",
+   "cameo": "apocicon.pcx"
+  },
+  "FDRON": {
+   "class": "vehicle",
+   "cameo": "fdrnicon.pcx"
+  },
+  "IDRAG": {
+   "class": "vehicle",
+   "cameo": "idrgicon.pcx"
+  },
+  "CRYO": {
+   "class": "vehicle",
+   "cameo": "crycicon.pcx"
+  },
+  "AMWD": {
+   "class": "vehicle",
+   "cameo": "amwdicon.pcx"
+  },
+  "SPGRE": {
+   "class": "vehicle",
+   "cameo": "spgreicon.pcx"
+  },
+  "REDR12": {
+   "class": "vehicle",
+   "cameo": "redr12icon.pcx"
+  },
+  "SUV": {
+   "class": "vehicle",
+   "cameo": "suvicon.pcx"
+  },
+  "BEETL": {
+   "class": "vehicle",
+   "cameo": "beetlicon.pcx"
+  },
+  "PRS": {
+   "class": "vehicle",
+   "cameo": "prsicon.pcx"
+  },
+  "PRSA": {
+   "class": "vehicle",
+   "cameo": "prsaicon.pcx"
+  },
+  "BUS": {
+   "class": "vehicle",
+   "cameo": "busicon.pcx"
+  },
+  "WINI": {
+   "class": "vehicle",
+   "cameo": "winiicon.pcx"
+  },
+  "PICK": {
+   "class": "vehicle",
+   "cameo": "pickicon.pcx"
+  },
+  "TRUCKA": {
+   "class": "vehicle",
+   "cameo": "truckaicon.pcx"
+  },
+  "TRUCKB": {
+   "class": "vehicle",
+   "cameo": "truckbicon.pcx"
+  },
+  "PROPA": {
+   "class": "vehicle",
+   "cameo": "propaicon.pcx"
+  },
+  "CONA": {
+   "class": "vehicle",
+   "cameo": "conaicon.pcx"
+  },
+  "COP": {
+   "class": "vehicle",
+   "cameo": "copicon.pcx"
+  },
+  "LIMO": {
+   "class": "vehicle",
+   "cameo": "limoicon.pcx"
+  },
+  "TAXI": {
+   "class": "vehicle",
+   "cameo": "taxiicon.pcx"
+  },
+  "PTRUCK": {
+   "class": "vehicle",
+   "cameo": "ptruckicon.pcx"
+  },
+  "CRUISE": {
+   "class": "vehicle",
+   "cameo": "cruiseicon.pcx"
+  },
+  "TUG": {
+   "class": "vehicle",
+   "cameo": "tugicon.pcx"
+  },
+  "DDBX": {
+   "class": "vehicle",
+   "cameo": "ddbxicon.pcx"
+  },
+  "JEEP": {
+   "class": "vehicle",
+   "cameo": "jeepicon.pcx"
+  },
+  "TAXI2": {
+   "class": "vehicle",
+   "cameo": "taxi2icon.pcx"
+  },
+  "DOLY": {
+   "class": "vehicle",
+   "cameo": "dolyicon.pcx"
+  },
+  "CBLC": {
+   "class": "vehicle",
+   "cameo": "cblcicon.pcx"
+  },
+  "FTRK": {
+   "class": "vehicle",
+   "cameo": "ftrkicon.pcx"
+  },
+  "AMBU": {
+   "class": "vehicle",
+   "cameo": "ambuicon.pcx"
+  },
+  "CIVP": {
+   "class": "vehicle",
+   "cameo": "civpicon.pcx"
+  },
+  "WZHDL": {
+   "class": "vehicle",
+   "cameo": "wzhdlicon.pcx"
+  },
+  "TRASH": {
+   "class": "vehicle",
+   "cameo": "trashicon.pcx"
+  },
+  "CAR": {
+   "class": "vehicle",
+   "cameo": "caricon.pcx"
+  },
+  "KAMAZ": {
+   "class": "vehicle",
+   "cameo": "kamazicon.pcx"
+  },
+  "COPCAR": {
+   "class": "vehicle",
+   "cameo": "copcaricon.pcx"
+  },
+  "CONVEH": {
+   "class": "vehicle",
+   "cameo": "convehicon.pcx"
+  },
+  "ARGT": {
+   "class": "vehicle",
+   "cameo": "argticon.pcx"
+  },
+  "DOZER": {
+   "class": "vehicle",
+   "cameo": "dozericon.pcx"
+  },
+  "FLATA": {
+   "class": "vehicle",
+   "cameo": "flataicon.pcx"
+  },
+  "FTRUCK": {
+   "class": "vehicle",
+   "cameo": "ftruckicon.pcx"
+  },
+  "YCAB": {
+   "class": "vehicle",
+   "cameo": "ycabicon.pcx"
+  },
+  "AMBL": {
+   "class": "vehicle",
+   "cameo": "amblicon.pcx"
+  },
+  "EUROC": {
+   "class": "vehicle",
+   "cameo": "eurocicon.pcx"
+  },
+  "SUVW": {
+   "class": "vehicle",
+   "cameo": "suvwicon.pcx"
+  },
+  "SLOCOA": {
+   "class": "vehicle",
+   "cameo": "slocoaicon.pcx"
+  },
+  "SLOCOB": {
+   "class": "vehicle",
+   "cameo": "slocobicon.pcx"
+  },
+  "SBOOMCAR": {
+   "class": "vehicle",
+   "cameo": "sboomcaricon.pcx"
+  },
+  "SFLTCAR": {
+   "class": "vehicle",
+   "cameo": "sfltcaricon.pcx"
+  },
+  "SSUBCARB": {
+   "class": "vehicle",
+   "cameo": "ssubcarbicon.pcx"
+  },
+  "SSUBCARC": {
+   "class": "vehicle",
+   "cameo": "ssubcarcicon.pcx"
+  },
+  "STEAM": {
+   "class": "vehicle",
+   "cameo": "steamicon.pcx"
+  },
+  "SSUBCAR": {
+   "class": "vehicle",
+   "cameo": "ssubcaricon.pcx"
+  },
+  "SCTCAR": {
+   "class": "vehicle",
+   "cameo": "sctcaricon.pcx"
+  },
+  "SCTCRB": {
+   "class": "vehicle",
+   "cameo": "sctcrbicon.pcx"
+  },
+  "SBOXBR": {
+   "class": "vehicle",
+   "cameo": "sboxbricon.pcx"
+  },
+  "SBOXBU": {
+   "class": "vehicle",
+   "cameo": "sboxbuicon.pcx"
+  },
+  "BCAB": {
+   "class": "vehicle",
+   "cameo": "bcabicon.pcx"
+  },
+  "SUVB": {
+   "class": "vehicle",
+   "cameo": "suvbicon.pcx"
+  },
+  "STANG": {
+   "class": "vehicle",
+   "cameo": "stangicon.pcx"
+  },
+  "BOREKW": {
+   "class": "vehicle",
+   "cameo": "borekwicon.pcx"
+  },
+  "MARAW": {
+   "class": "vehicle",
+   "cameo": "maraicon.pcx"
+  },
+  "HEPH": {
+   "class": "vehicle",
+   "cameo": "hephicon.pcx"
+  },
+  "YMON": {
+   "class": "vehicle",
+   "cameo": "yminicon.pcx"
+  },
+  "DMCV": {
+   "class": "vehicle",
+   "cameo": "dmcvicon.pcx"
+  },
+  "WORMQ": {
+   "class": "vehicle",
+   "cameo": "wrmqicon.pcx"
+  },
+  "ICBMWO": {
+   "class": "vehicle",
+   "cameo": "icbmwoicon.pcx"
+  },
+  "MAGNET": {
+   "class": "vehicle",
+   "cameo": "magneticon.pcx"
+  },
+  "JACKAL": {
+   "class": "vehicle",
+   "cameo": "jackicon.pcx"
+  },
+  "PROME": {
+   "class": "vehicle",
+   "cameo": "masticon.pcx"
+  },
+  "HURR": {
+   "class": "vehicle",
+   "cameo": "alnqicon.pcx"
+  },
+  "PANTHER": {
+   "class": "vehicle",
+   "cameo": "palaicon.pcx"
+  },
+  "SEAT": {
+   "class": "vehicle",
+   "cameo": "seaticon.pcx"
+  },
+  "ROACH": {
+   "class": "vehicle",
+   "cameo": "roacicon.pcx"
+  },
+  "DRACO": {
+   "class": "vehicle",
+   "cameo": "dracicon.pcx"
+  },
+  "SUNB": {
+   "class": "vehicle",
+   "cameo": "sunbicon.pcx"
+  },
+  "NMIN": {
+   "class": "vehicle",
+   "cameo": "nminicon.pcx"
+  },
+  "VIPER": {
+   "class": "vehicle",
+   "cameo": "ptericon.pcx"
+  },
+  "CONF": {
+   "class": "vehicle",
+   "cameo": "irrticon.pcx"
+  },
+  "STARDUSTB": {
+   "class": "vehicle",
+   "cameo": "stardustbicon.pcx"
+  },
+  "MAD": {
+   "class": "vehicle",
+   "cameo": "mdmnicon.pcx"
+  },
+  "CONFD": {
+   "class": "vehicle",
+   "cameo": "irrticon.pcx"
+  },
+  "MEGA": {
+   "class": "vehicle",
+   "cameo": "mgldicon.pcx"
+  },
+  "BOIDF": {
+   "class": "vehicle",
+   "cameo": "boidficon.pcx"
+  },
+  "GHTNK": {
+   "class": "vehicle",
+   "cameo": "gharicon.pcx"
+  },
+  "RACC": {
+   "class": "vehicle",
+   "cameo": "raccicon.pcx"
+  },
+  "COON": {
+   "class": "vehicle",
+   "cameo": "coonicon.pcx"
+  },
+  "QUETZ": {
+   "class": "vehicle",
+   "cameo": "qutzicon.pcx"
+  },
+  "CYCL": {
+   "class": "vehicle",
+   "cameo": "ccloicon.pcx"
+  },
+  "ROADR": {
+   "class": "vehicle",
+   "cameo": "rdrnicon.pcx"
+  },
+  "QUICK": {
+   "class": "vehicle",
+   "cameo": "quikicon.pcx"
+  },
+  "DRACOD": {
+   "class": "vehicle",
+   "cameo": "dracodicon.pcx"
+  },
+  "SWPR": {
+   "class": "vehicle",
+   "cameo": "swpricon.pcx"
+  },
+  "SEITAAD": {
+   "class": "vehicle",
+   "cameo": "seiticon.pcx"
+  },
+  "RAMW": {
+   "class": "vehicle",
+   "cameo": "ramwicon.pcx"
+  },
+  "TERA": {
+   "class": "vehicle",
+   "cameo": "teraicon.pcx"
+  },
+  "ORCIN": {
+   "class": "vehicle",
+   "cameo": "orcnicon.pcx"
+  },
+  "MSA": {
+   "class": "vehicle",
+   "cameo": "sodaicon.pcx"
+  },
+  "SHRAY": {
+   "class": "vehicle",
+   "cameo": "shryicon.pcx"
+  },
+  "TRACTOR": {
+   "class": "vehicle",
+   "cameo": "trcticon.pcx"
+  },
+  "MADAI": {
+   "class": "vehicle",
+   "cameo": "mdmnicon.pcx"
+  },
+  "TARCHIA": {
+   "class": "vehicle",
+   "cameo": "tarcicon.pcx"
+  },
+  "ARCH": {
+   "class": "vehicle",
+   "cameo": "arclicon.pcx"
+  },
+  "MANTA": {
+   "class": "vehicle",
+   "cameo": "whipicon.pcx"
+  },
+  "BOID": {
+   "class": "vehicle",
+   "cameo": "boidicon.pcx"
+  },
+  "SWORD": {
+   "class": "vehicle",
+   "cameo": "swrdicon.pcx"
+  },
+  "SHARK": {
+   "class": "vehicle",
+   "cameo": "shrkicon.pcx"
+  },
+  "GRUMBLE": {
+   "class": "vehicle",
+   "cameo": "grumicon.pcx"
+  },
+  "PHNT": {
+   "class": "vehicle",
+   "cameo": "phnticon.pcx"
+  },
+  "LEVI": {
+   "class": "vehicle",
+   "cameo": "leviicon.pcx"
+  },
+  "HKAMAZ": {
+   "class": "vehicle",
+   "cameo": "hkamazicon.pcx"
+  },
+  "MIXER": {
+   "class": "vehicle",
+   "cameo": "mixericon.pcx"
+  },
+  "AHVYBOT2": {
+   "class": "vehicle",
+   "cameo": "hev2icon.pcx"
+  },
+  "DIVER": {
+   "class": "vehicle",
+   "cameo": "divricon.pcx"
+  },
+  "DBOAT": {
+   "class": "vehicle",
+   "cameo": "dboticon.pcx"
+  },
+  "SIREN": {
+   "class": "vehicle",
+   "cameo": "sirnicon.pcx"
+  },
+  "PERUN": {
+   "class": "vehicle",
+   "cameo": "perunicon.pcx"
+  },
+  "REAP": {
+   "class": "vehicle",
+   "cameo": "rcoricon.pcx"
+  },
+  "REAPL": {
+   "class": "vehicle",
+   "cameo": "rcoricon.pcx"
+  },
+  "NCHF": {
+   "class": "vehicle",
+   "cameo": "nchficon.pcx"
+  },
+  "MECHA": {
+   "class": "vehicle",
+   "cameo": "mechaicon.pcx"
+  },
+  "MAGNET_1": {
+   "class": "vehicle",
+   "cameo": "magnet_1icon.pcx"
+  },
+  "SALA_1": {
+   "class": "vehicle",
+   "cameo": "sala_1icon.pcx"
+  },
+  "SALA_2": {
+   "class": "vehicle",
+   "cameo": "sala_2icon.pcx"
+  },
+  "MAGNET_2": {
+   "class": "vehicle",
+   "cameo": "magnet_2icon.pcx"
+  },
+  "RUINER": {
+   "class": "vehicle",
+   "cameo": "ruinicon.pcx"
+  },
+  "ROBOW": {
+   "class": "vehicle",
+   "cameo": "robwicon.pcx"
+  },
+  "CYCL_1": {
+   "class": "vehicle",
+   "cameo": "cycl_1icon.pcx"
+  },
+  "MDUMMY1": {
+   "class": "vehicle",
+   "cameo": "mdummy1icon.pcx"
+  },
+  "MDUMMY2": {
+   "class": "vehicle",
+   "cameo": "mdummy2icon.pcx"
+  },
+  "MDUMMY3": {
+   "class": "vehicle",
+   "cameo": "mdummy3icon.pcx"
+  },
+  "GRAV": {
+   "class": "vehicle",
+   "cameo": "gravicon.pcx"
+  },
+  "DHANDL": {
+   "class": "vehicle",
+   "cameo": "dhandlicon.pcx"
+  },
+  "DHANDR": {
+   "class": "vehicle",
+   "cameo": "dhandricon.pcx"
+  },
+  "BLDZ": {
+   "class": "vehicle",
+   "cameo": "bldzicon.pcx"
+  },
+  "DRLLTRCK": {
+   "class": "vehicle",
+   "cameo": "drlltrckicon.pcx"
+  },
+  "BOBC": {
+   "class": "vehicle",
+   "cameo": "bobcicon.pcx"
+  },
+  "FLOAD": {
+   "class": "vehicle",
+   "cameo": "floadicon.pcx"
+  },
+  "FLOADB": {
+   "class": "vehicle",
+   "cameo": "floadbicon.pcx"
+  },
+  "SDOZ": {
+   "class": "vehicle",
+   "cameo": "sdozicon.pcx"
+  },
+  "ROLLER": {
+   "class": "vehicle",
+   "cameo": "rollericon.pcx"
+  },
+  "SMOB": {
+   "class": "vehicle",
+   "cameo": "smobicon.pcx"
+  },
+  "GROOMER": {
+   "class": "vehicle",
+   "cameo": "groomericon.pcx"
+  },
+  "FARM": {
+   "class": "vehicle",
+   "cameo": "farmicon.pcx"
+  },
+  "RFARM": {
+   "class": "vehicle",
+   "cameo": "rfarmicon.pcx"
+  },
+  "TOW": {
+   "class": "vehicle",
+   "cameo": "towicon.pcx"
+  },
+  "PROPPL": {
+   "class": "vehicle",
+   "cameo": "propplicon.pcx"
+  },
+  "PROPPLB": {
+   "class": "vehicle",
+   "cameo": "propplbicon.pcx"
+  },
+  "SPORT": {
+   "class": "vehicle",
+   "cameo": "sporticon.pcx"
+  },
+  "SPORTB": {
+   "class": "vehicle",
+   "cameo": "sportbicon.pcx"
+  },
+  "SPORTC": {
+   "class": "vehicle",
+   "cameo": "sportcicon.pcx"
+  },
+  "SPORTD": {
+   "class": "vehicle",
+   "cameo": "sportdicon.pcx"
+  },
+  "SPORTE": {
+   "class": "vehicle",
+   "cameo": "sporteicon.pcx"
+  },
+  "SPORTF": {
+   "class": "vehicle",
+   "cameo": "sportficon.pcx"
+  },
+  "SPORTG": {
+   "class": "vehicle",
+   "cameo": "sportgicon.pcx"
+  },
+  "GIGA": {
+   "class": "vehicle",
+   "cameo": "gigaicon.pcx"
+  },
+  "FBOAT": {
+   "class": "vehicle",
+   "cameo": "fboaticon.pcx"
+  },
+  "BOAT": {
+   "class": "vehicle",
+   "cameo": "boaticon.pcx"
+  },
+  "BOATB": {
+   "class": "vehicle",
+   "cameo": "boatbicon.pcx"
+  },
+  "BOATC": {
+   "class": "vehicle",
+   "cameo": "boatcicon.pcx"
+  },
+  "OILTANKER": {
+   "class": "vehicle",
+   "cameo": "oiltankericon.pcx"
+  },
+  "DIGG": {
+   "class": "vehicle",
+   "cameo": "diggicon.pcx"
+  },
+  "RDROLLER": {
+   "class": "vehicle",
+   "cameo": "rdrollericon.pcx"
+  },
+  "MTRUCK": {
+   "class": "vehicle",
+   "cameo": "mtruckicon.pcx"
+  },
+  "MTRUCKB": {
+   "class": "vehicle",
+   "cameo": "mtruckbicon.pcx"
+  },
+  "MTRUCKC": {
+   "class": "vehicle",
+   "cameo": "mtruckcicon.pcx"
+  },
+  "CREAM": {
+   "class": "vehicle",
+   "cameo": "creamicon.pcx"
+  },
+  "ICE1": {
+   "class": "vehicle",
+   "cameo": "ice1icon.pcx"
+  },
+  "CDUMMY": {
+   "class": "vehicle",
+   "cameo": "cdummyicon.pcx"
+  },
+  "SUNB_1": {
+   "class": "vehicle",
+   "cameo": "sunb_1icon.pcx"
+  },
+  "BURA2": {
+   "class": "vehicle",
+   "cameo": "buraicon.pcx"
+  },
+  "ROADR2": {
+   "class": "vehicle",
+   "cameo": "rdrnicon.pcx"
+  },
+  "COYOW": {
+   "class": "vehicle",
+   "cameo": "oxidicon.pcx"
+  },
+  "ARCH2": {
+   "class": "vehicle",
+   "cameo": "arclicon.pcx"
+  },
+  "GRND": {
+   "class": "vehicle",
+   "cameo": "grndicon.pcx"
+  },
+  "SHADOWF": {
+   "class": "vehicle",
+   "cameo": "shdwicon.pcx"
+  },
+  "AHVYBOT2B": {
+   "class": "vehicle",
+   "cameo": "hev2icon.pcx"
+  },
+  "ETNK2": {
+   "class": "vehicle",
+   "cameo": "etnkicon.pcx"
+  },
+  "SUB2": {
+   "class": "vehicle",
+   "cameo": "subicon.pcx"
+  },
+  "TNKKIL": {
+   "class": "vehicle",
+   "cameo": "tnkkilicon.pcx"
+  },
+  "HCAN": {
+   "class": "vehicle",
+   "cameo": "hcanicon.pcx"
+  },
+  "CHRTNK2": {
+   "class": "vehicle",
+   "cameo": "ctnkicon.pcx"
+  },
+  "SMIN": {
+   "class": "vehicle",
+   "cameo": "wrigicon.pcx"
+  },
+  "SCHPAI": {
+   "class": "vehicle",
+   "cameo": "schpicon.pcx"
+  },
+  "DRON2": {
+   "class": "vehicle",
+   "cameo": "drncicon.pcx"
+  },
+  "GCHF": {
+   "class": "vehicle",
+   "cameo": "gchficon.pcx"
+  },
+  "TENGU": {
+   "class": "vehicle",
+   "cameo": "tsuricon.pcx"
+  },
+  "COMBA": {
+   "class": "vehicle",
+   "cameo": "combaicon.pcx"
+  },
+  "COMBB": {
+   "class": "vehicle",
+   "cameo": "combbicon.pcx"
+  },
+  "COMBC": {
+   "class": "vehicle",
+   "cameo": "combcicon.pcx"
+  },
+  "CARN": {
+   "class": "vehicle",
+   "cameo": "carnicon.pcx"
+  },
+  "CARO": {
+   "class": "vehicle",
+   "cameo": "caroicon.pcx"
+  },
+  "CONTR": {
+   "class": "vehicle",
+   "cameo": "contricon.pcx"
+  },
+  "DTRK": {
+   "class": "vehicle",
+   "cameo": "dtrkicon.pcx"
+  },
+  "CONTP": {
+   "class": "vehicle",
+   "cameo": "contpicon.pcx"
+  },
+  "CAD": {
+   "class": "vehicle",
+   "cameo": "cadicon.pcx"
+  },
+  "MERC": {
+   "class": "vehicle",
+   "cameo": "mercicon.pcx"
+  },
+  "HOTR": {
+   "class": "vehicle",
+   "cameo": "hotricon.pcx"
+  },
+  "SIREN2": {
+   "class": "vehicle",
+   "cameo": "sirnicon.pcx"
+  },
+  "TRIKE2": {
+   "class": "vehicle",
+   "cameo": "trikicon.pcx"
+  },
+  "REJU": {
+   "class": "vehicle",
+   "cameo": "rejuicon.pcx"
+  },
+  "MADU": {
+   "class": "vehicle",
+   "cameo": "maduicon.pcx"
+  },
+  "OTRK": {
+   "class": "vehicle",
+   "cameo": "otrkicon.pcx"
+  },
+  "KSNK": {
+   "class": "vehicle",
+   "cameo": "ksnkicon.pcx"
+  },
+  "MAMU": {
+   "class": "vehicle",
+   "cameo": "mamuicon.pcx"
+  },
+  "V2": {
+   "class": "vehicle",
+   "cameo": "v2icon.pcx"
+  },
+  "ARTY": {
+   "class": "vehicle",
+   "cameo": "artyicon.pcx"
+  },
+  "RANGER": {
+   "class": "vehicle",
+   "cameo": "rangericon.pcx"
+  },
+  "MGG": {
+   "class": "vehicle",
+   "cameo": "mggicon.pcx"
+  },
+  "LONGBO": {
+   "class": "vehicle",
+   "cameo": "longboicon.pcx"
+  },
+  "FITRK": {
+   "class": "vehicle",
+   "cameo": "fitrkicon.pcx"
+  },
+  "FTRUK": {
+   "class": "vehicle",
+   "cameo": "ftrukicon.pcx"
+  },
+  "EMC1": {
+   "class": "vehicle",
+   "cameo": "emc1icon.pcx"
+  },
+  "EMC2": {
+   "class": "vehicle",
+   "cameo": "emc2icon.pcx"
+  },
+  "BEET2": {
+   "class": "vehicle",
+   "cameo": "beet2icon.pcx"
+  },
+  "BUICK": {
+   "class": "vehicle",
+   "cameo": "buickicon.pcx"
+  },
+  "PLYM": {
+   "class": "vehicle",
+   "cameo": "plymicon.pcx"
+  },
+  "VAN1": {
+   "class": "vehicle",
+   "cameo": "van1icon.pcx"
+  },
+  "VAN2": {
+   "class": "vehicle",
+   "cameo": "van2icon.pcx"
+  },
+  "VAN3": {
+   "class": "vehicle",
+   "cameo": "van3icon.pcx"
+  },
+  "VAN4": {
+   "class": "vehicle",
+   "cameo": "van4icon.pcx"
+  },
+  "GJEEP": {
+   "class": "vehicle",
+   "cameo": "gjeepicon.pcx"
+  },
+  "BJEEP": {
+   "class": "vehicle",
+   "cameo": "bjeepicon.pcx"
+  },
+  "YJEEP": {
+   "class": "vehicle",
+   "cameo": "yjeepicon.pcx"
+  },
+  "BLOWER": {
+   "class": "vehicle",
+   "cameo": "blowericon.pcx"
+  },
+  "CTRUCK": {
+   "class": "vehicle",
+   "cameo": "ctruckicon.pcx"
+  },
+  "LOG1": {
+   "class": "vehicle",
+   "cameo": "log1icon.pcx"
+  },
+  "LOG2": {
+   "class": "vehicle",
+   "cameo": "log2icon.pcx"
+  },
+  "SWAT1": {
+   "class": "vehicle",
+   "cameo": "swat1icon.pcx"
+  },
+  "SWAT2": {
+   "class": "vehicle",
+   "cameo": "swat2icon.pcx"
+  },
+  "TRKO": {
+   "class": "vehicle",
+   "cameo": "trkoicon.pcx"
+  },
+  "TRKG": {
+   "class": "vehicle",
+   "cameo": "trkgicon.pcx"
+  },
+  "TRKD": {
+   "class": "vehicle",
+   "cameo": "trkdicon.pcx"
+  },
+  "FLATB": {
+   "class": "vehicle",
+   "cameo": "flatbicon.pcx"
+  },
+  "FLATC": {
+   "class": "vehicle",
+   "cameo": "flatcicon.pcx"
+  },
+  "BASS2": {
+   "class": "vehicle",
+   "cameo": "bassicon.pcx"
+  },
+  "MSAW": {
+   "class": "vehicle",
+   "cameo": "sodaicon.pcx"
+  },
+  "REDBUS": {
+   "class": "vehicle",
+   "cameo": "redbusicon.pcx"
+  },
+  "BLUBUS": {
+   "class": "vehicle",
+   "cameo": "blubusicon.pcx"
+  },
+  "GRNBUS": {
+   "class": "vehicle",
+   "cameo": "grnbusicon.pcx"
+  },
+  "FIAT": {
+   "class": "vehicle",
+   "cameo": "fiaticon.pcx"
+  },
+  "MACK": {
+   "class": "vehicle",
+   "cameo": "mackicon.pcx"
+  },
+  "BTRUCK": {
+   "class": "vehicle",
+   "cameo": "btruckicon.pcx"
+  },
+  "OILTRUCK": {
+   "class": "vehicle",
+   "cameo": "oiltruckicon.pcx"
+  },
+  "PLOW": {
+   "class": "vehicle",
+   "cameo": "plowicon.pcx"
+  },
+  "CMON": {
+   "class": "vehicle",
+   "cameo": "cmonicon.pcx"
+  },
+  "HORV": {
+   "class": "vehicle",
+   "cameo": "horvicon.pcx"
+  },
+  "LIMOW": {
+   "class": "vehicle",
+   "cameo": "limowicon.pcx"
+  },
+  "D_VIPER": {
+   "class": "vehicle",
+   "cameo": "ptericon.pcx"
+  },
+  "D_QUETZ": {
+   "class": "vehicle",
+   "cameo": "qutzicon.pcx"
+  },
+  "UMON": {
+   "class": "vehicle",
+   "cameo": "umonicon.pcx"
+  },
+  "UMINW": {
+   "class": "vehicle",
+   "cameo": "wminicon.pcx"
+  },
+  "GHTNKW": {
+   "class": "vehicle",
+   "cameo": "ghtnkwicon.pcx"
+  },
+  "CRYOAI": {
+   "class": "vehicle",
+   "cameo": "crycicon.pcx"
+  },
+  "AERO2": {
+   "class": "vehicle",
+   "cameo": "aeroicon.pcx"
+  },
+  "DEVOD": {
+   "class": "vehicle",
+   "cameo": "devodicon.pcx"
+  },
+  "ARMAW": {
+   "class": "vehicle",
+   "cameo": "armawicon.pcx"
+  },
+  "F_KSNAK": {
+   "class": "vehicle",
+   "cameo": "f_ksnakicon.pcx"
+  },
+  "AITHOR": {
+   "class": "vehicle",
+   "cameo": "thoricon.pcx"
+  },
+  "AIHOWI": {
+   "class": "vehicle",
+   "cameo": "zephicon.pcx"
+  },
+  "ARCHW": {
+   "class": "vehicle",
+   "cameo": "arclicon.pcx"
+  },
+  "ESDR": {
+   "class": "vehicle",
+   "cameo": "esdricon.pcx"
+  },
+  "CAOS": {
+   "class": "vehicle",
+   "cameo": "caosicon.pcx"
+  },
+  "E1": {
+   "class": "infantry",
+   "cameo": "giicon.pcx"
+  },
+  "GGI": {
+   "class": "infantry",
+   "cameo": "gdgiicon.pcx"
+  },
+  "ADOG": {
+   "class": "infantry",
+   "cameo": "adogicon.pcx"
+  },
+  "ENGINEER": {
+   "class": "infantry",
+   "cameo": "engnicon.png"
+  },
+  "ENFO": {
+   "class": "infantry",
+   "cameo": "enfoicon.pcx"
+  },
+  "JUMPJET": {
+   "class": "infantry",
+   "cameo": "jjeticon.pcx"
+  },
+  "GHOST": {
+   "class": "infantry",
+   "cameo": "sealicon.pcx"
+  },
+  "SPY": {
+   "class": "infantry",
+   "cameo": "spyicon.pcx"
+  },
+  "CLEG": {
+   "class": "infantry",
+   "cameo": "clegicon.pcx"
+  },
+  "AMEDIC": {
+   "class": "infantry",
+   "cameo": "mediicon.pcx"
+  },
+  "RIOT": {
+   "class": "infantry",
+   "cameo": "rioticon.pcx"
+  },
+  "SNIPE": {
+   "class": "infantry",
+   "cameo": "snipicon.pcx"
+  },
+  "SUPR": {
+   "class": "infantry",
+   "cameo": "supricon.pcx"
+  },
+  "TANY": {
+   "class": "infantry",
+   "cameo": "tanyicon.pcx"
+  },
+  "SIEG": {
+   "class": "infantry",
+   "cameo": "siegicon.pcx"
+  },
+  "ARMR": {
+   "class": "infantry",
+   "cameo": "armricon.pcx"
+  },
+  "E2": {
+   "class": "infantry",
+   "cameo": "e2icon.pcx"
+  },
+  "FLAKT": {
+   "class": "infantry",
+   "cameo": "flkticon.pcx"
+  },
+  "DOG": {
+   "class": "infantry",
+   "cameo": "dogicon.pcx"
+  },
+  "SENGINEER": {
+   "class": "infantry",
+   "cameo": "sengicon.pcx"
+  },
+  "SHK": {
+   "class": "infantry",
+   "cameo": "shkicon.pcx"
+  },
+  "FLAMER": {
+   "class": "infantry",
+   "cameo": "pyroicon.pcx"
+  },
+  "MOTOR": {
+   "class": "infantry",
+   "cameo": "quadicon.pcx"
+  },
+  "IVAN": {
+   "class": "infantry",
+   "cameo": "ivanicon.pcx"
+  },
+  "DESO": {
+   "class": "infantry",
+   "cameo": "desoicon.pcx"
+  },
+  "DESOR": {
+   "class": "infantry",
+   "cameo": "desricon.pcx"
+  },
+  "SHOCK": {
+   "class": "infantry",
+   "cameo": "shkticon.pcx"
+  },
+  "SBTR": {
+   "class": "infantry",
+   "cameo": "sbtricon.png"
+  },
+  "ARSO": {
+   "class": "infantry",
+   "cameo": "arsoicon.pcx"
+  },
+  "GYRO": {
+   "class": "infantry",
+   "cameo": "gyroicon.pcx"
+  },
+  "VOLKOV": {
+   "class": "infantry",
+   "cameo": "volkicon.pcx"
+  },
+  "CHITZ": {
+   "class": "infantry",
+   "cameo": "hhndicon.pcx"
+  },
+  "MORALES": {
+   "class": "infantry",
+   "cameo": "moraicon.pcx"
+  },
+  "YUNRU": {
+   "class": "infantry",
+   "cameo": "yunricon.pcx"
+  },
+  "INIT": {
+   "class": "infantry",
+   "cameo": "initicon.pcx"
+  },
+  "HARP": {
+   "class": "infantry",
+   "cameo": "harpicon.pcx"
+  },
+  "YENGINEER": {
+   "class": "infantry",
+   "cameo": "yengicon.pcx"
+  },
+  "MOTHRA": {
+   "class": "infantry",
+   "cameo": "mothicon.pcx"
+  },
+  "YDOG": {
+   "class": "infantry",
+   "cameo": "spokicon.pcx"
+  },
+  "KAOS": {
+   "class": "infantry",
+   "cameo": "weavicon.pcx"
+  },
+  "BRUTE": {
+   "class": "infantry",
+   "cameo": "bruticon.pcx"
+  },
+  "YURI": {
+   "class": "infantry",
+   "cameo": "yclnicon.pcx"
+  },
+  "YURIPR": {
+   "class": "infantry",
+   "cameo": "yypricon.pcx"
+  },
+  "DUNE": {
+   "class": "infantry",
+   "cameo": "razgicon.pcx"
+  },
+  "STALKER": {
+   "class": "infantry",
+   "cameo": "stlkicon.pcx"
+  },
+  "INTRUDER": {
+   "class": "infantry",
+   "cameo": "intricon.png"
+  },
+  "HIJACKER": {
+   "class": "infantry",
+   "cameo": "hjkricon.pcx"
+  },
+  "VIRUS": {
+   "class": "infantry",
+   "cameo": "vrusicon.pcx"
+  },
+  "ASSN": {
+   "class": "infantry",
+   "cameo": "assnicon.pcx"
+  },
+  "UNDER": {
+   "class": "infantry",
+   "cameo": "undricon.pcx"
+  },
+  "LIBRA": {
+   "class": "infantry",
+   "cameo": "libricon.pcx"
+  },
+  "RHAD": {
+   "class": "infantry",
+   "cameo": "rhadicon.pcx"
+  },
+  "KNIGHT": {
+   "class": "infantry",
+   "cameo": "knigicon.pcx"
+  },
+  "KINGS": {
+   "class": "infantry",
+   "cameo": "kingsicon.pcx"
+  },
+  "COVE": {
+   "class": "infantry",
+   "cameo": "lancicon.pcx"
+  },
+  "RAIL": {
+   "class": "infantry",
+   "cameo": "railicon.pcx"
+  },
+  "FENGINEER": {
+   "class": "infantry",
+   "cameo": "fengicon.pcx"
+  },
+  "CLAIR": {
+   "class": "infantry",
+   "cameo": "clrvicon.pcx"
+  },
+  "DUPL": {
+   "class": "infantry",
+   "cameo": "duplicon.pcx"
+  },
+  "HUNTR": {
+   "class": "infantry",
+   "cameo": "hntricon.pcx"
+  },
+  "DEVI": {
+   "class": "infantry",
+   "cameo": "deviicon.pcx"
+  },
+  "SYNC": {
+   "class": "infantry",
+   "cameo": "sronicon.pcx"
+  },
+  "SYNC_N": {
+   "class": "infantry",
+   "cameo": "sync_nicon.pcx"
+  },
+  "WASP": {
+   "class": "infantry",
+   "cameo": "waspicon.pcx"
+  },
+  "ZORB": {
+   "class": "infantry",
+   "cameo": "zorbicon.pcx"
+  },
+  "ZORB_N": {
+   "class": "infantry",
+   "cameo": "zorb_nicon.pcx"
+  },
+  "BANE": {
+   "class": "infantry",
+   "cameo": "baneicon.pcx"
+  },
+  "BANE_N": {
+   "class": "infantry",
+   "cameo": "bane_nicon.pcx"
+  },
+  "SIBFIN": {
+   "class": "infantry",
+   "cameo": "finicon.pcx"
+  },
+  "SICALI": {
+   "class": "infantry",
+   "cameo": "alizicon.pcx"
+  },
+  "EUREKA": {
+   "class": "infantry",
+   "cameo": "eureicon.pcx"
+  },
+  "URAGAN": {
+   "class": "infantry",
+   "cameo": "kingicon.pcx"
+  },
+  "SCRG": {
+   "class": "infantry",
+   "cameo": "scrgicon.pcx"
+  },
+  "CYBO": {
+   "class": "infantry",
+   "cameo": "cyboicon.pcx"
+  },
+  "CBRIS": {
+   "class": "infantry",
+   "cameo": "cbrisicon.pcx"
+  },
+  "CYCOM": {
+   "class": "infantry",
+   "cameo": "ccomicon.pcx"
+  },
+  "LUNR": {
+   "class": "infantry",
+   "cameo": "lunricon.pcx"
+  },
+  "SLAV": {
+   "class": "infantry",
+   "cameo": "slavicon.pcx"
+  },
+  "LIBRC": {
+   "class": "infantry",
+   "cameo": "libricon.pcx"
+  },
+  "YURIX": {
+   "class": "infantry",
+   "cameo": "yurixicon.pcx"
+  },
+  "CTECH": {
+   "class": "infantry",
+   "cameo": "ctechicon.pcx"
+  },
+  "CTECHM": {
+   "class": "infantry",
+   "cameo": "ctechmicon.pcx"
+  },
+  "EINS": {
+   "class": "infantry",
+   "cameo": "einsicon.pcx"
+  },
+  "RMNV": {
+   "class": "infantry",
+   "cameo": "rmnvicon.pcx"
+  },
+  "PRES": {
+   "class": "infantry",
+   "cameo": "presicon.pcx"
+  },
+  "CARV": {
+   "class": "infantry",
+   "cameo": "carvicon.pcx"
+  },
+  "SSRV": {
+   "class": "infantry",
+   "cameo": "ssrvicon.pcx"
+  },
+  "PENTGENX": {
+   "class": "infantry",
+   "cameo": "pentgenxicon.pcx"
+  },
+  "BLACKGEN": {
+   "class": "infantry",
+   "cameo": "blackgenicon.pcx"
+  },
+  "VLADIMIRX": {
+   "class": "infantry",
+   "cameo": "vladimirxicon.pcx"
+  },
+  "BIKE": {
+   "class": "infantry",
+   "cameo": "bikeicon.pcx"
+  },
+  "REZNOV": {
+   "class": "infantry",
+   "cameo": "reznicon.pcx"
+  },
+  "KRUKOV": {
+   "class": "infantry",
+   "cameo": "krukicon.pcx"
+  },
+  "MUMY": {
+   "class": "infantry",
+   "cameo": "mumyicon.pcx"
+  },
+  "DNOA": {
+   "class": "infantry",
+   "cameo": "dnoaicon.pcx"
+  },
+  "DNOB": {
+   "class": "infantry",
+   "cameo": "dnobicon.pcx"
+  },
+  "COW": {
+   "class": "infantry",
+   "cameo": "cowicon.pcx"
+  },
+  "PIG": {
+   "class": "infantry",
+   "cameo": "pigicon.pcx"
+  },
+  "SEL": {
+   "class": "infantry",
+   "cameo": "selicon.pcx"
+  },
+  "BISON": {
+   "class": "infantry",
+   "cameo": "bisonicon.pcx"
+  },
+  "DEER": {
+   "class": "infantry",
+   "cameo": "deericon.pcx"
+  },
+  "SHEEP": {
+   "class": "infantry",
+   "cameo": "sheepicon.pcx"
+  },
+  "TAPIR": {
+   "class": "infantry",
+   "cameo": "tapiricon.pcx"
+  },
+  "HYENA": {
+   "class": "infantry",
+   "cameo": "hyenaicon.pcx"
+  },
+  "ALL": {
+   "class": "infantry",
+   "cameo": "allicon.pcx"
+  },
+  "POLARB": {
+   "class": "infantry",
+   "cameo": "polarbicon.pcx"
+  },
+  "JOSH": {
+   "class": "infantry",
+   "cameo": "joshicon.pcx"
+  },
+  "CAML": {
+   "class": "infantry",
+   "cameo": "camlicon.pcx"
+  },
+  "ELEPHANT": {
+   "class": "infantry",
+   "cameo": "elephanticon.pcx"
+  },
+  "GBEAR": {
+   "class": "infantry",
+   "cameo": "gbearicon.pcx"
+  },
+  "LION": {
+   "class": "infantry",
+   "cameo": "lionicon.pcx"
+  },
+  "TIGER": {
+   "class": "infantry",
+   "cameo": "tigericon.pcx"
+  },
+  "WTIGR": {
+   "class": "infantry",
+   "cameo": "wtigricon.pcx"
+  },
+  "KANGAROO": {
+   "class": "infantry",
+   "cameo": "kangarooicon.pcx"
+  },
+  "CDOG": {
+   "class": "infantry",
+   "cameo": "cdogicon.pcx"
+  },
+  "BEETLE": {
+   "class": "infantry",
+   "cameo": "beetleicon.pcx"
+  },
+  "CIV1": {
+   "class": "infantry",
+   "cameo": "civ1icon.pcx"
+  },
+  "CIV3": {
+   "class": "infantry",
+   "cameo": "civ3icon.pcx"
+  },
+  "CIV2": {
+   "class": "infantry",
+   "cameo": "civ2icon.pcx"
+  },
+  "CIV4": {
+   "class": "infantry",
+   "cameo": "civ4icon.pcx"
+  },
+  "CIVBBR": {
+   "class": "infantry",
+   "cameo": "civbbricon.pcx"
+  },
+  "CIVA": {
+   "class": "infantry",
+   "cameo": "civaicon.pcx"
+  },
+  "CIVB": {
+   "class": "infantry",
+   "cameo": "civbicon.pcx"
+  },
+  "CIVC": {
+   "class": "infantry",
+   "cameo": "civcicon.pcx"
+  },
+  "CIVBBP": {
+   "class": "infantry",
+   "cameo": "civbbpicon.pcx"
+  },
+  "CIVBFM": {
+   "class": "infantry",
+   "cameo": "civbfmicon.pcx"
+  },
+  "CIVBF": {
+   "class": "infantry",
+   "cameo": "civbficon.pcx"
+  },
+  "CIVBTM": {
+   "class": "infantry",
+   "cameo": "civbtmicon.pcx"
+  },
+  "CIVSFM": {
+   "class": "infantry",
+   "cameo": "civsfmicon.pcx"
+  },
+  "CIVSF": {
+   "class": "infantry",
+   "cameo": "civsficon.pcx"
+  },
+  "CIVSTM": {
+   "class": "infantry",
+   "cameo": "civstmicon.pcx"
+  },
+  "CIVX1": {
+   "class": "infantry",
+   "cameo": "civx1icon.pcx"
+  },
+  "CIVX2": {
+   "class": "infantry",
+   "cameo": "civx2icon.pcx"
+  },
+  "CIVX3": {
+   "class": "infantry",
+   "cameo": "civx3icon.pcx"
+  },
+  "CIVX4": {
+   "class": "infantry",
+   "cameo": "civx4icon.pcx"
+  },
+  "CIVX5": {
+   "class": "infantry",
+   "cameo": "civx5icon.pcx"
+  },
+  "CIVX6": {
+   "class": "infantry",
+   "cameo": "civx6icon.pcx"
+  },
+  "CIVX7": {
+   "class": "infantry",
+   "cameo": "civx7icon.pcx"
+  },
+  "AICLEG": {
+   "class": "infantry",
+   "cameo": "clegicon.pcx"
+  },
+  "ARND": {
+   "class": "infantry",
+   "cameo": "arndicon.pcx"
+  },
+  "STLN": {
+   "class": "infantry",
+   "cameo": "stlnicon.pcx"
+  },
+  "CLNT": {
+   "class": "infantry",
+   "cameo": "clnticon.pcx"
+  },
+  "TERROR": {
+   "class": "infantry",
+   "cameo": "terroricon.pcx"
+  },
+  "AIMORA": {
+   "class": "infantry",
+   "cameo": "moraicon.pcx"
+  },
+  "D_KNIGHT": {
+   "class": "infantry",
+   "cameo": "knigicon.pcx"
+  },
+  "D_COVE": {
+   "class": "infantry",
+   "cameo": "lancicon.pcx"
+  },
+  "D_CLAIR": {
+   "class": "infantry",
+   "cameo": "clrvicon.pcx"
+  },
+  "CLAIRAI": {
+   "class": "infantry",
+   "cameo": "clrvicon.pcx"
+  },
+  "REPU": {
+   "class": "infantry",
+   "cameo": "repuicon.pcx"
+  },
+  "SAVG": {
+   "class": "infantry",
+   "cameo": "savgicon.pcx"
+  },
+  "PROS": {
+   "class": "infantry",
+   "cameo": "prosicon.pcx"
+  },
+  "ORCA": {
+   "class": "aircraft",
+   "cameo": "falcicon.pcx"
+  },
+  "STORM": {
+   "class": "aircraft",
+   "cameo": "strmicon.pcx"
+  },
+  "BEAG": {
+   "class": "aircraft",
+   "cameo": "beagicon.pcx"
+  },
+  "FORTRESS": {
+   "class": "aircraft",
+   "cameo": "stlhicon.pcx"
+  },
+  "FOX": {
+   "class": "aircraft",
+   "cameo": "foxicon.pcx"
+  },
+  "HORNET": {
+   "class": "aircraft",
+   "cameo": "horneticon.pcx"
+  },
+  "YAPLN": {
+   "class": "aircraft",
+   "cameo": "yaplnicon.pcx"
+  },
+  "ASW": {
+   "class": "aircraft",
+   "cameo": "aswicon.pcx"
+  },
+  "BPLN": {
+   "class": "aircraft",
+   "cameo": "bplnicon.pcx"
+  },
+  "BPLNE": {
+   "class": "aircraft",
+   "cameo": "bplnicon.pcx"
+  },
+  "PDPLANE": {
+   "class": "aircraft",
+   "cameo": "pdplaneicon.pcx"
+  },
+  "PDPLANE2": {
+   "class": "aircraft",
+   "cameo": "pdplane2icon.pcx"
+  },
+  "PDPLANE3": {
+   "class": "aircraft",
+   "cameo": "pdplane3icon.pcx"
+  },
+  "PDPLANE4": {
+   "class": "aircraft",
+   "cameo": "pdplane4icon.pcx"
+  },
+  "CARGOPLANE": {
+   "class": "aircraft",
+   "cameo": "cargoplaneicon.pcx"
+  },
+  "TU16": {
+   "class": "aircraft",
+   "cameo": "tu16icon.pcx"
+  },
+  "SPYP": {
+   "class": "aircraft",
+   "cameo": "spypicon.pcx"
+  },
+  "V3ROCKET": {
+   "class": "aircraft",
+   "cameo": "v3rocketicon.pcx"
+  },
+  "DMISL": {
+   "class": "aircraft",
+   "cameo": "dmislicon.pcx"
+  },
+  "CMISL": {
+   "class": "aircraft",
+   "cameo": "cmislicon.pcx"
+  },
+  "ICBMROCKET": {
+   "class": "aircraft",
+   "cameo": "icbmrocketicon.pcx"
+  },
+  "PDPLANEUS": {
+   "class": "aircraft",
+   "cameo": "pdplaneusicon.pcx"
+  },
+  "MIGSPY": {
+   "class": "aircraft",
+   "cameo": "migspyicon.pcx"
+  },
+  "PDPLANE5": {
+   "class": "aircraft",
+   "cameo": "pdplane5icon.pcx"
+  },
+  "VENTREX": {
+   "class": "aircraft",
+   "cameo": "ventrexicon.pcx"
+  },
+  "DYBTR": {
+   "class": "aircraft",
+   "cameo": "dybtricon.pcx"
+  },
+  "RECON": {
+   "class": "aircraft",
+   "cameo": "reconicon.pcx"
+  },
+  "BLIGHT": {
+   "class": "aircraft",
+   "cameo": "bligicon.pcx"
+  },
+  "VENOM": {
+   "class": "aircraft",
+   "cameo": "evolicon.pcx"
+  },
+  "WIDOW": {
+   "class": "aircraft",
+   "cameo": "bwdwicon.pcx"
+  },
+  "SEEKERD": {
+   "class": "aircraft",
+   "cameo": "seekerdicon.pcx"
+  },
+  "SEIZER": {
+   "class": "aircraft",
+   "cameo": "seizicon.pcx"
+  },
+  "STARDUST": {
+   "class": "aircraft",
+   "cameo": "stardusticon.pcx"
+  },
+  "SHRIKE": {
+   "class": "aircraft",
+   "cameo": "shrikeicon.pcx"
+  },
+  "LIONH": {
+   "class": "aircraft",
+   "cameo": "lionicon.pcx"
+  },
+  "DUST": {
+   "class": "aircraft",
+   "cameo": "dusticon.pcx"
+  },
+  "HBIRD": {
+   "class": "aircraft",
+   "cameo": "hbrdicon.pcx"
+  },
+  "HARB": {
+   "class": "aircraft",
+   "cameo": "harbicon.pcx"
+  },
+  "DBAT": {
+   "class": "aircraft",
+   "cameo": "dbaticon.pcx"
+  },
+  "LEVIA": {
+   "class": "aircraft",
+   "cameo": "leviaicon.pcx"
+  },
+  "IRONWING": {
+   "class": "aircraft",
+   "cameo": "ironwingicon.pcx"
+  },
+  "WASTE": {
+   "class": "aircraft",
+   "cameo": "wasteicon.pcx"
+  },
+  "WIDOWA": {
+   "class": "aircraft",
+   "cameo": "bwdaicon.pcx"
+  },
+  "SNAKE": {
+   "class": "aircraft",
+   "cameo": "snakeicon.pcx"
+  },
+  "PASPLN1": {
+   "class": "aircraft",
+   "cameo": "paspln1icon.pcx"
+  },
+  "PASPLN2": {
+   "class": "aircraft",
+   "cameo": "paspln2icon.pcx"
+  },
+  "D_SEEKERD": {
+   "class": "aircraft",
+   "cameo": "d_seekerdicon.pcx"
+  },
+  "YAPLNB": {
+   "class": "aircraft",
+   "cameo": "yaplnbicon.pcx"
+  },
+  "V2ROCKET": {
+   "class": "aircraft",
+   "cameo": "v2rocketicon.pcx"
+  },
+  "PSBOM": {
+   "class": "aircraft",
+   "cameo": "psbomicon.pcx"
+  },
+  "B52": {
+   "class": "aircraft",
+   "cameo": "strticon.pcx"
+  },
+  "ATESLA": {
+   "class": "building",
+   "cameo": "prisicon.pcx"
+  },
+  "CANMIN": {
+   "class": "building",
+   "cameo": "navmicon.pcx"
+  },
+  "FAAVAL": {
+   "class": "building",
+   "cameo": "avalicon.pcx"
+  },
+  "FABARR": {
+   "class": "building",
+   "cameo": "fbaricon.pcx"
+  },
+  "FABARRB": {
+   "class": "building",
+   "cameo": "fbaricon.pcx"
+  },
+  "FABARR_B": {
+   "class": "building",
+   "cameo": "fbruicon.pcx"
+  },
+  "FABARR_D": {
+   "class": "building",
+   "cameo": "fbrdicon.pcx"
+  },
+  "FABLST": {
+   "class": "building",
+   "cameo": "blsticon.pcx"
+  },
+  "FABOID": {
+   "class": "building",
+   "cameo": "boidicon.pcx"
+  },
+  "FABTRC": {
+   "class": "building",
+   "cameo": "btrcicon.pcx"
+  },
+  "FACLDP": {
+   "class": "building",
+   "cameo": "cldpicon.pcx"
+  },
+  "FACLDP_B": {
+   "class": "building",
+   "cameo": "cldpeicon.pcx"
+  },
+  "FACNST": {
+   "class": "building",
+   "cameo": "fmcvicon.pcx"
+  },
+  "FACOAT": {
+   "class": "building",
+   "cameo": "coaticon.pcx"
+  },
+  "FACOMP": {
+   "class": "building",
+   "cameo": "fequicon.pcx"
+  },
+  "FACOMPAI": {
+   "class": "building",
+   "cameo": "fequicon.pcx"
+  },
+  "FACONF": {
+   "class": "building",
+   "cameo": "cnfgicon.pcx"
+  },
+  "FACONFS": {
+   "class": "building",
+   "cameo": "cnfgicon.pcx"
+  },
+  "FACYBR": {
+   "class": "building",
+   "cameo": "cbrkicon.pcx"
+  },
+  "FACYBR_B": {
+   "class": "building",
+   "cameo": "cybreicon.pcx"
+  },
+  "FAELEV": {
+   "class": "building",
+   "cameo": "elevicon.pcx"
+  },
+  "FAFILD": {
+   "class": "building",
+   "cameo": "fildicon.pcx"
+  },
+  "FAFILDS": {
+   "class": "building",
+   "cameo": "fildicon.pcx"
+  },
+  "FAGUAR": {
+   "class": "building",
+   "cameo": "grdnicon.pcx"
+  },
+  "FAHARB": {
+   "class": "building",
+   "cameo": "hrbticon.pcx"
+  },
+  "FAINHI": {
+   "class": "building",
+   "cameo": "inhiicon.pcx"
+  },
+  "FAINHIB": {
+   "class": "building",
+   "cameo": "inhiicon.pcx"
+  },
+  "FAJAMM": {
+   "class": "building",
+   "cameo": "jammicon.pcx"
+  },
+  "FAMMIN": {
+   "class": "building",
+   "cameo": "madmicon.pcx"
+  },
+  "FAMSA": {
+   "class": "building",
+   "cameo": "sodaicon.pcx"
+  },
+  "FAMSAW": {
+   "class": "building",
+   "cameo": "sodaicon.pcx"
+  },
+  "FANANO": {
+   "class": "building",
+   "cameo": "loomicon.pcx"
+  },
+  "FANANO_B": {
+   "class": "building",
+   "cameo": "loomeicon.pcx"
+  },
+  "FAORCI": {
+   "class": "building",
+   "cameo": "orcnicon.pcx"
+  },
+  "FARAIL": {
+   "class": "building",
+   "cameo": "rtowicon.pcx"
+  },
+  "FAREFN": {
+   "class": "building",
+   "cameo": "freficon.pcx"
+  },
+  "FAREPR": {
+   "class": "building",
+   "cameo": "repricon.pcx"
+  },
+  "FASONI": {
+   "class": "building",
+   "cameo": "semiicon.pcx"
+  },
+  "FASPIN": {
+   "class": "building",
+   "cameo": "sbldicon.pcx"
+  },
+  "FASPINAI": {
+   "class": "building",
+   "cameo": "sbldicon.pcx"
+  },
+  "FATRAP": {
+   "class": "building",
+   "cameo": "wtrpicon.pcx"
+  },
+  "FAWALL": {
+   "class": "building",
+   "cameo": "fwalicon.pcx"
+  },
+  "FAWEAP": {
+   "class": "building",
+   "cameo": "fwepicon.pcx"
+  },
+  "FAWEAPB": {
+   "class": "building",
+   "cameo": "fwepicon.pcx"
+  },
+  "FAYARD": {
+   "class": "building",
+   "cameo": "fyrdicon.pcx"
+  },
+  "FAYARDAI": {
+   "class": "building",
+   "cameo": "fyrdicon.pcx"
+  },
+  "GAAIRC": {
+   "class": "building",
+   "cameo": "heliicon.pcx"
+  },
+  "GAAIRC_D": {
+   "class": "building",
+   "cameo": "grdcicon.pcx"
+  },
+  "GACLAB": {
+   "class": "building",
+   "cameo": "ewrpicon.pcx"
+  },
+  "GACNST": {
+   "class": "building",
+   "cameo": "mcvicon.pcx"
+  },
+  "GACPIL": {
+   "class": "building",
+   "cameo": "cpilicon.pcx"
+  },
+  "GACRYO": {
+   "class": "building",
+   "cameo": "crymicon.pcx"
+  },
+  "GACRYOS": {
+   "class": "building",
+   "cameo": "crymicon.pcx"
+  },
+  "GACSPH": {
+   "class": "building",
+   "cameo": "csphicon.pcx"
+  },
+  "GADEPO": {
+   "class": "building",
+   "cameo": "gdpoicon.pcx"
+  },
+  "GAFWLL": {
+   "class": "building",
+   "cameo": "citwicon.pcx"
+  },
+  "GAGAP": {
+   "class": "building",
+   "cameo": "gapicon.pcx"
+  },
+  "GAGATE_C": {
+   "class": "building",
+   "cameo": "agtbicon.pcx"
+  },
+  "GAGATE_D": {
+   "class": "building",
+   "cameo": "agtaicon.pcx"
+  },
+  "GAGUN": {
+   "class": "building",
+   "cameo": "gunticon.pcx"
+  },
+  "GAHPAD": {
+   "class": "building",
+   "cameo": "hpadicon.pcx"
+  },
+  "GAHYPE": {
+   "class": "building",
+   "cameo": "hypeicon.pcx"
+  },
+  "GAMERC": {
+   "class": "building",
+   "cameo": "asaticon.pcx"
+  },
+  "GAOREP": {
+   "class": "building",
+   "cameo": "goreicon.pcx"
+  },
+  "GAPILE": {
+   "class": "building",
+   "cameo": "brrkicon.pcx"
+  },
+  "GAPILEB": {
+   "class": "building",
+   "cameo": "brrkicon.pcx"
+  },
+  "GAPILL": {
+   "class": "building",
+   "cameo": "pillicon.pcx"
+  },
+  "GAPOST": {
+   "class": "building",
+   "cameo": "cfenicon.pcx"
+  },
+  "GAPOWR": {
+   "class": "building",
+   "cameo": "powricon.pcx"
+  },
+  "GAPOWRUP": {
+   "class": "building",
+   "cameo": "pwupicon.pcx"
+  },
+  "GAREFN": {
+   "class": "building",
+   "cameo": "reficon.pcx"
+  },
+  "GAROD": {
+   "class": "building",
+   "cameo": "lrodicon.pcx"
+  },
+  "GASCEA": {
+   "class": "building",
+   "cameo": "sceaicon.pcx"
+  },
+  "GASCPF": {
+   "class": "building",
+   "cameo": "rbccicon.pcx"
+  },
+  "GASTAS": {
+   "class": "building",
+   "cameo": "ultricon.pcx"
+  },
+  "GATECH": {
+   "class": "building",
+   "cameo": "techicon.pcx"
+  },
+  "GAWALL": {
+   "class": "building",
+   "cameo": "wallicon.pcx"
+  },
+  "GAWEAP": {
+   "class": "building",
+   "cameo": "gwepicon.pcx"
+  },
+  "GAWEAPB": {
+   "class": "building",
+   "cameo": "gwepicon.pcx"
+  },
+  "GAWEAT": {
+   "class": "building",
+   "cameo": "wethicon.pcx"
+  },
+  "GAYARD": {
+   "class": "building",
+   "cameo": "ayaricon.pcx"
+  },
+  "GAYARDAI": {
+   "class": "building",
+   "cameo": "ayaricon.pcx"
+  },
+  "GTGCAN": {
+   "class": "building",
+   "cameo": "gcanicon.pcx"
+  },
+  "KEYBLD": {
+   "class": "building",
+   "cameo": "npsbicon.pcx"
+  },
+  "NAAIR": {
+   "class": "building",
+   "cameo": "sairicon.pcx"
+  },
+  "NABNKR": {
+   "class": "building",
+   "cameo": "bnkricon.pcx"
+  },
+  "NABNKRR": {
+   "class": "building",
+   "cameo": "bnkricon.pcx"
+  },
+  "NACLON": {
+   "class": "building",
+   "cameo": "clonicon.png"
+  },
+  "NACNST": {
+   "class": "building",
+   "cameo": "smcvicon.pcx"
+  },
+  "NADRON": {
+   "class": "building",
+   "cameo": "rfixicon.pcx"
+  },
+  "NAEMPS": {
+   "class": "building",
+   "cameo": "nempicon.pcx"
+  },
+  "NAFIST": {
+   "class": "building",
+   "cameo": "sfsticon.pcx"
+  },
+  "NAFLAK": {
+   "class": "building",
+   "cameo": "flakicon.pcx"
+  },
+  "NAFTUR": {
+   "class": "building",
+   "cameo": "ftowicon.pcx"
+  },
+  "NAFURY": {
+   "class": "building",
+   "cameo": "fdrnicon.pcx"
+  },
+  "NAGATE_A": {
+   "class": "building",
+   "cameo": "ngaticon.pcx"
+  },
+  "NAGATE_B": {
+   "class": "building",
+   "cameo": "ngtbicon.pcx"
+  },
+  "NAGRUM": {
+   "class": "building",
+   "cameo": "grumicon.pcx"
+  },
+  "NAHAMM": {
+   "class": "building",
+   "cameo": "nhmmicon.pcx"
+  },
+  "NAHAND": {
+   "class": "building",
+   "cameo": "handicon.pcx"
+  },
+  "NAHANDB": {
+   "class": "building",
+   "cameo": "handicon.pcx"
+  },
+  "NAINDP": {
+   "class": "building",
+   "cameo": "indpicon.pcx"
+  },
+  "NAIRDM": {
+   "class": "building",
+   "cameo": "irdmicon.pcx"
+  },
+  "NAIRON": {
+   "class": "building",
+   "cameo": "ironicon.pcx"
+  },
+  "NALASR": {
+   "class": "building",
+   "cameo": "plticon.pcx"
+  },
+  "NAMISL": {
+   "class": "building",
+   "cameo": "msslicon.pcx"
+  },
+  "NAMORT": {
+   "class": "building",
+   "cameo": "nmoricon.pcx"
+  },
+  "NANRCT": {
+   "class": "building",
+   "cameo": "nrcticon.pcx"
+  },
+  "NANRCTUP": {
+   "class": "building",
+   "cameo": "convicon.pcx"
+  },
+  "NAPOWR": {
+   "class": "building",
+   "cameo": "npwricon.pcx"
+  },
+  "NAPRIS": {
+   "class": "building",
+   "cameo": "npriicon.pcx"
+  },
+  "NAPSYA": {
+   "class": "building",
+   "cameo": "psyaicon.pcx"
+  },
+  "NAPSYB": {
+   "class": "building",
+   "cameo": "npsbicon.pcx"
+  },
+  "NAPSYB2": {
+   "class": "building",
+   "cameo": "npsbicon.pcx"
+  },
+  "NARADR": {
+   "class": "building",
+   "cameo": "nradicon.pcx"
+  },
+  "NAREFN": {
+   "class": "building",
+   "cameo": "nreficon.pcx"
+  },
+  "NASAM": {
+   "class": "building",
+   "cameo": "samicon.pcx"
+  },
+  "NASCOM": {
+   "class": "building",
+   "cameo": "ncomicon.pcx"
+  },
+  "NATBNK": {
+   "class": "building",
+   "cameo": "tbnkicon.pcx"
+  },
+  "NATBNKK": {
+   "class": "building",
+   "cameo": "tbnkicon.pcx"
+  },
+  "NATECHC": {
+   "class": "building",
+   "cameo": "nateicon.pcx"
+  },
+  "NATECHR": {
+   "class": "building",
+   "cameo": "ntchicon.pcx"
+  },
+  "NATEK": {
+   "class": "building",
+   "cameo": "ntekicon.pcx"
+  },
+  "NATRAP": {
+   "class": "building",
+   "cameo": "trapicon.pcx"
+  },
+  "NATRAPS": {
+   "class": "building",
+   "cameo": "trapicon.pcx"
+  },
+  "NAWALL": {
+   "class": "building",
+   "cameo": "nwalicon.pcx"
+  },
+  "NAWEAP": {
+   "class": "building",
+   "cameo": "nwepicon.pcx"
+  },
+  "NAWEAPB": {
+   "class": "building",
+   "cameo": "nwepicon.pcx"
+  },
+  "NAYARD": {
+   "class": "building",
+   "cameo": "yardicon.pcx"
+  },
+  "NAYARDAI": {
+   "class": "building",
+   "cameo": "yardicon.pcx"
+  },
+  "ORCINX": {
+   "class": "building",
+   "cameo": "orcnicon.pcx"
+  },
+  "TESLA": {
+   "class": "building",
+   "cameo": "tslaicon.pcx"
+  },
+  "YAAIRF": {
+   "class": "building",
+   "cameo": "aerdicon.pcx"
+  },
+  "YABRCK": {
+   "class": "building",
+   "cameo": "brckicon.pcx"
+  },
+  "YABRCKB": {
+   "class": "building",
+   "cameo": "brckicon.pcx"
+  },
+  "YACNST": {
+   "class": "building",
+   "cameo": "ypcvicon.pcx"
+  },
+  "YACVLT": {
+   "class": "building",
+   "cameo": "plgcicon.pcx"
+  },
+  "YACXST": {
+   "class": "building",
+   "cameo": "fycyicon.pcx"
+  },
+  "YAGATE_A": {
+   "class": "building",
+   "cameo": "ygaticon.pcx"
+  },
+  "YAGATE_B": {
+   "class": "building",
+   "cameo": "ygtbicon.pcx"
+  },
+  "YAGGUN": {
+   "class": "building",
+   "cameo": "ggunicon.pcx"
+  },
+  "YAGNTC": {
+   "class": "building",
+   "cameo": "gntcicon.pcx"
+  },
+  "YAGRND": {
+   "class": "building",
+   "cameo": "grndicon.pcx"
+  },
+  "YAGVLT": {
+   "class": "building",
+   "cameo": "plggicon.pcx"
+  },
+  "YAHADE": {
+   "class": "building",
+   "cameo": "antaicon.pcx"
+  },
+  "YAHADEAI": {
+   "class": "building",
+   "cameo": "antaicon.pcx"
+  },
+  "YAMPSI": {
+   "class": "building",
+   "cameo": "mpsiicon.pcx"
+  },
+  "YAMREF": {
+   "class": "building",
+   "cameo": "wrigicon.pcx"
+  },
+  "YANEUR": {
+   "class": "building",
+   "cameo": "neuricon.pcx"
+  },
+  "YAPOWR": {
+   "class": "building",
+   "cameo": "ypwricon.pcx"
+  },
+  "YAPOWRB": {
+   "class": "building",
+   "cameo": "ypwricon.pcx"
+  },
+  "YAPPET": {
+   "class": "building",
+   "cameo": "pupticon.pcx"
+  },
+  "YAPPXT": {
+   "class": "building",
+   "cameo": "pxpticon.pcx"
+  },
+  "YAPSIS": {
+   "class": "building",
+   "cameo": "psisicon.pcx"
+  },
+  "YAPSYT": {
+   "class": "building",
+   "cameo": "psyticon.pcx"
+  },
+  "YAPSYTAI": {
+   "class": "building",
+   "cameo": "psyticon.pcx"
+  },
+  "YAPVLT": {
+   "class": "building",
+   "cameo": "plgpicon.pcx"
+  },
+  "YAQUAD": {
+   "class": "building",
+   "cameo": "hzqdicon.pcx"
+  },
+  "YARAIL": {
+   "class": "building",
+   "cameo": "infticon.pcx"
+  },
+  "YARIFT": {
+   "class": "building",
+   "cameo": "rifticon.pcx"
+  },
+  "YARIFTAI": {
+   "class": "building",
+   "cameo": "rifticon.pcx"
+  },
+  "YARIREFN": {
+   "class": "building",
+   "cameo": "yreficon.pcx"
+  },
+  "YATECH": {
+   "class": "building",
+   "cameo": "ytchicon.pcx"
+  },
+  "YATXCH": {
+   "class": "building",
+   "cameo": "ytcxicon.pcx"
+  },
+  "YAVISN": {
+   "class": "building",
+   "cameo": "visnicon.pcx"
+  },
+  "YAVNMM": {
+   "class": "building",
+   "cameo": "vnmmicon.pcx"
+  },
+  "YAVNMMS": {
+   "class": "building",
+   "cameo": "vnmmicon.pcx"
+  },
+  "YAVULT": {
+   "class": "building",
+   "cameo": "evlticon.pcx"
+  },
+  "YAWEAP": {
+   "class": "building",
+   "cameo": "ywepicon.pcx"
+  },
+  "YAWEAPB": {
+   "class": "building",
+   "cameo": "ywepicon.pcx"
+  },
+  "YAYARD": {
+   "class": "building",
+   "cameo": "yyrdicon.pcx"
+  },
+  "YAYARDAI": {
+   "class": "building",
+   "cameo": "yyrdicon.pcx"
+  }
+ }
+}

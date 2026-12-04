@@ -1,0 +1,11 @@
+{
+  "name": "@mo-hud/overlay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

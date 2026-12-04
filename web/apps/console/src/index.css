@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  font-family: "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* 仅用于首屏之外的长列表条目，跳过离屏布局与绘制并保留占位尺寸防滚动跳动 */
+.deferred-list-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 48px;
+}
+
+.deferred-icon-tile {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 72px;
+}
+
+/* 原生模态 <dialog> 顶层遮罩与滚动穿透防护 */
+dialog.console-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.console-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(2 6 23 / 0.5);
+  backdrop-filter: blur(2px);
+}
+
+html.dark dialog.console-dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.7);
+}

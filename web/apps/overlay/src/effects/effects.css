@@ -1,0 +1,190 @@
+/* 单位图标与队列微动效库：仅使用 GPU 合成属性（transform / opacity），克制收敛不抢战场视线 */
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* 英雄单位静态雅金细框（关闭动态特效时的兜底识别） */
+.fx-hero-border {
+  border-color: rgba(232, 196, 110, 0.7) !important;
+  box-shadow: inset 0 0 0 1px rgba(232, 196, 110, 0.2);
+}
+
+/* 英雄单位收敛鎏金细框 + 极慢低存在感掠光（6.5s 周期、18% 透明度，不刺眼） */
+.fx-hero-aura {
+  border-color: rgba(232, 196, 110, 0.74) !important;
+  box-shadow: inset 0 0 0 1px rgba(232, 196, 110, 0.22), 0 0 5px rgba(232, 196, 110, 0.16);
+}
+
+.fx-hero-aura::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 32%, rgba(250, 224, 150, 0.18) 50%, transparent 68%);
+  transform: translateX(-140%);
+}
+
+/* 英雄阵亡快速残影（0.75s 干脆收起，不长时间停留、零播报） */
+.fx-hero-ko {
+  border-color: rgba(248, 113, 113, 0.85) !important;
+  box-shadow: 0 0 8px rgba(248, 113, 113, 0.45) !important;
+  opacity: 0.55;
+}
+.fx-hero-ko > img:first-child {
+  filter: grayscale(1) brightness(0.58) contrast(1.15);
+}
+.fx-hero-ko::after {
+  animation: none !important;
+}
+
+/* 纳米同步变体（22x18px 清晰可读，pixelated 锐利无模糊） */
+.fx-sync-ring {
+  border-color: rgba(92, 200, 255, 0.82) !important;
+  box-shadow: 0 0 0 1px rgba(92, 200, 255, 0.28), 0 0 6px rgba(92, 200, 255, 0.22);
+}
+
+.fx-badge-sync {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  z-index: 3;
+  width: 22px;
+  height: 18px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* 复制单位（如天秤复制人 LIBRC）：降饱和 + 右上角“复制”角标 */
+.fx-clone-unit > img:first-child {
+  filter: saturate(0.55) brightness(0.88);
+}
+
+.fx-badge-clone {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  z-index: 3;
+  padding: 0 3px;
+  border-radius: 2px;
+  background: rgba(88, 106, 255, 0.9);
+  color: #ffffff;
+  font: 700 9px/13px "Microsoft YaHei", sans-serif;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.fx-epic-sheen {
+  border-color: rgba(192, 132, 252, 0.72) !important;
+  box-shadow: 0 0 6px rgba(168, 85, 247, 0.22);
+}
+
+/* 低电/暂停斜纹琥珀进度条（伪元素 transform 平移，保持 GPU 合成且不触发每帧重绘） */
+.fx-q-stalled {
+  position: relative;
+  overflow: hidden;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.fx-q-stalled::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: -17px;
+  background: repeating-linear-gradient(-45deg, #f59e0b 0 6px, #92400e 6px 12px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fx-hero-aura::after {
+    animation: fx-sheen 6.5s ease-in-out infinite;
+  }
+
+  .fx-hero-ko {
+    opacity: 1;
+    animation: fx-hero-ko 0.75s ease-out forwards;
+  }
+
+  /* 仅右下角数字有极克制的增减微动效，单位图标本体保持静止 */
+  .fx-cnt-inc {
+    animation: fx-cnt-inc 0.52s ease-out;
+  }
+
+  .fx-cnt-dec {
+    animation: fx-cnt-dec 0.52s ease-out;
+  }
+
+  /* 建造完工轻盈微光 */
+  .fx-q-finish::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    pointer-events: none;
+    background: linear-gradient(125deg, transparent 18%, rgba(167, 243, 208, 0.78) 50%, transparent 82%);
+    animation: fx-finish-sweep 0.66s ease-out forwards;
+  }
+
+  .fx-q-stalled::before {
+    animation: fx-stripe-move 0.75s linear infinite;
+  }
+}
+
+@keyframes fx-sheen {
+  0% { transform: translateX(-140%); }
+  22%, 100% { transform: translateX(140%); }
+}
+
+@keyframes fx-hero-ko {
+  0% { opacity: 1; transform: scale(1.02); }
+  55% { opacity: 0.82; transform: scale(0.98); }
+  100% { opacity: 0; transform: scale(0.88); }
+}
+
+@keyframes fx-cnt-inc {
+  0% {
+    background-color: rgba(16, 128, 72, 0.95);
+    border-color: #6ee7b7;
+    color: #ecfdf5;
+    transform: scale(1.16);
+  }
+  100% {
+    background-color: rgba(0, 0, 0, 0.85);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    transform: scale(1);
+  }
+}
+
+@keyframes fx-cnt-dec {
+  0% {
+    background-color: rgba(168, 32, 32, 0.95);
+    border-color: #fca5a5;
+    color: #fef2f2;
+    transform: scale(0.9);
+  }
+  45% {
+    transform: scale(1.05);
+  }
+  100% {
+    background-color: rgba(0, 0, 0, 0.85);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    transform: scale(1);
+  }
+}
+
+@keyframes fx-finish-sweep {
+  0% { transform: translateX(-110%); opacity: 0.9; }
+  100% { transform: translateX(110%); opacity: 0; }
+}
+
+@keyframes fx-stripe-move {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(17px); }
+}

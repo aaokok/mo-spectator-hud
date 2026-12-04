@@ -1,0 +1,76 @@
+#define NOMINMAX
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <cstdio>
+#include <cstddef>
+typedef unsigned char byte;
+#include <ScenarioClass.h>
+#include <ObjectClass.h>
+#include <TacticalClass.h>
+#include <MapClass.h>
+#include <HouseClass.h>
+#include <SessionClass.h>
+#include <GameModeOptionsClass.h>
+#define P(T,f) printf("%-20s %-26s 0x%04X  size=%u\n", #T, #f, (unsigned)offsetof(T,f), (unsigned)sizeof(((T*)0)->f))
+int main(){
+  printf("sizeof ScenarioClass=0x%X HouseClass=0x%X Session=0x%X GMO=0x%X\n",
+    (unsigned)sizeof(ScenarioClass),(unsigned)sizeof(HouseClass),
+    (unsigned)sizeof(SessionClass),(unsigned)sizeof(GameModeOptionsClass));
+  P(MapClass, MapRect);
+  P(MapClass, ValidMapCellCount);
+  P(TacticalClass, TacticalPos);
+  P(TacticalClass, LastTacticalPos);
+  P(TacticalClass, ZoomInFactor);
+  P(TacticalClass, VisibleCellCount);
+  P(TacticalClass, TacticalCoord1);
+  P(TacticalClass, ContainingMapCoords);
+  P(HouseClass, BaseSpawnCell);
+  P(ObjectClass, Location);
+  P(ObjectClass, Health);
+  P(ObjectClass, IsAlive);
+  P(ObjectClass, InLimbo);
+  P(ScenarioClass, ElapsedTimer);
+  P(ScenarioClass, PauseTimer);
+  P(ScenarioClass, unknown_62C);
+  P(ScenarioClass, IsGamePaused);
+  P(ScenarioClass, Name);
+  P(ScenarioClass, UIName);
+  P(ScenarioClass, MissionTimer);
+  P(ScenarioClass, EndOfGame);
+  P(ScenarioClass, FileName);
+  P(ScenarioClass, Theater);
+  P(ScenarioClass, TechLevel);
+  P(ScenarioClass, UINameLoaded);
+  P(ScenarioClass, StartX);
+  P(ScenarioClass, StartY);
+  P(ScenarioClass, Width);
+  P(ScenarioClass, Height);
+  P(ScenarioClass, NumberStartingPoints);
+  P(ScenarioClass, Waypoints);
+  P(ScenarioClass, HouseIndices);
+  P(ScenarioClass, TeamsPresent);
+  P(HouseClass, OwnedBuildingTypes);
+  P(HouseClass, OwnedUnitTypes);
+  P(HouseClass, OwnedInfantryTypes);
+  P(HouseClass, OwnedAircraftTypes);
+  P(HouseClass, ActiveBuildingTypes);
+  P(HouseClass, ActiveUnitTypes);
+  P(HouseClass, ActiveInfantryTypes);
+  P(HouseClass, ActiveAircraftTypes);
+  P(HouseClass, FactoryProducedBuildingTypes);
+  P(HouseClass, FactoryProducedUnitTypes);
+  P(HouseClass, FactoryProducedInfantryTypes);
+  P(HouseClass, FactoryProducedAircraftTypes);
+  P(HouseClass, OwnedUnits);
+  P(HouseClass, OwnedInfantry);
+  P(HouseClass, OwnedBuildings);
+  P(HouseClass, OwnedAircraft);
+  P(HouseClass, OwnedNavy);
+  P(HouseClass, WhoLastHurtMe);
+  P(HouseClass, Base);
+  P(SessionClass, GameMode);
+  P(SessionClass, MPlayerMax);
+  P(SessionClass, MPlayerCount);
+  P(SessionClass, OutOfSync);
+  return 0;
+}
