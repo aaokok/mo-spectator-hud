@@ -1,22 +1,16 @@
-# 偏移推导工具（唯一保留版本）
+# 偏移推导工具（`tools/field_probe`）
 
-`off9.cpp` + `b9.bat` 用 MSVC x86 的 `offsetof` 从 YRpp 头文件求出探针用到的全部结构偏移。
-输出即 `offsets9.exe` 的运行结果，是 `HUD-字段验证工具包` 中所有硬编码偏移的来源。
+使用 MSVC x86 编译 `offsetof` 探针，基于 [reference/YRpp/](../../reference/YRpp/) 推导并校验 YR 1.001 结构体字节偏移，对应写入 [YrOffsets.cs](../../host/src/MoHud.Memory/Core/YrOffsets.cs) 与 [02-逆向地址与内存布局速查.md](../../docs/02-逆向地址与内存布局速查.md)。
 
-`off10.cpp` + `b10.bat` 覆盖 `off9` 没打印的对象层与类型层：`ObjectClass`/`TechnoClass`/`FootClass`/
-`Unit`/`Infantry`/`Aircraft`/`Building`、`TechnoTypeClass`/`HouseTypeClass`/`SuperWeaponTypeClass`、
-`SuperClass`、`FactoryClass`、`StageClass`，以及 `NodeNameType` 等。输出 `offsets10.exe`。
+| 脚本 / 源码 | 覆盖范围 |
+|---|---|
+| `b9.bat` / `off9.cpp` | `ScenarioClass`、`HouseClass`、`ObjectClass`、`TacticalClass`、`SessionClass`、`GameModeOptionsClass` |
+| `b10.bat` / `off10.cpp` | `TechnoClass`/`FootClass`/四类单位对象、`TechnoTypeClass`/`HouseTypeClass`/`SuperWeaponTypeClass`、`SuperClass`、`FactoryClass`、`NodeNameType` |
+| `b11.bat` / `off11.cpp` | 扩展结构与新增字段偏移校验 |
 
+## 使用方式（x86 Native Tools Command Prompt）
 ```bat
-b9.bat           :: 编译 off9.cpp  -> offsets9.exe
-b10.bat          :: 编译 off10.cpp -> offsets10.exe
-offsets9.exe     :: 打印 sizeof 与逐字段偏移
-offsets10.exe
+b9.bat  && offsets9.exe
+b10.bat && offsets10.exe
+b11.bat && offsets11.exe
 ```
-
-涵盖：`ScenarioClass`（含 `ElapsedTimer`/`PauseTimer`/`IsGamePaused`/`Name`/`FileName`/`HouseIndices`/地图尺寸）、
-`HouseClass`（`Owned*Types`/`Active*Types`/`FactoryProduced*`/`OwnedUnits`/`Base`/`BaseSpawnCell`）、
-`ObjectClass`、`TacticalClass`（`TacticalPos`/`ZoomInFactor`/`VisibleCellCount`/`ContainingMapCoords`）、
-`SessionClass`、`GameModeOptionsClass`。
-
-历史版本（offsets/offsets2..8）与其截图、旧探针源码已删除，避免与 v4 混淆。

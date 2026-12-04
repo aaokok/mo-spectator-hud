@@ -49,7 +49,7 @@ public static class YrOffsets
     public const int RadarRect = 0x149C;
     public const int RadarViewRect = 0x14DC;
 
-    // SessionClass / ScenarioClass / GameModeOptionsClass（对齐 reference/reports/字段与地址手册.md）
+    // SessionClass / ScenarioClass / GameModeOptionsClass（对齐 docs/02-逆向地址与内存布局速查.md）
     public const int SessionGameMode = 0x0000;
     public const int SessionMaxPlayers = 0x0310;
     public const int SessionMPlayerCount = 0x0314;
