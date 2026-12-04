@@ -1,6 +1,25 @@
+using System.Reflection;
 using System.Text.Json.Serialization;
 
 namespace MoHud.Contracts;
+
+public static class AppVersion
+{
+    public static string Current { get; } = ResolveVersion();
+
+    private static string ResolveVersion()
+    {
+        var asm = typeof(AppVersion).Assembly;
+        string? info = asm.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
+        if (!string.IsNullOrWhiteSpace(info))
+        {
+            int plus = info.IndexOf('+');
+            return plus > 0 ? info[..plus] : info;
+        }
+        var v = asm.GetName().Version;
+        return v is not null ? $"{v.Major}.{v.Minor}.{v.Build}" : "1.0.0";
+    }
+}
 
 /// <summary>
 /// 导播控制台持久化状态（强类型 JSON，不再嵌套二次编码字符串）。
@@ -45,7 +64,7 @@ public sealed record HotkeyConfig
 
 public sealed record AppStatus
 {
-    [JsonPropertyName("version")] public string Version { get; init; } = "2.0.0-alpha";
+    [JsonPropertyName("version")] public string Version { get; init; } = AppVersion.Current;
     [JsonPropertyName("port")] public int Port { get; init; } = 8770;
     [JsonPropertyName("feed_mode")] public string FeedMode { get; init; } = "real";
     [JsonPropertyName("mock_per_team")] public int MockPerTeam { get; init; } = 1;
@@ -81,3 +100,15 @@ public sealed record UiRect(
     [property: JsonPropertyName("y")] double Y,
     [property: JsonPropertyName("w")] double W,
     [property: JsonPropertyName("h")] double H);
+
+public sealed record UpdateCheckResult(
+    [property: JsonPropertyName("ok")] bool Ok,
+    [property: JsonPropertyName("current_version")] string CurrentVersion,
+    [property: JsonPropertyName("latest_version")] string LatestVersion = "",
+    [property: JsonPropertyName("has_update")] bool HasUpdate = false,
+    [property: JsonPropertyName("url")] string Url = "",
+    [property: JsonPropertyName("published_at")] string PublishedAt = "",
+    [property: JsonPropertyName("notes")] string Notes = "",
+    [property: JsonPropertyName("prerelease")] bool Prerelease = false,
+    [property: JsonPropertyName("cached")] bool Cached = false,
+    [property: JsonPropertyName("error")] string Error = "");

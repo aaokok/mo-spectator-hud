@@ -17,6 +17,7 @@ web/**/.vite/
 
 # Runtime generated data, screenshots & logs
 /data/
+/release/
 test_img/
 _control.json
 mo_hud.ini

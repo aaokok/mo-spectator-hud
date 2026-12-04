@@ -32,6 +32,7 @@ export const App: React.FC = () => {
   const isPreviewFrame = params.get('preview') === '1';
   const reportCursorRegions = params.get('cursorregions') === '1';
   const noCursor = params.get('nocursor') === '1';
+  const darkBg = params.get('bg') === 'dark';
 
   useEffect(() => {
     const onResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
@@ -113,7 +114,14 @@ export const App: React.FC = () => {
   const LayoutComponent = resolveLayout(control.layout_id).Component;
 
   return (
-    <div className="relative w-screen h-screen bg-transparent overflow-hidden">
+    <div
+      className="relative w-screen h-screen bg-transparent overflow-hidden"
+      style={
+        darkBg
+          ? { background: 'radial-gradient(circle at 50% 42%, #1d2a3d 0%, #0e1624 58%, #070b12 100%)' }
+          : undefined
+      }
+    >
       {showHud && snapshot && model && (
         <div
           className={`absolute top-0 left-0 origin-top-left transition-opacity duration-300 ${stale ? 'opacity-25' : 'opacity-100'}`}

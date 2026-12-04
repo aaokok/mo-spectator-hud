@@ -148,7 +148,7 @@ export const DisplayPage: React.FC<DisplayPageProps> = ({
           <SwitchRow
             label="单位图标特效系统"
             description="开启收敛版英雄雅金细框与微光掠影（纯 GPU 合成层；纳米同步与复制体语义标识常驻，数字微动效不晃图标）"
-            badge="V2 插件化"
+            badge="插件化"
             checked={control.enable_unit_effects}
             onChange={v => onPatchControl({ enable_unit_effects: v })}
           />

@@ -64,6 +64,25 @@ public partial class ControlWindow : Window
             var env = await _webViewHost.GetEnvironmentAsync();
             await wv.EnsureCoreWebView2Async(env);
             wv.CoreWebView2.Settings.IsStatusBarEnabled = false;
+            wv.CoreWebView2.NewWindowRequested += (_, e) =>
+            {
+                if (Uri.TryCreate(e.Uri, UriKind.Absolute, out var uri)
+                    && string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase))
+                {
+                    e.Handled = true;
+                    try
+                    {
+                        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(uri.AbsoluteUri)
+                        {
+                            UseShellExecute = true
+                        });
+                    }
+                    catch (Exception ex)
+                    {
+                        _log($"打开外部链接失败: {ex.Message}");
+                    }
+                }
+            };
             wv.Source = new Uri(_controlUrl);
         }
         catch (Exception ex)

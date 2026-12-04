@@ -174,7 +174,7 @@ public sealed class MockGameDataFeed : IGameDataFeed
             : [
                 new() { Id = "PsychicDominatorSpecial", Pct = 88, Ready = false, Total = 9000, Left = 1080, RemainingSec = (int)Math.Ceiling(1080 / 15.0) },
                 new() { Id = "BlasticadeSpecial", Pct = drainLeft * 100 / 600, Ready = true, Drain = 2, DrainTotal = 600, Total = 4500, Left = drainLeft, RemainingSec = (int)Math.Ceiling(drainLeft / 15.0) },
-                new() { Id = "GeneticMutatorSpecial", Pct = 100, Ready = true, Total = 5400, Left = 0 },
+                new() { Id = "MutationSpecial", Pct = 100, Ready = true, Total = 5400, Left = 0 },
                 new() { Id = "NanochargeSpecial", Pct = 64, Ready = false, Total = 3600, Left = 1296, RemainingSec = (int)Math.Ceiling(1296 / 15.0) }
               ];
 

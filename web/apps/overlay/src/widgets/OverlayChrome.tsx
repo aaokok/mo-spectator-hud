@@ -38,7 +38,7 @@ export const OverlayChrome: React.FC<OverlayChromeProps> = ({
       {/* 等待对局提示（仅本地窗口生效，OBS 浏览器源始终全透明） */}
       {waitingPhase && isLocalWindow && showWaitHint && (
         <div className="fixed top-6 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-slate-950/80 border border-slate-700/80 text-slate-300 text-xs tracking-wide shadow-lg pointer-events-none">
-          MO Spectator HUD V2 · {PHASE_CN[waitingPhase] ?? '等待进入对局…'}
+          MO Spectator HUD · {PHASE_CN[waitingPhase] ?? '等待进入对局…'}
         </div>
       )}
     </>

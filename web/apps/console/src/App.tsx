@@ -6,7 +6,8 @@ import {
   type HotkeyConfig,
   type HudSnapshot,
   type SuperCatalog,
-  type UnitCatalog
+  type UnitCatalog,
+  type UpdateCheckResult
 } from '@mo-hud/shared';
 import { ConsoleShell, type ConsoleTab } from './layout/ConsoleShell';
 import { OverviewPage } from './features/OverviewPage';
@@ -64,6 +65,9 @@ export const App: React.FC = () => {
   const [unitCatalog, setUnitCatalog] = useState<UnitCatalog | null>(null);
   const [superCatalog, setSuperCatalog] = useState<SuperCatalog | null>(null);
   const [toast, setToast] = useState<string>('');
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [updateDialog, setUpdateDialog] = useState<UpdateCheckResult | null>(null);
+  const updateDialogRef = useRef<HTMLDialogElement | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -152,6 +156,33 @@ export const App: React.FC = () => {
       .catch(() => showToast('热键更新失败'));
   };
 
+  useEffect(() => {
+    const dlg = updateDialogRef.current;
+    if (!dlg) return;
+    if (updateDialog && !dlg.open) dlg.showModal();
+    else if (!updateDialog && dlg.open) dlg.close();
+  }, [updateDialog]);
+
+  const handleCheckUpdate = () => {
+    if (checkingUpdate) return;
+    setCheckingUpdate(true);
+    hudApi
+      .checkUpdate(true)
+      .then(res => {
+        if (!res.ok) {
+          showToast(res.error || '检查更新失败');
+          return;
+        }
+        if (res.has_update) {
+          setUpdateDialog(res);
+        } else {
+          showToast(`当前已是最新版本 (v${res.current_version})`);
+        }
+      })
+      .catch(() => showToast('检查更新请求失败'))
+      .finally(() => setCheckingUpdate(false));
+  };
+
   const handleCopyObs = () => {
     const url = status?.obs_url ?? `${window.location.origin}/overlay`;
     navigator.clipboard?.writeText(url).then(
@@ -172,6 +203,8 @@ export const App: React.FC = () => {
         onToggleOverlay={() => handleOverlayChange(!(status?.overlay_visible ?? true), undefined)}
         onCopyObs={handleCopyObs}
         onSwitchFeed={handleSwitchFeed}
+        checkingUpdate={checkingUpdate}
+        onCheckUpdate={handleCheckUpdate}
       >
         {tab === 'overview' && (
           <OverviewPage snapshot={snapshot} control={control} onPatchControl={handlePatchControl} />
@@ -193,6 +226,59 @@ export const App: React.FC = () => {
         )}
         {tab === 'system' && <SystemPage onToast={showToast} />}
       </ConsoleShell>
+
+      <dialog
+        ref={updateDialogRef}
+        onCancel={() => setUpdateDialog(null)}
+        onClick={e => {
+          if (e.target === updateDialogRef.current) setUpdateDialog(null);
+        }}
+        className="m-auto w-full max-w-md rounded-xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/50 backdrop:backdrop-blur-xs dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+      >
+        {updateDialog && (
+          <div className="p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">发现新版本</h2>
+                <p className="mt-1 font-mono text-xs text-sky-600 dark:text-sky-400">
+                  v{updateDialog.current_version} → v{updateDialog.latest_version}
+                  {updateDialog.prerelease ? ' (预发布)' : ''}
+                </p>
+              </div>
+              {updateDialog.published_at && (
+                <span className="text-[11px] text-slate-400">
+                  {updateDialog.published_at.slice(0, 10)}
+                </span>
+              )}
+            </div>
+
+            {updateDialog.notes && (
+              <pre className="mt-3 max-h-56 overflow-y-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-slate-50 p-3 font-sans text-xs leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-300">
+                {updateDialog.notes}
+              </pre>
+            )}
+
+            <div className="mt-4 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setUpdateDialog(null)}
+                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              >
+                稍后再说
+              </button>
+              <a
+                href={updateDialog.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setUpdateDialog(null)}
+                className="rounded-lg bg-sky-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+              >
+                前往 GitHub 下载
+              </a>
+            </div>
+          </div>
+        )}
+      </dialog>
 
       <div
         role="status"

@@ -54,18 +54,25 @@ const WingPlayerChip: React.FC<{
 
   return (
     <div
-      className={`relative flex flex-1 items-center min-w-0 overflow-hidden ${
+      className={`relative flex flex-1 items-center min-w-0 overflow-hidden pb-[5px] ${
         compact ? 'px-3 gap-2' : 'px-5 gap-3'
       } ${isRight ? 'flex-row-reverse text-right border-l border-white/12' : 'flex-row text-left border-r border-white/12'} ${
         player.defeated ? 'opacity-45 grayscale' : ''
       }`}
-      style={{ borderBottom: `3px solid ${player.colorHex}` }}
       title={`${player.displayName} · ${player.factionCn}`}
     >
-      {/* 极轻选手色底晕（保持清晰半透，不遮挡底下路过的单位） */}
+      {/* 轻选手色底晕（保持清晰半透，不遮挡底下路过的单位） */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.20]"
+        className="absolute inset-0 pointer-events-none opacity-[0.26]"
         style={{ background: `linear-gradient(180deg, transparent 0%, ${player.colorHex} 100%)` }}
+      />
+      {/* 加厚 5px 阵营底色条 + 1px 暗色上分割线，确保浅色系阵营色在亮地图上也清晰可见 */}
+      <div
+        className="absolute inset-x-0 bottom-0 z-20 h-[5px] pointer-events-none"
+        style={{
+          backgroundColor: player.colorHex,
+          boxShadow: `0 -1px 0 rgba(0,0,0,0.55), 0 0 8px ${player.colorHex}`
+        }}
       />
 
       {!tight &&
@@ -135,11 +142,11 @@ const FloatingPlayerIsland: React.FC<{
       className={`relative flex items-center h-[58px] rounded-[10px] border border-white/24 bg-[#080c12]/[0.54] backdrop-blur-[2px] shadow-[0_6px_18px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.12)] overflow-hidden ${
         compact ? 'px-2.5 gap-2 max-w-[260px]' : 'px-3.5 gap-2.5 min-w-[236px]'
       } ${isRight ? 'flex-row-reverse text-right' : 'flex-row text-left'} ${player.defeated ? 'opacity-45 grayscale' : ''}`}
-      style={isRight ? { borderRightWidth: 3, borderRightColor: player.colorHex } : { borderLeftWidth: 3, borderLeftColor: player.colorHex }}
+      style={isRight ? { borderRightWidth: 5, borderRightColor: player.colorHex } : { borderLeftWidth: 5, borderLeftColor: player.colorHex }}
       title={`${player.displayName} · ${player.factionCn}`}
     >
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.16]"
+        className="absolute inset-0 pointer-events-none opacity-[0.22]"
         style={{ background: `linear-gradient(180deg, transparent 0%, ${player.colorHex} 100%)` }}
       />
 
@@ -220,6 +227,13 @@ const ClassicPlayerChip: React.FC<{
       <div
         className="absolute inset-0 pointer-events-none opacity-30"
         style={{ background: `linear-gradient(180deg, transparent 0%, ${player.colorHex} 100%)` }}
+      />
+      <div
+        className="absolute inset-x-0 bottom-0 z-20 h-[4px] pointer-events-none"
+        style={{
+          backgroundColor: player.colorHex,
+          boxShadow: '0 -1px 0 rgba(0,0,0,0.45)'
+        }}
       />
 
       {density !== 'tight' &&

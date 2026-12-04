@@ -306,7 +306,7 @@ public sealed class ShellIntegrationService : IOverlayHostController, IAsyncDisp
         _trayIcon = new NotifyIcon
         {
             Icon = icon,
-            Text = "MO Spectator HUD V2",
+            Text = "MO Spectator HUD",
             ContextMenuStrip = menu,
             Visible = true
         };

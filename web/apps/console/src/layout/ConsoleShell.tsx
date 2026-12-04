@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   Monitor,
   Moon,
+  RefreshCw,
   Shield,
   Sliders,
   Sun,
@@ -27,6 +28,8 @@ interface ConsoleShellProps {
   onToggleOverlay: () => void;
   onCopyObs: () => void;
   onSwitchFeed: (mode: string, mockPerTeam?: number) => void;
+  checkingUpdate: boolean;
+  onCheckUpdate: () => void;
   children: React.ReactNode;
 }
 
@@ -48,18 +51,26 @@ export const ConsoleShell: React.FC<ConsoleShellProps> = ({
   onToggleOverlay,
   onCopyObs,
   onSwitchFeed,
+  checkingUpdate,
+  onCheckUpdate,
   children
 }) => {
   const isMock = status?.feed_mode === 'mock';
+  const versionLabel = status?.version ? `v${status.version.replace(/^v/i, '')}` : 'v1.0.0';
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-slate-100 text-slate-900 transition-colors duration-150 dark:bg-[#0b0f17] dark:text-slate-100">
       {/* 左侧导航栏 */}
       <aside className="flex w-56 shrink-0 flex-col border-r border-slate-200 bg-white/95 p-3 dark:border-slate-800 dark:bg-slate-950/90">
         <div className="mb-4 px-2 py-1">
-          <div className="flex items-center gap-2 text-sm font-bold tracking-wide text-slate-900 dark:text-slate-100">
-            <Sliders className="h-4 w-4 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-            MO HUD V2
+          <div className="flex items-center justify-between gap-2 text-sm font-bold tracking-wide text-slate-900 dark:text-slate-100">
+            <span className="inline-flex items-center gap-2">
+              <Sliders className="h-4 w-4 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+              MO HUD
+            </span>
+            <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+              {versionLabel}
+            </span>
           </div>
           <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">心灵终结 3.3.6 赛事导播台</p>
         </div>
@@ -156,6 +167,19 @@ export const ConsoleShell: React.FC<ConsoleShellProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onCheckUpdate}
+              disabled={checkingUpdate}
+              title="查询 GitHub Releases 最新版本（仅检查，不自动下载）"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              <RefreshCw
+                className={`h-3.5 w-3.5 text-sky-600 dark:text-sky-400 ${checkingUpdate ? 'animate-spin' : ''}`}
+                aria-hidden="true"
+              />
+              {checkingUpdate ? '检查中…' : '检查更新'}
+            </button>
             <button
               type="button"
               onClick={onToggleTheme}

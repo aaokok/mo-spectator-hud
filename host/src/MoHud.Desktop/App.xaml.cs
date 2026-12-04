@@ -36,7 +36,7 @@ public partial class App : System.Windows.Application
         }
         catch (Exception ex)
         {
-            System.Windows.MessageBox.Show($"启动失败：{ex.Message}", "MO Spectator HUD V2");
+            System.Windows.MessageBox.Show($"启动失败：{ex.Message}", "MO Spectator HUD");
             await ShutdownApplicationAsync(1);
         }
     }
@@ -47,7 +47,7 @@ public partial class App : System.Windows.Application
         _ownsMutex = createdNew;
         if (!createdNew)
         {
-            System.Windows.MessageBox.Show("MO Spectator HUD V2 已在运行，请检查右下角系统托盘。", "提示");
+            System.Windows.MessageBox.Show("MO Spectator HUD 已在运行，请检查右下角系统托盘。", "提示");
             Shutdown();
             return;
         }
@@ -83,7 +83,7 @@ public partial class App : System.Windows.Application
         _overlayWindow.Show();
         _tracker.Start();
         _controlWindow.ShowAndFocus();
-        logStore.Add($"MO Spectator HUD V2 启动完成 (端口 {port})");
+        logStore.Add($"MO Spectator HUD v{MoHud.Contracts.AppVersion.Current} 启动完成 (端口 {port})");
     }
 
     private async void ExitApplication() => await ShutdownApplicationAsync(0);

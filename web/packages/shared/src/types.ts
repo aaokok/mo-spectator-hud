@@ -213,6 +213,19 @@ export interface LogEntry {
   message: string;
 }
 
+export interface UpdateCheckResult {
+  ok: boolean;
+  current_version: string;
+  latest_version: string;
+  has_update: boolean;
+  url: string;
+  published_at: string;
+  notes: string;
+  prerelease: boolean;
+  cached: boolean;
+  error: string;
+}
+
 export type DiagnosticsMode = 'off' | 'events' | 'full';
 
 export interface DiagnosticsConfig {

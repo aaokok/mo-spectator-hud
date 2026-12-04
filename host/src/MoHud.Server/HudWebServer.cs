@@ -8,6 +8,7 @@ using Microsoft.Extensions.Logging;
 using MoHud.Contracts;
 using MoHud.Server.Diagnostics;
 using MoHud.Server.Endpoints;
+using MoHud.Server.Services;
 using MoHud.Server.State;
 
 namespace MoHud.Server;
@@ -27,6 +28,7 @@ public sealed class HudWebServer : IAsyncDisposable
     private SnapshotRecorderService? _ownedDiagnostics;
     private SnapshotHub? _ownedObserverHub;
     private Guid? _ownedObserverId;
+    private UpdateCheckService? _ownedUpdater;
 
     public int Port { get; private set; }
     public string BaseUrl => $"http://127.0.0.1:{Port}";
@@ -39,7 +41,8 @@ public sealed class HudWebServer : IAsyncDisposable
         IOverlayHostController hostController,
         int preferredPort = 8770,
         int maxPort = 8790,
-        SnapshotRecorderService? diagnostics = null)
+        SnapshotRecorderService? diagnostics = null,
+        UpdateCheckService? updateChecker = null)
     {
         SnapshotRecorderService activeDiagnostics;
         if (diagnostics is not null)
@@ -54,13 +57,24 @@ public sealed class HudWebServer : IAsyncDisposable
             activeDiagnostics = _ownedDiagnostics;
         }
 
+        UpdateCheckService activeUpdater;
+        if (updateChecker is not null)
+        {
+            activeUpdater = updateChecker;
+        }
+        else
+        {
+            _ownedUpdater = new UpdateCheckService();
+            activeUpdater = _ownedUpdater;
+        }
+
         Exception? lastErr = null;
         for (int port = preferredPort; port <= maxPort; port++)
         {
             WebApplication? app = null;
             try
             {
-                app = BuildApp(port, paths, snapshotHub, controlStore, logStore, hostController, activeDiagnostics);
+                app = BuildApp(port, paths, snapshotHub, controlStore, logStore, hostController, activeDiagnostics, activeUpdater);
                 await app.StartAsync();
                 _app = app;
                 Port = port;
@@ -73,7 +87,7 @@ public sealed class HudWebServer : IAsyncDisposable
                 if (app is not null) await app.DisposeAsync();
             }
         }
-        await DisposeOwnedDiagnosticsAsync().ConfigureAwait(false);
+        await DisposeOwnedServicesAsync().ConfigureAwait(false);
         throw new InvalidOperationException($"端口 {preferredPort}-{maxPort} 全部不可用", lastErr);
     }
 
@@ -95,10 +109,10 @@ public sealed class HudWebServer : IAsyncDisposable
             }
             catch { }
         }
-        await DisposeOwnedDiagnosticsAsync().ConfigureAwait(false);
+        await DisposeOwnedServicesAsync().ConfigureAwait(false);
     }
 
-    private async ValueTask DisposeOwnedDiagnosticsAsync()
+    private async ValueTask DisposeOwnedServicesAsync()
     {
         if (_ownedObserverHub is not null && _ownedObserverId is Guid id)
         {
@@ -112,6 +126,12 @@ public sealed class HudWebServer : IAsyncDisposable
             _ownedDiagnostics = null;
             try { await diag.DisposeAsync().ConfigureAwait(false); } catch { }
         }
+        if (_ownedUpdater is not null)
+        {
+            var updater = _ownedUpdater;
+            _ownedUpdater = null;
+            try { updater.Dispose(); } catch { }
+        }
     }
 
     private static WebApplication BuildApp(
@@ -121,7 +141,8 @@ public sealed class HudWebServer : IAsyncDisposable
         ControlStore controlStore,
         AppLogStore logStore,
         IOverlayHostController hostController,
-        SnapshotRecorderService diagnostics)
+        SnapshotRecorderService diagnostics,
+        UpdateCheckService updateChecker)
     {
         var builder = WebApplication.CreateSlimBuilder();
         builder.Logging.ClearProviders();
@@ -132,6 +153,7 @@ public sealed class HudWebServer : IAsyncDisposable
         builder.Services.AddSingleton(logStore);
         builder.Services.AddSingleton(hostController);
         builder.Services.AddSingleton(diagnostics);
+        builder.Services.AddSingleton(updateChecker);
 
         var app = builder.Build();
 

@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using MoHud.Contracts;
+using MoHud.Server.Services;
 using MoHud.Server.State;
 
 namespace MoHud.Server.Endpoints;
@@ -104,6 +105,14 @@ public static class ControlAndAppEndpoints
         {
             var hk = host.UpdateHotkeys(req.Enabled, req.ToggleVisible, req.ToggleTopmost);
             return Results.Json(hk);
+        });
+
+        app.MapPost("/api/app/update/check", async (HttpContext ctx, UpdateCheckService updater, CancellationToken ct) =>
+        {
+            bool force = string.Equals(ctx.Request.Query["force"], "1", StringComparison.Ordinal)
+                         || string.Equals(ctx.Request.Query["force"], "true", StringComparison.OrdinalIgnoreCase);
+            var res = await updater.CheckAsync(force, ct).ConfigureAwait(false);
+            return Results.Json(res);
         });
     }
 }

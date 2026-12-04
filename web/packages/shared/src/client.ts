@@ -12,7 +12,8 @@ import type {
   LogEntry,
   SuperCatalog,
   UiRect,
-  UnitCatalog
+  UnitCatalog,
+  UpdateCheckResult
 } from './types';
 
 export interface SnapshotEnvelope {
@@ -172,6 +173,8 @@ export const hudApi = {
   getStatus: () => fetchJson<AppStatus>('/api/app/status'),
   getLogs: () => fetchJson<LogEntry[]>('/api/app/logs'),
   getEnvCheck: () => fetchJson<EnvCheckItem[]>('/api/app/envcheck'),
+  checkUpdate: (force = false) =>
+    postJson<UpdateCheckResult>(force ? '/api/app/update/check?force=1' : '/api/app/update/check', {}),
   getDiagnosticsStatus: () => fetchJson<DiagnosticsStatus>('/api/diagnostics/status'),
   updateDiagnosticsConfig: (patch: DiagnosticsConfigPatch) =>
     postJson<DiagnosticsStatus>('/api/diagnostics/config', patch),
