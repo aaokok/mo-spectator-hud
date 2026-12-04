@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Logging;
 using MoHud.Contracts;
+using MoHud.Server.Diagnostics;
 using MoHud.Server.Endpoints;
 using MoHud.Server.State;
 
@@ -23,6 +24,9 @@ public sealed record HudServerPaths(
 public sealed class HudWebServer : IAsyncDisposable
 {
     private WebApplication? _app;
+    private SnapshotRecorderService? _ownedDiagnostics;
+    private SnapshotHub? _ownedObserverHub;
+    private Guid? _ownedObserverId;
 
     public int Port { get; private set; }
     public string BaseUrl => $"http://127.0.0.1:{Port}";
@@ -34,15 +38,29 @@ public sealed class HudWebServer : IAsyncDisposable
         AppLogStore logStore,
         IOverlayHostController hostController,
         int preferredPort = 8770,
-        int maxPort = 8790)
+        int maxPort = 8790,
+        SnapshotRecorderService? diagnostics = null)
     {
+        SnapshotRecorderService activeDiagnostics;
+        if (diagnostics is not null)
+        {
+            activeDiagnostics = diagnostics;
+        }
+        else
+        {
+            _ownedDiagnostics = new SnapshotRecorderService(paths.DataDir, logStore);
+            _ownedObserverHub = snapshotHub;
+            _ownedObserverId = snapshotHub.RegisterObserver(_ownedDiagnostics);
+            activeDiagnostics = _ownedDiagnostics;
+        }
+
         Exception? lastErr = null;
         for (int port = preferredPort; port <= maxPort; port++)
         {
             WebApplication? app = null;
             try
             {
-                app = BuildApp(port, paths, snapshotHub, controlStore, logStore, hostController);
+                app = BuildApp(port, paths, snapshotHub, controlStore, logStore, hostController, activeDiagnostics);
                 await app.StartAsync();
                 _app = app;
                 Port = port;
@@ -55,6 +73,7 @@ public sealed class HudWebServer : IAsyncDisposable
                 if (app is not null) await app.DisposeAsync();
             }
         }
+        await DisposeOwnedDiagnosticsAsync().ConfigureAwait(false);
         throw new InvalidOperationException($"端口 {preferredPort}-{maxPort} 全部不可用", lastErr);
     }
 
@@ -76,6 +95,23 @@ public sealed class HudWebServer : IAsyncDisposable
             }
             catch { }
         }
+        await DisposeOwnedDiagnosticsAsync().ConfigureAwait(false);
+    }
+
+    private async ValueTask DisposeOwnedDiagnosticsAsync()
+    {
+        if (_ownedObserverHub is not null && _ownedObserverId is Guid id)
+        {
+            _ownedObserverHub.UnregisterObserver(id);
+            _ownedObserverHub = null;
+            _ownedObserverId = null;
+        }
+        if (_ownedDiagnostics is not null)
+        {
+            var diag = _ownedDiagnostics;
+            _ownedDiagnostics = null;
+            try { await diag.DisposeAsync().ConfigureAwait(false); } catch { }
+        }
     }
 
     private static WebApplication BuildApp(
@@ -84,7 +120,8 @@ public sealed class HudWebServer : IAsyncDisposable
         SnapshotHub snapshotHub,
         ControlStore controlStore,
         AppLogStore logStore,
-        IOverlayHostController hostController)
+        IOverlayHostController hostController,
+        SnapshotRecorderService diagnostics)
     {
         var builder = WebApplication.CreateSlimBuilder();
         builder.Logging.ClearProviders();
@@ -94,6 +131,7 @@ public sealed class HudWebServer : IAsyncDisposable
         builder.Services.AddSingleton(controlStore);
         builder.Services.AddSingleton(logStore);
         builder.Services.AddSingleton(hostController);
+        builder.Services.AddSingleton(diagnostics);
 
         var app = builder.Build();
 
@@ -147,6 +185,7 @@ public sealed class HudWebServer : IAsyncDisposable
 
         app.MapLiveEndpoints();
         app.MapControlAndAppEndpoints();
+        app.MapDiagnosticsEndpoints();
 
         // 共享静态资源（图标长缓存 immutable，元数据字典 no-cache）
         MapStaticDir(app, Path.Combine(paths.AssetsDir, "icons"), "/icons", "public, max-age=86400, immutable");

@@ -214,6 +214,24 @@ public sealed class ShellIntegrationService : IOverlayHostController, IAsyncDisp
         return items;
     }
 
+    public void OpenDiagnosticsFolder()
+    {
+        try
+        {
+            string dir = Path.Combine(_paths.DataDir, "diagnostics");
+            Directory.CreateDirectory(dir);
+            if ((File.GetAttributes(dir) & FileAttributes.ReparsePoint) != 0) return;
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", dir)
+            {
+                UseShellExecute = true
+            });
+        }
+        catch (Exception ex)
+        {
+            _logs.Add($"打开诊断目录失败: {ex.Message}", "WARN");
+        }
+    }
+
     public async ValueTask DisposeAsync()
     {
         var dispatcher = System.Windows.Application.Current?.Dispatcher;

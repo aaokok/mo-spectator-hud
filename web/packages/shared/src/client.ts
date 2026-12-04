@@ -2,6 +2,10 @@ import type {
   AppStatus,
   ControlState,
   CursorPoint,
+  DiagnosticCaptureRequest,
+  DiagnosticCaptureResult,
+  DiagnosticsConfigPatch,
+  DiagnosticsStatus,
   EnvCheckItem,
   HotkeyConfig,
   HudSnapshot,
@@ -168,6 +172,12 @@ export const hudApi = {
   getStatus: () => fetchJson<AppStatus>('/api/app/status'),
   getLogs: () => fetchJson<LogEntry[]>('/api/app/logs'),
   getEnvCheck: () => fetchJson<EnvCheckItem[]>('/api/app/envcheck'),
+  getDiagnosticsStatus: () => fetchJson<DiagnosticsStatus>('/api/diagnostics/status'),
+  updateDiagnosticsConfig: (patch: DiagnosticsConfigPatch) =>
+    postJson<DiagnosticsStatus>('/api/diagnostics/config', patch),
+  captureDiagnostics: (payload: DiagnosticCaptureRequest = {}) =>
+    postJson<DiagnosticCaptureResult>('/api/diagnostics/capture', payload),
+  openDiagnosticsDir: () => postJson<void>('/api/diagnostics/open-dir', {}),
   setFeedMode: (mode: string, mock_per_team?: number, json_path?: string) =>
     postJson<AppStatus>('/api/app/feed-mode', { mode, mock_per_team, json_path }),
   setOverlay: (visible?: boolean, topmost?: boolean) => postJson<AppStatus>('/api/app/overlay', { visible, topmost }),

@@ -5,6 +5,20 @@ using MoHud.Contracts;
 
 namespace MoHud.Server.State;
 
+public readonly record struct SnapshotRecord(
+    HudSnapshot Snapshot,
+    string Json,
+    long Seq,
+    long ReceivedAtMs);
+
+/// <summary>
+/// 快照发布旁路观察者接口：实现必须非阻塞、不抛出未捕获异常，以免影响采集与 SSE 主链路。
+/// </summary>
+public interface ISnapshotObserver
+{
+    void OnSnapshot(in SnapshotRecord record);
+}
+
 /// <summary>
 /// 实时快照中心与内存日志中心：慢订阅者自动丢旧保新，保证零内存积压与毫秒级推送。
 /// </summary>
@@ -12,12 +26,22 @@ public sealed class SnapshotHub
 {
     private readonly ConcurrentDictionary<Guid, Channel<string>> _snapshotSubs = new();
     private readonly ConcurrentDictionary<Guid, Channel<string>> _cursorSubs = new();
+    private readonly ConcurrentDictionary<Guid, ISnapshotObserver> _observers = new();
     private readonly object _lock = new();
 
     private HudSnapshot _latest = new();
     private string _latestJson = JsonSerializer.Serialize(new HudSnapshot());
     private long _seq;
     private long _updatedAtMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+    public Guid RegisterObserver(ISnapshotObserver observer)
+    {
+        var id = Guid.NewGuid();
+        _observers[id] = observer;
+        return id;
+    }
+
+    public void UnregisterObserver(Guid id) => _observers.TryRemove(id, out _);
 
     public (HudSnapshot Snapshot, string Json, long Seq, long AgeMs) GetLatest()
     {
@@ -33,6 +57,7 @@ public sealed class SnapshotHub
     public void PublishSnapshot(HudSnapshot snapshot)
     {
         string payload = JsonSerializer.Serialize(snapshot);
+        SnapshotRecord record;
         lock (_lock)
         {
             _latest = snapshot;
@@ -41,6 +66,14 @@ public sealed class SnapshotHub
             _updatedAtMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             string envelope = $"{{\"seq\":{_seq},\"age_ms\":0,\"state\":{payload}}}";
             foreach (var ch in _snapshotSubs.Values) ch.Writer.TryWrite(envelope);
+            record = new SnapshotRecord(snapshot, payload, _seq, _updatedAtMs);
+        }
+
+        if (_observers.IsEmpty) return;
+        foreach (var observer in _observers.Values)
+        {
+            try { observer.OnSnapshot(in record); }
+            catch { }
         }
     }
 

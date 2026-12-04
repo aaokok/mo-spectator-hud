@@ -1,15 +1,22 @@
 import React, { useEffect, useState } from 'react';
 import { hudApi, type EnvCheckItem, type LogEntry } from '@mo-hud/shared';
 import { SectionCard, StatusPill } from '../components/ui';
+import { DiagnosticsCard } from './DiagnosticsCard';
 
-export const SystemPage: React.FC = () => {
+interface SystemPageProps {
+  onToast?: (msg: string) => void;
+}
+
+export const SystemPage: React.FC<SystemPageProps> = ({ onToast }) => {
   const [subTab, setSubTab] = useState<'env' | 'logs'>('env');
   const [checks, setChecks] = useState<EnvCheckItem[]>([]);
   const [logs, setLogs] = useState<LogEntry[]>([]);
+  const [refreshTick, setRefreshTick] = useState(0);
 
   const refresh = () => {
     hudApi.getEnvCheck().then(setChecks).catch(() => undefined);
     hudApi.getLogs().then(setLogs).catch(() => undefined);
+    setRefreshTick(n => n + 1);
   };
 
   useEffect(() => {
@@ -58,30 +65,34 @@ export const SystemPage: React.FC = () => {
       </div>
 
       {subTab === 'env' ? (
-        <SectionCard title="环境诊断清单" subtitle="检查 WebView2、图标资产、静态词典、本地网关与游戏窗口状态">
-          <div className="space-y-2">
-            {checks.map(c => {
-              const tone = (c.status === 'ok' || c.status === 'warn' || c.status === 'error' ? c.status : 'info') as
-                | 'ok'
-                | 'warn'
-                | 'error'
-                | 'info';
-              return (
-                <div
-                  key={c.id}
-                  className="flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60"
-                >
-                  <div>
-                    <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">{c.name}</div>
-                    <div className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">{c.detail}</div>
-                    {c.hint && <div className="mt-1 text-[11px] text-slate-500">{c.hint}</div>}
+        <div className="space-y-4">
+          <DiagnosticsCard onToast={onToast} refreshSignal={refreshTick} />
+
+          <SectionCard title="环境诊断清单" subtitle="检查 WebView2、图标资产、静态词典、本地网关与游戏窗口状态">
+            <div className="space-y-2">
+              {checks.map(c => {
+                const tone = (c.status === 'ok' || c.status === 'warn' || c.status === 'error' ? c.status : 'info') as
+                  | 'ok'
+                  | 'warn'
+                  | 'error'
+                  | 'info';
+                return (
+                  <div
+                    key={c.id}
+                    className="flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60"
+                  >
+                    <div>
+                      <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">{c.name}</div>
+                      <div className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">{c.detail}</div>
+                      {c.hint && <div className="mt-1 text-[11px] text-slate-500">{c.hint}</div>}
+                    </div>
+                    <StatusPill tone={tone} text={c.status.toUpperCase()} />
                   </div>
-                  <StatusPill tone={tone} text={c.status.toUpperCase()} />
-                </div>
-              );
-            })}
-          </div>
-        </SectionCard>
+                );
+              })}
+            </div>
+          </SectionCard>
+        </div>
       ) : (
         <SectionCard
           title="实时运行日志"

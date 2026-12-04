@@ -213,6 +213,56 @@ export interface LogEntry {
   message: string;
 }
 
+export type DiagnosticsMode = 'off' | 'events' | 'full';
+
+export interface DiagnosticsConfig {
+  mode: DiagnosticsMode;
+  periodic_interval_sec: number;
+  full_interval_ms: number;
+  ring_buffer_frames: number;
+  max_match_files: number;
+  max_capture_files: number;
+  max_total_mb: number;
+  max_match_file_mb: number;
+  retention_days: number;
+  log_match_summary: boolean;
+}
+
+export type DiagnosticsConfigPatch = Partial<DiagnosticsConfig>;
+
+export interface DiagnosticSessionInfo {
+  file_name: string;
+  kind: 'match' | 'capture' | 'replay' | string;
+  size_bytes: number;
+  updated_at: string;
+}
+
+export interface DiagnosticsStatus {
+  config: DiagnosticsConfig;
+  active_match_file: string;
+  recorded_frames: number;
+  dropped_frames: number;
+  ring_buffer_count: number;
+  total_files: number;
+  total_bytes: number;
+  diagnostics_dir: string;
+  sessions: DiagnosticSessionInfo[];
+}
+
+export interface DiagnosticCaptureRequest {
+  note?: string;
+  include_ring_buffer?: boolean;
+  export_replay?: boolean;
+}
+
+export interface DiagnosticCaptureResult {
+  ok: boolean;
+  capture_file: string;
+  replay_file: string;
+  frame_count: number;
+  message: string;
+}
+
 export interface CursorPoint {
   on: boolean;
   x: number;

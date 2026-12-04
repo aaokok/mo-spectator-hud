@@ -23,4 +23,5 @@ public interface IOverlayHostController
     HotkeyConfig UpdateHotkeys(bool? enabled, string? toggleVisible, string? toggleTopmost);
     void UpdateCursorRegions(IReadOnlyList<UiRect> regions);
     IReadOnlyList<EnvCheckItem> RunEnvCheck();
+    void OpenDiagnosticsFolder() { }
 }

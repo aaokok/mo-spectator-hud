@@ -200,7 +200,16 @@ const FlipUnitGrid: React.FC<{
 }> = ({ playerIndex, shown, rest, cols, control, catalog, unitDeltas }) => {
   const gridRef = useRef<HTMLDivElement>(null);
   const prevPosRef = useRef<Map<string, { x: number; y: number }>>(new Map());
+  const activeAnimsRef = useRef<Map<string, Animation>>(new Map());
   const orderSig = shown.map(x => `${x.unit.id}${x.isDying ? '!' : ''}`).join(',');
+
+  useEffect(() => {
+    const activeAnims = activeAnimsRef.current;
+    return () => {
+      activeAnims.forEach(anim => anim.cancel());
+      activeAnims.clear();
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const grid = gridRef.current;
@@ -208,7 +217,7 @@ const FlipUnitGrid: React.FC<{
 
     const nodes = grid.querySelectorAll<HTMLElement>('[data-unit-key]');
     const nextPos = new Map<string, { x: number; y: number }>();
-    const moves: Array<{ el: HTMLElement; dx: number; dy: number }> = [];
+    const moves: Array<{ key: string; el: HTMLElement; dx: number; dy: number }> = [];
 
     // 第一阶段：批量纯读几何坐标，避免循环内读写交替引发强制同步回流
     nodes.forEach(el => {
@@ -223,7 +232,7 @@ const FlipUnitGrid: React.FC<{
         const dx = old.x - nx;
         const dy = old.y - ny;
         if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
-          moves.push({ el, dx, dy });
+          moves.push({ key, el, dx, dy });
         }
       }
     });
@@ -232,33 +241,31 @@ const FlipUnitGrid: React.FC<{
     if (moves.length === 0) return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
-    // 第二阶段：批量写入初始位移，仅在过渡期间按需提升合成层
-    for (const { el, dx, dy } of moves) {
-      el.style.willChange = 'transform';
-      el.style.transition = 'none';
-      el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+    // 第二阶段：使用 Web Animations API 直接在合成线程播放 FLIP 位移，
+    // 既避免强制同步回流，也避免单层 rAF 在首帧渲染前合并样式导致过渡被跳过
+    const activeAnims = activeAnimsRef.current;
+    for (const { key, el, dx, dy } of moves) {
+      if (typeof el.animate !== 'function') continue;
+      activeAnims.get(key)?.cancel();
+      const anim = el.animate(
+        [
+          { transform: `translate3d(${dx}px, ${dy}px, 0)` },
+          { transform: 'translate3d(0, 0, 0)' }
+        ],
+        {
+          duration: 260,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+      );
+      activeAnims.set(key, anim);
+      const clear = () => {
+        if (activeAnims.get(key) === anim) {
+          activeAnims.delete(key);
+        }
+      };
+      anim.addEventListener('finish', clear, { once: true });
+      anim.addEventListener('cancel', clear, { once: true });
     }
-
-    const rafId = requestAnimationFrame(() => {
-      for (const { el } of moves) {
-        el.style.transition = 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)';
-        el.style.transform = '';
-        el.addEventListener(
-          'transitionend',
-          () => {
-            el.style.willChange = '';
-          },
-          { once: true }
-        );
-      }
-    });
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      for (const { el } of moves) {
-        el.style.willChange = '';
-      }
-    };
   }, [orderSig, cols]);
 
   const now = Date.now();

@@ -4,6 +4,7 @@ using MoHud.Desktop.Services;
 using MoHud.Desktop.WebView;
 using MoHud.Desktop.Windows;
 using MoHud.Server;
+using MoHud.Server.Diagnostics;
 using MoHud.Server.State;
 
 namespace MoHud.Desktop;
@@ -16,6 +17,9 @@ public partial class App : System.Windows.Application
     private Mutex? _singleInstanceMutex;
     private bool _ownsMutex;
     private HudWebServer? _server;
+    private SnapshotHub? _snapshotHub;
+    private SnapshotRecorderService? _diagnostics;
+    private Guid? _diagnosticsObserverId;
     private ShellIntegrationService? _shell;
     private GameWindowTracker? _tracker;
     private OverlayWindow? _overlayWindow;
@@ -51,13 +55,16 @@ public partial class App : System.Windows.Application
         var paths = ResolvePaths();
         var logStore = new AppLogStore(Path.Combine(paths.DataDir, "logs"));
         var snapshotHub = new SnapshotHub();
+        _snapshotHub = snapshotHub;
+        _diagnostics = new SnapshotRecorderService(paths.DataDir, logStore);
+        _diagnosticsObserverId = snapshotHub.RegisterObserver(_diagnostics);
         var controlStore = new ControlStore(paths.DataDir);
         var webViewHost = new SharedWebViewHost(paths.DataDir);
 
         _server = new HudWebServer();
         _shell = new ShellIntegrationService(paths, snapshotHub, logStore, () => _server.Port, ExitApplication);
 
-        int port = await _server.StartAsync(paths, snapshotHub, controlStore, logStore, _shell);
+        int port = await _server.StartAsync(paths, snapshotHub, controlStore, logStore, _shell, diagnostics: _diagnostics);
 
         string overlayUrl = $"http://127.0.0.1:{port}/overlay?local=1&cursorregions=1";
         string controlUrl = $"http://127.0.0.1:{port}/control";
@@ -102,6 +109,16 @@ public partial class App : System.Windows.Application
             if (_shell is not null)
             {
                 try { await _shell.DisposeAsync().AsTask().WaitAsync(TimeSpan.FromMilliseconds(1000)); }
+                catch (Exception ex) { System.Diagnostics.Trace.TraceError(ex.ToString()); }
+            }
+            if (_snapshotHub is not null && _diagnosticsObserverId is Guid observerId)
+            {
+                _snapshotHub.UnregisterObserver(observerId);
+                _diagnosticsObserverId = null;
+            }
+            if (_diagnostics is not null)
+            {
+                try { await _diagnostics.DisposeAsync().AsTask().WaitAsync(TimeSpan.FromMilliseconds(600)); }
                 catch (Exception ex) { System.Diagnostics.Trace.TraceError(ex.ToString()); }
             }
             if (_server is not null)

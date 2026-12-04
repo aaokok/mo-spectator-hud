@@ -72,7 +72,7 @@ const DEFAULT_CONTROL: ControlState = {
   layout_id: 'esports-wing',
   yield_top_left: false,
   auto_hide_on_blur: true,
-  cursor_indicator: false,
+  cursor_indicator: true,
   cursor_only_when_covered: true,
   show_wait_hint: true,
   hide_queue_on_menu: true,

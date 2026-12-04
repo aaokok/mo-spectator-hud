@@ -424,4 +424,57 @@ public sealed class MemoryCollectorsTests
         Assert.Equal(1, snap.UnitAggSkipped);
         Assert.Equal(1, Assert.Single(snap.Players).Spawn);
     }
+
+    [Fact]
+    public void HouseCollector_PrefersParentCountryAndDoesNotCacheLoadingFrame()
+    {
+        using var mem = new FakeMemoryReader();
+        mem.Alloc(0x0087F7E0u, 0x2000);
+        mem.Alloc(0x00886F80u, 0x1000);
+        mem.Alloc(0x0089F970u, 0x100);
+        mem.Alloc(0x008B4100u, 0x100);
+        mem.Alloc(0x00A80220u, 0x10000);
+        mem.Alloc(0x00AC1000u, 0x400);
+        mem.Alloc(0x00B72F40u, 0x100);
+
+        const uint scenarioPtr = 0x0F000000u;
+        const uint housePtr = 0x10000000u;
+        const uint houseTypePtr = 0x11000000u;
+        const uint houseItemsPtr = 0x13000000u;
+
+        mem.Alloc(scenarioPtr, 0x2000);
+        mem.Alloc(housePtr, 0x17000);
+        mem.Alloc(houseTypePtr, 0x200);
+        mem.Alloc(houseItemsPtr, 0x40);
+
+        mem.WriteUInt32(YrOffsets.Scenario, scenarioPtr);
+        mem.WriteUInt32(YrOffsets.HouseArray + YrOffsets.VecItems, houseItemsPtr);
+        mem.WriteInt32(YrOffsets.HouseArray + YrOffsets.VecCount, 1);
+        mem.WriteInt32(YrOffsets.HouseArray + YrOffsets.VecCapacity, 8);
+        mem.WriteUInt32(houseItemsPtr, housePtr);
+        mem.WriteInt32(housePtr + YrOffsets.HouseIndex, 0);
+        mem.WriteInt32(housePtr + YrOffsets.HouseSideIndex, 1);
+        mem.WriteByte(housePtr + YrOffsets.HouseIsHuman, 1);
+        mem.WriteUInt32(housePtr + YrOffsets.HouseType, houseTypePtr);
+
+        // 加载期（frame=0）：HouseType 暂为旧/占位值
+        mem.WriteUInt32(YrOffsets.CurrentFrame, 0);
+        mem.WriteAscii(houseTypePtr + YrOffsets.HouseTypeId, "Americans");
+        mem.WriteAscii(houseTypePtr + YrOffsets.HouseTypeParentCountry, "UnitedStates");
+
+        var feed = new MemoryGameDataFeed();
+        var loadingSnap = feed.CollectFromReader(mem, null, true);
+        Assert.False(loadingSnap.Ok);
+
+        // 开局（frame=1）：同地址 HouseType 更新为真实阵营，且 ParentCountry 与 ID 不同
+        mem.WriteUInt32(YrOffsets.CurrentFrame, 1);
+        mem.WriteAscii(houseTypePtr + YrOffsets.HouseTypeId, "MapHouse1");
+        mem.WriteAscii(houseTypePtr + YrOffsets.HouseTypeParentCountry, "Chinese");
+
+        var matchSnap = feed.CollectFromReader(mem, null, true);
+        Assert.True(matchSnap.Ok);
+        var player = Assert.Single(matchSnap.Players);
+        Assert.Equal("Chinese", player.Country);
+        Assert.Equal("MapHouse1", player.Faction);
+    }
 }

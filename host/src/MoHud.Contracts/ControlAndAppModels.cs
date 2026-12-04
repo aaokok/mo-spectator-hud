@@ -19,7 +19,7 @@ public sealed record ControlState
     [JsonPropertyName("layout_id")] public string LayoutId { get; init; } = "esports-wing";
     [JsonPropertyName("yield_top_left")] public bool YieldTopLeft { get; init; } = false;
     [JsonPropertyName("auto_hide_on_blur")] public bool AutoHideOnBlur { get; init; } = true;
-    [JsonPropertyName("cursor_indicator")] public bool CursorIndicator { get; init; } = false;
+    [JsonPropertyName("cursor_indicator")] public bool CursorIndicator { get; init; } = true;
     [JsonPropertyName("cursor_only_when_covered")] public bool CursorOnlyWhenCovered { get; init; } = true;
     [JsonPropertyName("show_wait_hint")] public bool ShowWaitHint { get; init; } = true;
     [JsonPropertyName("hide_queue_on_menu")] public bool HideQueueOnMenu { get; init; } = true;

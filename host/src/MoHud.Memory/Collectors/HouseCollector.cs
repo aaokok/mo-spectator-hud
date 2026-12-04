@@ -14,9 +14,7 @@ public sealed record HouseRecord(
 /// </summary>
 public sealed class HouseCollector
 {
-    private readonly Dictionary<uint, (string Country, string Faction)> _houseTypeCache = [];
-
-    public void ClearCache() => _houseTypeCache.Clear();
+    public void ClearCache() { }
 
     public IReadOnlyList<HouseRecord> Collect(
         IMemoryReader reader,
@@ -191,16 +189,19 @@ public sealed class HouseCollector
         return reader.TryReadInt32(hp + YrOffsets.HouseSpawnPos, out int rawSpawn) ? rawSpawn : -1;
     }
 
-    private (string Country, string Faction) ReadHouseType(IMemoryReader reader, uint typePtr)
+    /// <summary>
+    /// 直读 HouseTypeClass 的 ID(+0x24) 与 ParentCountry(+0x98)，不缓存指针映射（避免加载期 frame=0 污染整局）；
+    /// 对齐 v1 口径：优先以 ParentCountry 作为国家标识 Country，ID 作为 Faction，二者空缺时互为兜底。
+    /// </summary>
+    private static (string Country, string Faction) ReadHouseType(IMemoryReader reader, uint typePtr)
     {
-        if (!MemoryReaderExtensions.IsPointerRange(typePtr, (uint)YrOffsets.HouseTypeParentCountry + 24))
+        if (!MemoryReaderExtensions.IsPointerRange(typePtr, (uint)YrOffsets.HouseTypeParentCountry + 25))
             return ("", "");
-        if (_houseTypeCache.TryGetValue(typePtr, out var cached)) return cached;
-        string country = reader.ReadAsciiString(typePtr + YrOffsets.HouseTypeId, 24);
-        string parent = reader.ReadAsciiString(typePtr + YrOffsets.HouseTypeParentCountry, 24);
-        var val = (country, string.IsNullOrEmpty(parent) ? country : parent);
-        if (!string.IsNullOrEmpty(country)) _houseTypeCache[typePtr] = val;
-        return val;
+        string typeId = reader.ReadAsciiString(typePtr + YrOffsets.HouseTypeId, 24);
+        string parent = reader.ReadAsciiString(typePtr + YrOffsets.HouseTypeParentCountry, 25);
+        string country = string.IsNullOrEmpty(parent) ? typeId : parent;
+        string faction = string.IsNullOrEmpty(typeId) ? parent : typeId;
+        return (country, faction);
     }
 
     private static void ReadFactorySlot(IMemoryReader reader, uint addr, string key, Dictionary<string, uint> dest)
