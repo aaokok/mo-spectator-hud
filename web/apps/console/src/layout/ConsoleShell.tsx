@@ -56,7 +56,7 @@ export const ConsoleShell: React.FC<ConsoleShellProps> = ({
   children
 }) => {
   const isMock = status?.feed_mode === 'mock';
-  const versionLabel = status?.version ? `v${status.version.replace(/^v/i, '')}` : 'v1.0.0';
+  const versionLabel = status?.version ? `v${status.version.replace(/^v/i, '')}` : 'v1.0.1';
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-slate-100 text-slate-900 transition-colors duration-150 dark:bg-[#0b0f17] dark:text-slate-100">

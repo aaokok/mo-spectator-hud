@@ -1,5 +1,14 @@
 # 更新日志 (Changelog)
 
+## v1.0.1（两栖水陆态归并修复 & MO 3.3.6 单位资料归档）
+
+### 采集与显示修复
+- **两栖水陆转换态统一归并**：在 `UnitFilterRules.DefaultMorphToCanonical` 补充全部 10 组 Ares `Convert.Water` / `Convert.Land` 水陆转换映射（`BOREKW→BOREK`、`ARMAW→ARMA`、`GHTNKW→GHTNK`、`ROBOW→ROBO`、`REAPL→REAP`、`UMINW→UMIN`、`MARAW→MARA`、`COYOW→COYO`、`MSAW→MSA`、`ARCHW→ARCH`），彻底消除两栖载具下水/上岸时的拆格抖动、无图降级文字块、`ROBOW`/`REAPL` 跨类筛选失效与置顶/隐藏失配问题。
+- **离线单测覆盖**：补充 `UnitFilterRulesTests` 全量两栖归并校验与 `MemoryCollectorsTests` 陆/水双态同桶聚合（数量、血量与最高老兵星级）验证。
+
+### 文档与资料
+- **内置《心灵终结 3.3.6》全量 ID 对照表**：新增 [docs/04-MO336单位与支援技能ID对照表.md](docs/04-MO336单位与支援技能ID对照表.md) 及 `docs/data/`（1,721 个单位/建筑 + 135 个支援技能的中英文名称、护甲与 HUD 图标覆盖标记 JSON/CSV）。
+
 ## v1.0.0（全新 .NET 8 + React 19 架构正式版）
 
 ### 架构与实时链路重构

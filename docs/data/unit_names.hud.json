@@ -1,0 +1,5149 @@
+{
+  "meta": {
+    "source": "https://moapyr.fandom.com/zh/wiki/用户博客:AugustKun968/心灵终结单位注册码\\单位ID\\单位代码大全",
+    "game_version": "Mental Omega 3.3.6",
+    "scope": "mo-spectator-hud icons_manifest (776 units) + super_catalog (96 supers)",
+    "unit_count": 776,
+    "super_count": 96
+  },
+  "units": {
+    "ABRM": {
+      "cn": "艾布拉姆斯坦克",
+      "en": "Abrams Tank",
+      "armor": "heavy",
+      "hasIcon": true
+    },
+    "ADOG": {
+      "cn": "盟军军犬",
+      "en": "Allied Attack Dog",
+      "armor": "animal",
+      "hasIcon": true
+    },
+    "AEGIS": {
+      "cn": "神盾巡洋舰",
+      "en": "Aegis Cruiser",
+      "armor": "s_medium",
+      "hasIcon": true
+    },
+    "AERO": {
+      "cn": "天火防空坦克",
+      "en": "Aeroblaze",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "AERO2": {
+      "cn": "天火防空坦克（狙击模式）",
+      "en": "Aeroblaze (Long)",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "AHMV": {
+      "cn": "武装悍马车",
+      "en": "Airborne Humvee",
+      "armor": "light",
+      "hasIcon": true
+    },
+    "AHVYBOT": {
+      "cn": "未来坦克X-0",
+      "en": "Future Tank X-0",
+      "armor": "r_heavy",
+      "hasIcon": true
+    },
+    "AHVYBOT2": {
+      "cn": "未来坦克阿尔法",
+      "en": "Future Tank Alpha",
+      "armor": "r_heavy",
+      "hasIcon": true
+    },
+    "AHVYBOT2B": {
+      "cn": "未来坦克阿尔法（粒子撞击炮态）",
+      "en": "F-Tank Alpha (Cannon)",
+      "armor": "r_heavy",
+      "hasIcon": true
+    },
+    "AICLEG": {
+      "cn": "超时空军团兵（AI）",
+      "en": "Chrono Legionnaire (AI)",
+      "armor": "chro",
+      "hasIcon": true
+    },
+    "AIHOWI": {
+      "cn": "西风火炮（AI）",
+      "en": "Zephyr Artillery (AI)",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "AIMORA": {
+      "cn": "莫拉莱斯（AI）",
+      "en": "Morales (AI)",
+      "armor": "moral",
+      "hasIcon": true
+    },
+    "AITHOR": {
+      "cn": "雷神炮艇（AI）",
+      "en": "Thor Gunship (AI)",
+      "armor": "f_thor",
+      "hasIcon": true
+    },
+    "AKULA": {
+      "cn": "阿库拉导弹潜艇",
+      "en": "Akula Missile Sub",
+      "armor": "s_capital",
+      "hasIcon": true
+    },
+    "ALL": {
+      "cn": "鳄鱼",
+      "en": "Animal Alligator",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "AMBL": {
+      "cn": "救护车B",
+      "en": "Ambulance B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "AMBU": {
+      "cn": "救护车A",
+      "en": "Ambulance A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "AMC": {
+      "cn": "执政官装甲步兵车",
+      "en": "Archon AMC",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "AMCV": {
+      "cn": "盟军机动建设车",
+      "en": "Allied Construction Vehicle",
+      "armor": "mcv",
+      "hasIcon": true
+    },
+    "AMEDIC": {
+      "cn": "军医",
+      "en": "Field Medic",
+      "armor": "medic",
+      "hasIcon": true
+    },
+    "AMWB": {
+      "cn": "科技卡车B",
+      "en": "Tech Truck B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "AMWC": {
+      "cn": "科技卡车A",
+      "en": "Tech Truck A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "AMWD": {
+      "cn": "科技卡车C",
+      "en": "Tech Truck C",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "APOC": {
+      "cn": "灾厄坦克",
+      "en": "Catastrophe Tank",
+      "armor": "heavy",
+      "hasIcon": true
+    },
+    "ARCH": {
+      "cn": "恐龟加农炮",
+      "en": "Archelon",
+      "armor": "arch",
+      "hasIcon": true
+    },
+    "ARCH2": {
+      "cn": "恐龟加农炮（不主动攻击态）",
+      "en": "Archelon (No Attack)",
+      "armor": "arch",
+      "hasIcon": true
+    },
+    "ARCHW": {
+      "cn": "恐龟加农炮（水上）",
+      "en": "Archelon (Water)",
+      "armor": "heavy",
+      "hasIcon": true
+    },
+    "ARGT": {
+      "cn": "阿根廷出租车",
+      "en": "Taxi Argentinian",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "ARMA": {
+      "cn": "犰狳重型载具",
+      "en": "Armadillo",
+      "armor": "heavy",
+      "hasIcon": true
+    },
+    "ARMAW": {
+      "cn": "犰狳重型载具（水上）",
+      "en": "Armadillo (Water)",
+      "armor": "heavy",
+      "hasIcon": false
+    },
+    "ARMR": {
+      "cn": "友川纪夫",
+      "en": "Norio",
+      "armor": "f_hero",
+      "hasIcon": true
+    },
+    "ARND": {
+      "cn": "法兰克福特",
+      "en": "Arnie Frankfurter",
+      "armor": "c_hero2",
+      "hasIcon": false
+    },
+    "ARSO": {
+      "cn": "纵火狂",
+      "en": "Arsonist",
+      "armor": "arso",
+      "hasIcon": true
+    },
+    "ARTY": {
+      "cn": "远程火炮",
+      "en": "Old Artillery",
+      "armor": "medium",
+      "hasIcon": false
+    },
+    "ASSN": {
+      "cn": "拉恩",
+      "en": "Rahn",
+      "armor": "rahn",
+      "hasIcon": true
+    },
+    "ASW": {
+      "cn": "鱼鹰无人机",
+      "en": "Horizon Osprey",
+      "armor": "f_spawn",
+      "hasIcon": false
+    },
+    "ATESLA": {
+      "cn": "光棱塔",
+      "en": "Prism Tower",
+      "armor": "defense",
+      "hasIcon": true
+    },
+    "B52": {
+      "cn": "同温层堡垒轰炸机",
+      "en": "Stratofortress",
+      "armor": "f_spawn",
+      "hasIcon": true
+    },
+    "BANE": {
+      "cn": "巨人克星",
+      "en": "Giantsbane",
+      "armor": "n_bane",
+      "hasIcon": true
+    },
+    "BANE_N": {
+      "cn": "天神克星",
+      "en": "Godsbane",
+      "armor": "n_plate",
+      "hasIcon": true
+    },
+    "BASIL": {
+      "cn": "毒蜥空中战舰",
+      "en": "Basilisk",
+      "armor": "f_medium",
+      "hasIcon": true
+    },
+    "BASS": {
+      "cn": "雅典娜炮",
+      "en": "Athena Cannon",
+      "armor": "athena",
+      "hasIcon": true
+    },
+    "BASS2": {
+      "cn": "雅典娜炮（不主动攻击态）",
+      "en": "Athena Cannon (No Attack)",
+      "armor": "athena",
+      "hasIcon": true
+    },
+    "BCAB": {
+      "cn": "汽车K",
+      "en": "Automobile K",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "BEAG": {
+      "cn": "黑鹰战机",
+      "en": "Black Eagle",
+      "armor": "f_jet",
+      "hasIcon": true
+    },
+    "BEET2": {
+      "cn": "汽车T",
+      "en": "Automobile T",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "BEETL": {
+      "cn": "汽车E",
+      "en": "Automobile E",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "BEETLE": {
+      "cn": "巨型甲虫",
+      "en": "Animal Giant Beetle",
+      "armor": "animal_b",
+      "hasIcon": false
+    },
+    "BFRT": {
+      "cn": "玄武战斗要塞",
+      "en": "Battle Tortoise",
+      "armor": "bfrt",
+      "hasIcon": true
+    },
+    "BGGY": {
+      "cn": "自爆吉普车",
+      "en": "Bomb Buggy",
+      "armor": "bggy",
+      "hasIcon": true
+    },
+    "BIKE": {
+      "cn": "伊文摩托兵",
+      "en": "Ivan Biker",
+      "armor": "mort",
+      "hasIcon": false
+    },
+    "BISON": {
+      "cn": "野牛",
+      "en": "Animal Bison",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "BJEEP": {
+      "cn": "吉普车C",
+      "en": "Jeep C",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "BLACKGEN": {
+      "cn": "天蝎组织将军",
+      "en": "General Cell",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "BLDZ": {
+      "cn": "推土机A",
+      "en": "Bulldozer A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "BLIGHT": {
+      "cn": "恶灵战机（恶灵攻击机）",
+      "en": "Dybbuk-Attacker",
+      "armor": "f_jet",
+      "hasIcon": true
+    },
+    "BLOWER": {
+      "cn": "铲雪机",
+      "en": "Snow Blower",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "BLUBUS": {
+      "cn": "白色公交车",
+      "en": "Bus White",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "BLZZ": {
+      "cn": "暴风雪坦克",
+      "en": "Blizzard Tank",
+      "armor": "blzz",
+      "hasIcon": true
+    },
+    "BOAT": {
+      "cn": "船A",
+      "en": "Boat A",
+      "armor": "ship",
+      "hasIcon": false
+    },
+    "BOATB": {
+      "cn": "船B",
+      "en": "Boat B",
+      "armor": "ship",
+      "hasIcon": false
+    },
+    "BOATC": {
+      "cn": "船C",
+      "en": "Boat C",
+      "armor": "ship",
+      "hasIcon": false
+    },
+    "BOBC": {
+      "cn": "山猫挖掘机",
+      "en": "Bobcat",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "BOID": {
+      "cn": "机械造物",
+      "en": "Boidmachine",
+      "armor": "boid",
+      "hasIcon": true
+    },
+    "BOIDF": {
+      "cn": "任务标记（生成器）",
+      "en": "Mission Marker (Spawner)",
+      "armor": "target",
+      "hasIcon": false
+    },
+    "BOREK": {
+      "cn": "破坏神载具",
+      "en": "Borillo",
+      "armor": "heavy",
+      "hasIcon": true
+    },
+    "BOREKW": {
+      "cn": "破坏神载具（水上）",
+      "en": "Borillo (Water)",
+      "armor": "heavy",
+      "hasIcon": false
+    },
+    "BPLN": {
+      "cn": "米格X",
+      "en": "X-Mig",
+      "armor": "f_spawn",
+      "hasIcon": true
+    },
+    "BPLNE": {
+      "cn": "米格X（精英级）",
+      "en": "X-Mig (Elite)",
+      "armor": "f_spawn",
+      "hasIcon": true
+    },
+    "BRUTE": {
+      "cn": "狂兽人",
+      "en": "Brute",
+      "armor": "brute",
+      "hasIcon": true
+    },
+    "BSUB": {
+      "cn": "瘟神弹道潜艇",
+      "en": "Resheph Ballistic Sub",
+      "armor": "s_capital",
+      "hasIcon": true
+    },
+    "BTRUCK": {
+      "cn": "箱式卡车",
+      "en": "Box Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "BUICK": {
+      "cn": "汽车U",
+      "en": "Automobile U",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "BURA": {
+      "cn": "布拉提诺火箭车",
+      "en": "Buratino",
+      "armor": "light",
+      "hasIcon": true
+    },
+    "BURA2": {
+      "cn": "布拉提诺火箭车（散射态）",
+      "en": "Buratino (Spread)",
+      "armor": "light",
+      "hasIcon": true
+    },
+    "BUS": {
+      "cn": "校车",
+      "en": "School Bus",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "BUZZ": {
+      "cn": "秃鹰攻击机",
+      "en": "Buzzard",
+      "armor": "f_medium",
+      "hasIcon": true
+    },
+    "CABARB": {
+      "cn": "铁丝网",
+      "en": "Generic Barbed Wire",
+      "armor": "wood",
+      "hasIcon": false
+    },
+    "CABRFC": {
+      "cn": "砖瓦围墙",
+      "en": "Generic Brick Fence",
+      "armor": "wood",
+      "hasIcon": false
+    },
+    "CACRSS1": {
+      "cn": "自定义道具A",
+      "en": "Custom Prop A",
+      "armor": "special",
+      "hasIcon": false
+    },
+    "CACRSS2": {
+      "cn": "自定义道具B",
+      "en": "Custom Prop B",
+      "armor": "special",
+      "hasIcon": false
+    },
+    "CACRSS3": {
+      "cn": "自定义道具C",
+      "en": "Custom Prop C",
+      "armor": "special",
+      "hasIcon": false
+    },
+    "CACRSS4": {
+      "cn": "自定义道具D",
+      "en": "Custom Prop D",
+      "armor": "special",
+      "hasIcon": false
+    },
+    "CACRSSX": {
+      "cn": "自定义道具X",
+      "en": "Custom Prop X",
+      "armor": "special",
+      "hasIcon": false
+    },
+    "CACRSSY": {
+      "cn": "自定义道具Y",
+      "en": "Custom Prop Y",
+      "armor": "special",
+      "hasIcon": false
+    },
+    "CAD": {
+      "cn": "汽车P",
+      "en": "Automobile P",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "CAFNCB": {
+      "cn": "黑色栅栏",
+      "en": "Generic Black Fence",
+      "armor": "wood",
+      "hasIcon": false
+    },
+    "CAFNCP": {
+      "cn": "监狱栅栏",
+      "en": "Generic Prison Fence",
+      "armor": "wood",
+      "hasIcon": false
+    },
+    "CAFNCW": {
+      "cn": "白色栅栏",
+      "en": "Generic White Fence",
+      "armor": "wood",
+      "hasIcon": false
+    },
+    "CAKRMW": {
+      "cn": "克里姆林宫围墙",
+      "en": "Kremlin Walls",
+      "armor": "wall",
+      "hasIcon": false
+    },
+    "CAMISL": {
+      "cn": "科技导弹发射井",
+      "en": "Tech Missile Bunker",
+      "armor": "concrete_b",
+      "hasIcon": false
+    },
+    "CAML": {
+      "cn": "骆驼",
+      "en": "Animal Camel",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "CANMIN": {
+      "cn": "水雷",
+      "en": "Naval Mine",
+      "armor": "trap",
+      "hasIcon": true
+    },
+    "CAOPIP": {
+      "cn": "油管",
+      "en": "Generic Oil Pipe",
+      "armor": "wall",
+      "hasIcon": false
+    },
+    "CAOS": {
+      "cn": "基因突击车",
+      "en": "Genequad",
+      "armor": "r_light",
+      "hasIcon": false
+    },
+    "CAR": {
+      "cn": "汽车A",
+      "en": "Automobile A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "CAREFN": {
+      "cn": "科技矿石精炼厂",
+      "en": "Tech Refinery",
+      "armor": "refinery",
+      "hasIcon": false
+    },
+    "CARGOPLANE": {
+      "cn": "运输机B",
+      "en": "Cargo Plane B",
+      "armor": "f_medium",
+      "hasIcon": false
+    },
+    "CARN": {
+      "cn": "汽车N",
+      "en": "Automobile N",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "CARO": {
+      "cn": "汽车O",
+      "en": "Automobile O",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "CARRIER": {
+      "cn": "企业航空母舰",
+      "en": "Enterprise Aircraft Carrier",
+      "armor": "s_capital",
+      "hasIcon": true
+    },
+    "CARV": {
+      "cn": "卡维利将军",
+      "en": "General Carville",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CASHROUD": {
+      "cn": "地图遮盖产生器",
+      "en": "Map Shroud Generator",
+      "armor": "special",
+      "hasIcon": false
+    },
+    "CASWLL": {
+      "cn": "石头围墙",
+      "en": "Generic Stone Wall",
+      "armor": "wall",
+      "hasIcon": false
+    },
+    "CAWALL": {
+      "cn": "混凝土墙",
+      "en": "Generic Concrete Wall",
+      "armor": "wall",
+      "hasIcon": false
+    },
+    "CBLC": {
+      "cn": "缆车",
+      "en": "Cable Car",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "CBRIS": {
+      "cn": "太空特种兵",
+      "en": "Space Commando",
+      "armor": "c_hero",
+      "hasIcon": false
+    },
+    "CDOG": {
+      "cn": "狗",
+      "en": "Animal Dog",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "CDUMMY": {
+      "cn": "工具箱投放（生成器）",
+      "en": "Crate Drop (Spawner)",
+      "armor": "target",
+      "hasIcon": false
+    },
+    "CHITZ": {
+      "cn": "契特卡伊",
+      "en": "Chitzkoi",
+      "armor": "c_hero2",
+      "hasIcon": true
+    },
+    "CHRP": {
+      "cn": "超时空监狱",
+      "en": "Chrono Prison",
+      "armor": "prison",
+      "hasIcon": true
+    },
+    "CHRTNK": {
+      "cn": "冥卫坦克",
+      "en": "Charon Tank",
+      "armor": "charon",
+      "hasIcon": true
+    },
+    "CHRTNK2": {
+      "cn": "冥卫坦克（不主动攻击态）",
+      "en": "Charon Tank (No Attack)",
+      "armor": "charon",
+      "hasIcon": true
+    },
+    "CIV1": {
+      "cn": "黄衣女子",
+      "en": "Civilian Fem Yellow",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIV2": {
+      "cn": "白衣男子A",
+      "en": "Civilian Male White A",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIV3": {
+      "cn": "棕衣男子",
+      "en": "Civilian Male Brown",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIV4": {
+      "cn": "得克萨斯人A",
+      "en": "Civilian Texan A",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVA": {
+      "cn": "得克萨斯人B",
+      "en": "Civilian Texan B",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVB": {
+      "cn": "得克萨斯人C",
+      "en": "Civilian Texan C",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVBBP": {
+      "cn": "棒球运动员B",
+      "en": "Civilian Baseball Player B",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVBBR": {
+      "cn": "棒球运动员A",
+      "en": "Civilian Baseball Player A",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVBF": {
+      "cn": "沙滩女子A",
+      "en": "Civilian Beach Female A",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVBFM": {
+      "cn": "沙滩胖男",
+      "en": "Civilian Beach Fat Male",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVBTM": {
+      "cn": "沙滩瘦男",
+      "en": "Civilian Beach Thin Male",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVC": {
+      "cn": "得克萨斯人D",
+      "en": "Civilian Texan D",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVP": {
+      "cn": "运输机",
+      "en": "Transport Plane",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "CIVSF": {
+      "cn": "雪地女子A",
+      "en": "Civilian Snow Female A",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVSFM": {
+      "cn": "雪地胖男A",
+      "en": "Civilian Snow Fat Male A",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVSTM": {
+      "cn": "雪地瘦男",
+      "en": "Civilian Snow Thin Male",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVX1": {
+      "cn": "白衣女子",
+      "en": "Civilian Fem White",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVX2": {
+      "cn": "白衣男子B",
+      "en": "Civilian Male White B",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVX3": {
+      "cn": "绿衣男子",
+      "en": "Civilian Male Green",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVX4": {
+      "cn": "沙滩女子B",
+      "en": "Civilian Beach Female B",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVX5": {
+      "cn": "雪地女子B",
+      "en": "Civilian Snow Female B",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVX6": {
+      "cn": "雪地女子C",
+      "en": "Civilian Snow Female C",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CIVX7": {
+      "cn": "雪地胖男B",
+      "en": "Civilian Snow Fat Male B",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CLAIR": {
+      "cn": "千里眼机器人",
+      "en": "Clairvoyant",
+      "armor": "n_clair",
+      "hasIcon": true
+    },
+    "CLAIRAI": {
+      "cn": "千里眼机器人（AI）",
+      "en": "Clairvoyant (AI)",
+      "armor": "n_clair",
+      "hasIcon": true
+    },
+    "CLEG": {
+      "cn": "超时空军团兵",
+      "en": "Chrono Legionnaire",
+      "armor": "chro",
+      "hasIcon": true
+    },
+    "CLNT": {
+      "cn": "克林特·西木",
+      "en": "Flint Westwood",
+      "armor": "tany",
+      "hasIcon": false
+    },
+    "CMIN": {
+      "cn": "超时空采矿车",
+      "en": "Chrono Miner",
+      "armor": "cmin",
+      "hasIcon": true
+    },
+    "CMISL": {
+      "cn": "阿库拉导弹",
+      "en": "Akula Missile",
+      "armor": "special_2",
+      "hasIcon": false
+    },
+    "CMON": {
+      "cn": "超时空采矿车（倒矿态）",
+      "en": "Chrono Miner (No Back)",
+      "armor": "cmin",
+      "hasIcon": false
+    },
+    "CNTR": {
+      "cn": "百夫长攻城机甲",
+      "en": "Centurion Siege Crawler",
+      "armor": "cntr",
+      "hasIcon": true
+    },
+    "COMA": {
+      "cn": "战鹰直升机",
+      "en": "Warhawk",
+      "armor": "f_medium",
+      "hasIcon": true
+    },
+    "COMBA": {
+      "cn": "联合收割机A",
+      "en": "Combine A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "COMBB": {
+      "cn": "联合收割机B",
+      "en": "Combine B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "COMBC": {
+      "cn": "联合收割机C",
+      "en": "Combine C",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "CONA": {
+      "cn": "挖掘机",
+      "en": "Excavator",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "COND": {
+      "cn": "苍鹰攻击机",
+      "en": "Condor",
+      "armor": "f_medium",
+      "hasIcon": true
+    },
+    "CONF": {
+      "cn": "激怒者支援车",
+      "en": "Irritator",
+      "armor": "conf",
+      "hasIcon": true
+    },
+    "CONFD": {
+      "cn": "激怒者支援车（部署态）",
+      "en": "Deployed Irritator",
+      "armor": "conf",
+      "hasIcon": true
+    },
+    "CONTP": {
+      "cn": "平台单位",
+      "en": "Platform Unit",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "CONTR": {
+      "cn": "建造卡车",
+      "en": "Construction Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "CONVEH": {
+      "cn": "建设车",
+      "en": "Construction Vehicle",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "COON": {
+      "cn": "浣熊悬浮干扰车",
+      "en": "Hovracoon",
+      "armor": "spin_racc",
+      "hasIcon": true
+    },
+    "COP": {
+      "cn": "警车",
+      "en": "Police Car",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "COPCAR": {
+      "cn": "警车（囚车）",
+      "en": "Police Van",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "COVE": {
+      "cn": "长枪战士",
+      "en": "Lancer",
+      "armor": "n_cove",
+      "hasIcon": true
+    },
+    "COW": {
+      "cn": "奶牛",
+      "en": "Animal Cow",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "COYO": {
+      "cn": "氧化者防空支援车",
+      "en": "Oxidizer",
+      "armor": "oxid",
+      "hasIcon": true
+    },
+    "COYOW": {
+      "cn": "氧化者防空支援车（水上）",
+      "en": "Oxidizer (Water)",
+      "armor": "oxid",
+      "hasIcon": true
+    },
+    "CREAM": {
+      "cn": "冰淇淋车",
+      "en": "Ice Cream Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "CRUISE": {
+      "cn": "游轮",
+      "en": "Cruise Ship",
+      "armor": "ship",
+      "hasIcon": false
+    },
+    "CRYO": {
+      "cn": "冷冻直升机",
+      "en": "Cryocopter",
+      "armor": "f_cryoc",
+      "hasIcon": true
+    },
+    "CRYOAI": {
+      "cn": "冷冻直升机（AI）",
+      "en": "Cryocopter (AI)",
+      "armor": "f_cryoc",
+      "hasIcon": true
+    },
+    "CTECH": {
+      "cn": "技师",
+      "en": "Technician",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CTECHM": {
+      "cn": "M.A.D.M.A.N.技师",
+      "en": "M.A.D. Technician",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "CTNK": {
+      "cn": "麒麟强袭坦克",
+      "en": "Qilin Assault Tank",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "CTRUCK": {
+      "cn": "运输卡车",
+      "en": "Cargo Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "CYBO": {
+      "cn": "半机械人先驱",
+      "en": "Cyborg Vanguard",
+      "armor": "cyborg",
+      "hasIcon": true
+    },
+    "CYCL": {
+      "cn": "独眼装甲巨人",
+      "en": "Cyclops Walker",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "CYCL_1": {
+      "cn": "独眼装甲巨人近战插件",
+      "en": "Addon - Cyclops Close Combat",
+      "armor": "addon",
+      "hasIcon": false
+    },
+    "CYCOM": {
+      "cn": "半机械特种兵",
+      "en": "Cyborg Commando",
+      "armor": "c_hero2",
+      "hasIcon": true
+    },
+    "DBAT": {
+      "cn": "恶灵攻击机（恶灵空袭机）",
+      "en": "Dybbuk-Striker",
+      "armor": "f_spawn",
+      "hasIcon": false
+    },
+    "DBOAT": {
+      "cn": "烈蚊自爆快艇",
+      "en": "Mosquito Demoboat",
+      "armor": "s_scorch",
+      "hasIcon": true
+    },
+    "DDBX": {
+      "cn": "双层巴士",
+      "en": "Double Decker Bus",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "DEER": {
+      "cn": "麋鹿",
+      "en": "Animal Deer",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "DESO": {
+      "cn": "辐射工兵",
+      "en": "Desolator",
+      "armor": "deso",
+      "hasIcon": true
+    },
+    "DESOR": {
+      "cn": "辐射根除者",
+      "en": "Eradicator",
+      "armor": "erad",
+      "hasIcon": true
+    },
+    "DEST": {
+      "cn": "地平线驱逐舰",
+      "en": "Horizon Destroyer",
+      "armor": "s_heavy",
+      "hasIcon": true
+    },
+    "DEVI": {
+      "cn": "迷幻猎手",
+      "en": "Deviatress",
+      "armor": "n_devi",
+      "hasIcon": false
+    },
+    "DEVO": {
+      "cn": "巨像",
+      "en": "Colossus",
+      "armor": "heavy",
+      "hasIcon": true
+    },
+    "DEVOD": {
+      "cn": "巨像（防空态）",
+      "en": "Colossus (Anti-Air)",
+      "armor": "heavy",
+      "hasIcon": true
+    },
+    "DHANDL": {
+      "cn": "左埃列什基伽勒之手（左死神之手）",
+      "en": "Hand of Ereshkigal Left",
+      "armor": "f_heroic",
+      "hasIcon": false
+    },
+    "DHANDR": {
+      "cn": "右埃列什基伽勒之手（右死神之手）",
+      "en": "Hand of Ereshkigal Right",
+      "armor": "f_heroic",
+      "hasIcon": false
+    },
+    "DIGG": {
+      "cn": "小型挖掘机",
+      "en": "Mini Digger",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "DISK": {
+      "cn": "入侵飞碟",
+      "en": "Invader",
+      "armor": "f_light",
+      "hasIcon": true
+    },
+    "DIVER": {
+      "cn": "爆裂蜂",
+      "en": "Diverbee",
+      "armor": "f_diver",
+      "hasIcon": true
+    },
+    "DLPH": {
+      "cn": "海豚",
+      "en": "Dolphin",
+      "armor": "s_seamon",
+      "hasIcon": true
+    },
+    "DMCV": {
+      "cn": "虚拟基地单位",
+      "en": "Dummy Base Unit",
+      "armor": "special",
+      "hasIcon": false
+    },
+    "DMISL": {
+      "cn": "无畏导弹",
+      "en": "Dreadnought Missile",
+      "armor": "special_2",
+      "hasIcon": false
+    },
+    "DNOA": {
+      "cn": "暴龙",
+      "en": "Animal T-Rex",
+      "armor": "animal_b",
+      "hasIcon": false
+    },
+    "DNOB": {
+      "cn": "雷龙",
+      "en": "Animal Brontosaurus",
+      "armor": "animal_b",
+      "hasIcon": false
+    },
+    "DOG": {
+      "cn": "苏联军犬",
+      "en": "Soviet Attack Dog",
+      "armor": "animal",
+      "hasIcon": true
+    },
+    "DOLY": {
+      "cn": "摄影车",
+      "en": "Camera Dolly",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "DOZER": {
+      "cn": "推土机",
+      "en": "Dozer",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "DRACO": {
+      "cn": "飞蜥弹射坦克",
+      "en": "Draco Light Tank",
+      "armor": "spin_medium",
+      "hasIcon": true
+    },
+    "DRACOD": {
+      "cn": "飞蜥炮台无人机",
+      "en": "Draco Autoturret",
+      "armor": "f_draco",
+      "hasIcon": false
+    },
+    "DRED": {
+      "cn": "库兹涅佐夫无畏舰",
+      "en": "Kuznetsov Dreadnought",
+      "armor": "s_capital",
+      "hasIcon": true
+    },
+    "DRIL": {
+      "cn": "钻地运输车",
+      "en": "Driller APC",
+      "armor": "dril",
+      "hasIcon": true
+    },
+    "DRLLTRCK": {
+      "cn": "钻井车",
+      "en": "Drill Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "DRON": {
+      "cn": "恐怖机器人",
+      "en": "Terror Drone",
+      "armor": "tdrn",
+      "hasIcon": true
+    },
+    "DRON2": {
+      "cn": "恐怖机器人（不主动攻击态）",
+      "en": "Terror Drone (No Attack)",
+      "armor": "tdrn",
+      "hasIcon": true
+    },
+    "DTRK": {
+      "cn": "翻斗车",
+      "en": "Dump Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "DTRUCK": {
+      "cn": "自爆卡车",
+      "en": "Demolition Truck",
+      "armor": "bggy",
+      "hasIcon": true
+    },
+    "DUNE": {
+      "cn": "沙丘骑兵",
+      "en": "Dunerider",
+      "armor": "dune",
+      "hasIcon": true
+    },
+    "DUPL": {
+      "cn": "增殖机器人",
+      "en": "Duplicant",
+      "armor": "n_dupl",
+      "hasIcon": false
+    },
+    "DUST": {
+      "cn": "尘旋风支援机",
+      "en": "Dustdevil",
+      "armor": "f_jet",
+      "hasIcon": true
+    },
+    "DYBTR": {
+      "cn": "恶灵运输机",
+      "en": "Dybbuk-Transport",
+      "armor": "f_hskr",
+      "hasIcon": false
+    },
+    "D_CLAIR": {
+      "cn": "千里眼机器人诱饵",
+      "en": "Decoy Clairvoyant",
+      "armor": "h_clair",
+      "hasIcon": true
+    },
+    "D_COVE": {
+      "cn": "长枪战士诱饵",
+      "en": "Decoy Lancer",
+      "armor": "h_cove",
+      "hasIcon": true
+    },
+    "D_KNIGHT": {
+      "cn": "铁骑兵诱饵",
+      "en": "Decoy Knightframe",
+      "armor": "h_knight",
+      "hasIcon": true
+    },
+    "D_QUETZ": {
+      "cn": "风神翼龙诱饵",
+      "en": "Decoy Quetzal",
+      "armor": "f_quetz",
+      "hasIcon": true
+    },
+    "D_SEEKERD": {
+      "cn": "风神无人机诱饵",
+      "en": "Decoy Quetzal Eyes",
+      "armor": "f_spawn",
+      "hasIcon": false
+    },
+    "D_VIPER": {
+      "cn": "无齿翼龙突击机诱饵",
+      "en": "Decoy Pteranodon",
+      "armor": "f_viper",
+      "hasIcon": true
+    },
+    "E1": {
+      "cn": "盟军大兵",
+      "en": "G.I.",
+      "armor": "flak_t1",
+      "hasIcon": true
+    },
+    "E2": {
+      "cn": "动员兵",
+      "en": "Conscript",
+      "armor": "flak_t1",
+      "hasIcon": true
+    },
+    "EDRN": {
+      "cn": "蜻蜓无人机",
+      "en": "Dragonfly",
+      "armor": "f_edrn",
+      "hasIcon": true
+    },
+    "EINS": {
+      "cn": "爱因斯坦",
+      "en": "Albert Einstein",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "ELEPHANT": {
+      "cn": "大象",
+      "en": "Animal Elephant",
+      "armor": "animal_b",
+      "hasIcon": false
+    },
+    "EMC1": {
+      "cn": "应急车A",
+      "en": "Emergency Unit A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "EMC2": {
+      "cn": "应急车B",
+      "en": "Emergency Unit B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "EMPR": {
+      "cn": "女娲加农炮",
+      "en": "Nuwa Cannon",
+      "armor": "empr",
+      "hasIcon": true
+    },
+    "ENFO": {
+      "cn": "光棱攻城兵",
+      "en": "Siege Cadre",
+      "armor": "plate",
+      "hasIcon": true
+    },
+    "ENGINEER": {
+      "cn": "盟军工程师",
+      "en": "Allied Engineer",
+      "armor": "engi",
+      "hasIcon": true
+    },
+    "ESDR": {
+      "cn": "监视者无人机",
+      "en": "Beholder",
+      "armor": "r_light",
+      "hasIcon": false
+    },
+    "ETNK": {
+      "cn": "斗牛犬轻型坦克",
+      "en": "Bulldog Light Tank",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "ETNK2": {
+      "cn": "斗牛犬轻型坦克（目标锁定器态）",
+      "en": "Bulldog (Painter)",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "EUREKA": {
+      "cn": "优莱卡",
+      "en": "Eureka",
+      "armor": "eureka",
+      "hasIcon": true
+    },
+    "EUROC": {
+      "cn": "汽车I",
+      "en": "Automobile I",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "FAAREN": {
+      "cn": "巨齿鲨强化塔",
+      "en": "Megaarena Projector",
+      "armor": "mproj",
+      "hasIcon": false
+    },
+    "FAAVAL": {
+      "cn": "离子要塞炮",
+      "en": "Plasmerizer",
+      "armor": "bfg",
+      "hasIcon": true
+    },
+    "FABARR": {
+      "cn": "焚风兵营",
+      "en": "Foehn Barracks",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "FABARRB": {
+      "cn": "焚风兵营（AI）",
+      "en": "Foehn Barracks (AI)",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "FABARR_B": {
+      "cn": "轨道舱协议",
+      "en": "Knightfall Protocol",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "FABARR_D": {
+      "cn": "网络流协议",
+      "en": "Netrunner Protocol",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "FABLST": {
+      "cn": "爆裂熔炉",
+      "en": "Blast Furnace",
+      "armor": "super1",
+      "hasIcon": true
+    },
+    "FABOID": {
+      "cn": "机械造物（部署态）",
+      "en": "Deployed Boidmachine",
+      "armor": "boidf",
+      "hasIcon": true
+    },
+    "FABTRC": {
+      "cn": "爆裂战壕",
+      "en": "Blast Trench",
+      "armor": "trench",
+      "hasIcon": true
+    },
+    "FACLDP": {
+      "cn": "穿云尖塔",
+      "en": "Foehn Cloud Piercer",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "FACLDP_B": {
+      "cn": "穿云尖塔扩展模组",
+      "en": "Cloud Piercer Expansion",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "FACNST": {
+      "cn": "焚风建造场",
+      "en": "Foehn Construction Yard",
+      "armor": "concrete_b",
+      "hasIcon": true
+    },
+    "FACOAT": {
+      "cn": "纳米护甲生成器",
+      "en": "Nanocoat Regulator",
+      "armor": "ncoat",
+      "hasIcon": true
+    },
+    "FACOMP": {
+      "cn": "离子切割机",
+      "en": "Neutralizer",
+      "armor": "defense_b",
+      "hasIcon": true
+    },
+    "FACOMPAI": {
+      "cn": "离子切割机（AI）",
+      "en": "Foehn Neutralizer (AI)",
+      "armor": "defense_b",
+      "hasIcon": true
+    },
+    "FACONF": {
+      "cn": "迷幻网格",
+      "en": "Turmoil Grid Segment",
+      "armor": "grid",
+      "hasIcon": true
+    },
+    "FACONFS": {
+      "cn": "迷幻网格（生成器）",
+      "en": "Turmoil Grid (Spawner)",
+      "armor": "target",
+      "hasIcon": true
+    },
+    "FACYBR": {
+      "cn": "网络核心",
+      "en": "Foehn Cyberkernel",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "FACYBR_B": {
+      "cn": "网络核心扩展模组",
+      "en": "Cyberkernel Expansion",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "FADROP": {
+      "cn": "轨道舱信标",
+      "en": "Knightfall Beacon",
+      "armor": "kfall",
+      "hasIcon": false
+    },
+    "FAELEV": {
+      "cn": "暴风起源",
+      "en": "Tempest Architect",
+      "armor": "super2",
+      "hasIcon": true
+    },
+    "FAFILD": {
+      "cn": "静滞网格",
+      "en": "Stun Grid Segment",
+      "armor": "grid",
+      "hasIcon": true
+    },
+    "FAFILDS": {
+      "cn": "静滞网格（生成器）",
+      "en": "Stun Grid (Spawner)",
+      "armor": "target",
+      "hasIcon": true
+    },
+    "FAGUAR": {
+      "cn": "伯劳防空鸟巢",
+      "en": "Shrike Nest",
+      "armor": "armory_2",
+      "hasIcon": true
+    },
+    "FAHARB": {
+      "cn": "先锋导航塔",
+      "en": "Harbinger Tower",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "FAINHI": {
+      "cn": "信号抑制器",
+      "en": "Signal Inhibitor",
+      "armor": "armory",
+      "hasIcon": true
+    },
+    "FAINHIB": {
+      "cn": "信号抑制器（AI）",
+      "en": "Signal Inhibitor (AI)",
+      "armor": "armory",
+      "hasIcon": true
+    },
+    "FAJAMM": {
+      "cn": "信号干扰器（不使用）",
+      "en": "Signal Jammer (Do Not Use)",
+      "armor": "jammer",
+      "hasIcon": true
+    },
+    "FAMMIN": {
+      "cn": "M.A.D. 地雷",
+      "en": "M.A.D. Mine",
+      "armor": "madm",
+      "hasIcon": true
+    },
+    "FAMSA": {
+      "cn": "声波侦测仪（部署态）",
+      "en": "Deployed SODAR",
+      "armor": "sodar",
+      "hasIcon": true
+    },
+    "FAMSAW": {
+      "cn": "声波侦测仪（水上部署态）",
+      "en": "Deployed SODAR (Water)",
+      "armor": "sodar",
+      "hasIcon": true
+    },
+    "FANANO": {
+      "cn": "纳米纤维织机",
+      "en": "Foehn Nanofiber Loom",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "FANANO_B": {
+      "cn": "纳米纤维织机扩展模组",
+      "en": "Nanofiber Loom Expansion",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "FAORCI": {
+      "cn": "虎鲸波动干扰器（部署态）",
+      "en": "Deployed Orcinus",
+      "armor": "boidf",
+      "hasIcon": true
+    },
+    "FAPOST": {
+      "cn": "发电风带节点",
+      "en": "Windbelt Post",
+      "armor": "wblt",
+      "hasIcon": false
+    },
+    "FARAIL": {
+      "cn": "轨道炮塔",
+      "en": "Railgun Tower",
+      "armor": "defense",
+      "hasIcon": true
+    },
+    "FAREFN": {
+      "cn": "焚风矿石精炼厂",
+      "en": "Foehn Ore Refinery",
+      "armor": "refinery",
+      "hasIcon": true
+    },
+    "FAREPR": {
+      "cn": "资源再生室",
+      "en": "Reprocessor",
+      "armor": "concrete",
+      "hasIcon": true
+    },
+    "FARM": {
+      "cn": "拖拉机A",
+      "en": "Tractor A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "FASONI": {
+      "cn": "声波发射器",
+      "en": "Sonic Emitter",
+      "armor": "defense",
+      "hasIcon": true
+    },
+    "FASPIN": {
+      "cn": "加速旋塔",
+      "en": "Spinblade",
+      "armor": "spinb",
+      "hasIcon": true
+    },
+    "FASPINAI": {
+      "cn": "加速旋塔（AI）",
+      "en": "Spinblade (AI)",
+      "armor": "spinb",
+      "hasIcon": true
+    },
+    "FASPOT": {
+      "cn": "焚风哨塔",
+      "en": "Foehn Watch Tower",
+      "armor": "steel",
+      "hasIcon": false
+    },
+    "FASWPR": {
+      "cn": "扫荡者无人机（部署态）",
+      "en": "Deployed Sweeper",
+      "armor": "sweeper",
+      "hasIcon": false
+    },
+    "FATRAP": {
+      "cn": "发电风箱",
+      "en": "Windtrap",
+      "armor": "wpower",
+      "hasIcon": true
+    },
+    "FAWALL": {
+      "cn": "焚风防御壁垒",
+      "en": "Foehn Bastion Wall",
+      "armor": "wall",
+      "hasIcon": true
+    },
+    "FAWEAP": {
+      "cn": "焚风战争工厂",
+      "en": "Foehn War Factory",
+      "armor": "fact",
+      "hasIcon": true
+    },
+    "FAWEAPB": {
+      "cn": "焚风战争工厂（AI）",
+      "en": "Foehn War Factory (AI)",
+      "armor": "fact",
+      "hasIcon": true
+    },
+    "FAYARD": {
+      "cn": "焚风海军船坞",
+      "en": "Foehn Naval Shipyard",
+      "armor": "shipyard",
+      "hasIcon": true
+    },
+    "FAYARDAI": {
+      "cn": "焚风海军船坞（AI）",
+      "en": "Foehn Naval Shipyard (AI)",
+      "armor": "shipyard",
+      "hasIcon": true
+    },
+    "FBOAT": {
+      "cn": "渔船",
+      "en": "Fishing Boat",
+      "armor": "ship",
+      "hasIcon": false
+    },
+    "FDRON": {
+      "cn": "怒焰地雷无人机",
+      "en": "Fury Drone",
+      "armor": "tdrn",
+      "hasIcon": true
+    },
+    "FENGINEER": {
+      "cn": "焚风工程师",
+      "en": "Foehn Engineer",
+      "armor": "n_engi",
+      "hasIcon": true
+    },
+    "FIAT": {
+      "cn": "汽车W",
+      "en": "Automobile W",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "FITRK": {
+      "cn": "消防车C",
+      "en": "Fire Truck C",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "FLAKT": {
+      "cn": "防空步兵",
+      "en": "Flak Trooper",
+      "armor": "flak_t1",
+      "hasIcon": true
+    },
+    "FLAMER": {
+      "cn": "喷火工兵",
+      "en": "Pyro",
+      "armor": "fire",
+      "hasIcon": true
+    },
+    "FLATA": {
+      "cn": "飞毛腿导弹运输车A",
+      "en": "Scud Transport A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "FLATB": {
+      "cn": "飞毛腿导弹运输车B",
+      "en": "Scud Transport B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "FLATC": {
+      "cn": "飞毛腿导弹运输车C",
+      "en": "Scud Transport C",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "FLOAD": {
+      "cn": "前端装载机A",
+      "en": "Front Loader A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "FLOADB": {
+      "cn": "前端装载机B",
+      "en": "Front Loader B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "FMCV": {
+      "cn": "焚风机动建设车",
+      "en": "Foehn Construction Vehicle",
+      "armor": "mcv",
+      "hasIcon": true
+    },
+    "FORTRESS": {
+      "cn": "梭鱼轰炸机",
+      "en": "Barracuda",
+      "armor": "f_jet",
+      "hasIcon": true
+    },
+    "FOX": {
+      "cn": "狐步舞者战机",
+      "en": "Foxtrot",
+      "armor": "f_jet",
+      "hasIcon": true
+    },
+    "FTRK": {
+      "cn": "消防车A",
+      "en": "Fire Truck A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "FTRUCK": {
+      "cn": "消防车B",
+      "en": "Fire Truck B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "FTRUK": {
+      "cn": "消防车D",
+      "en": "Fire Truck D",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "FV": {
+      "cn": "斯特瑞克步兵战车",
+      "en": "Stryker IFV",
+      "armor": "light",
+      "hasIcon": true
+    },
+    "F_ERESB": {
+      "cn": "虚拟精英预备队（不使用）",
+      "en": "Fake Elite Reserves (Do Not Use)",
+      "armor": "killself",
+      "hasIcon": false
+    },
+    "F_KSNAK": {
+      "cn": "王蛇战机传送节点",
+      "en": "Kingsnake Warp",
+      "armor": "target",
+      "hasIcon": false
+    },
+    "GAAIRC": {
+      "cn": "盟军空军指挥部",
+      "en": "Allied Air Force Command Headquarters",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "GAAIRC_D": {
+      "cn": "空降控制站",
+      "en": "Allied Drop Control",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "GACLAB": {
+      "cn": "实验型传送平台",
+      "en": "Experimental Warpshop",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "GACNST": {
+      "cn": "盟军建造场",
+      "en": "Allied Construction Yard",
+      "armor": "concrete_b",
+      "hasIcon": true
+    },
+    "GACPIL": {
+      "cn": "迷彩机枪碉堡",
+      "en": "Camo Pillbox",
+      "armor": "camo",
+      "hasIcon": true
+    },
+    "GACRYO": {
+      "cn": "冷冻地雷",
+      "en": "Cryomine",
+      "armor": "madm",
+      "hasIcon": true
+    },
+    "GACRYOS": {
+      "cn": "冷冻地雷（生成器）",
+      "en": "Cryomines (Spawner)",
+      "armor": "target",
+      "hasIcon": true
+    },
+    "GACSPH": {
+      "cn": "超时空传送仪",
+      "en": "Chronosphere",
+      "armor": "super1b",
+      "hasIcon": true
+    },
+    "GADEPO": {
+      "cn": "军械库",
+      "en": "Arsenal Depot",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "GAFWLL": {
+      "cn": "护城墙",
+      "en": "Epsilon Citadel Wall",
+      "armor": "wall",
+      "hasIcon": true
+    },
+    "GAGAP": {
+      "cn": "黑幕产生器",
+      "en": "Gap Generator",
+      "armor": "armory",
+      "hasIcon": true
+    },
+    "GAGATE_A": {
+      "cn": "闸门A",
+      "en": "Gate Civilian A",
+      "armor": "wood",
+      "hasIcon": false
+    },
+    "GAGATE_A2": {
+      "cn": "闸门B",
+      "en": "Gate Civilian B",
+      "armor": "wood",
+      "hasIcon": false
+    },
+    "GAGATE_A3": {
+      "cn": "闸门C",
+      "en": "Gate Civilian C",
+      "armor": "wood",
+      "hasIcon": false
+    },
+    "GAGATE_A4": {
+      "cn": "闸门D",
+      "en": "Gate Civilian D",
+      "armor": "wood",
+      "hasIcon": false
+    },
+    "GAGATE_C": {
+      "cn": "盟军闸门（南北方向）",
+      "en": "Allied Gate NS",
+      "armor": "gate",
+      "hasIcon": true
+    },
+    "GAGATE_D": {
+      "cn": "盟军闸门（东西方向）",
+      "en": "Allied Gate EW",
+      "armor": "gate",
+      "hasIcon": true
+    },
+    "GAGUN": {
+      "cn": "定点炮台",
+      "en": "Gun Turret",
+      "armor": "defense",
+      "hasIcon": true
+    },
+    "GAHPAD": {
+      "cn": "扩展跑道",
+      "en": "Runway",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "GAHYBR": {
+      "cn": "混合塔",
+      "en": "Hybrid Tower",
+      "armor": "defense",
+      "hasIcon": false
+    },
+    "GAHYPE": {
+      "cn": "休伯利安防空炮",
+      "en": "Hyperion",
+      "armor": "hyper",
+      "hasIcon": true
+    },
+    "GAMERC": {
+      "cn": "墨丘利卫星系统终端",
+      "en": "Mercury Network Uplink",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "GAMGG": {
+      "cn": "机动黑幕产生器（部署态）",
+      "en": "Deployed Old Mobile Gap",
+      "armor": "sodar",
+      "hasIcon": false
+    },
+    "GAOREP": {
+      "cn": "矿石提纯器",
+      "en": "Ore Purifier",
+      "armor": "concrete_b",
+      "hasIcon": true
+    },
+    "GAPILE": {
+      "cn": "盟军兵营",
+      "en": "Allied Barracks",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "GAPILEB": {
+      "cn": "盟军兵营（AI）",
+      "en": "Allied Barracks (AI)",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "GAPILL": {
+      "cn": "机枪碉堡",
+      "en": "Pillbox",
+      "armor": "defense",
+      "hasIcon": true
+    },
+    "GAPOST": {
+      "cn": "传送节点",
+      "en": "Warpnode",
+      "armor": "armory_2",
+      "hasIcon": true
+    },
+    "GAPOWR": {
+      "cn": "发电厂",
+      "en": "Power Plant",
+      "armor": "power",
+      "hasIcon": true
+    },
+    "GAPOWRUP": {
+      "cn": "动力涡轮",
+      "en": "Power Turbine",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "GAREFN": {
+      "cn": "盟军矿石精炼厂",
+      "en": "Allied Ore Refinery",
+      "armor": "refinery",
+      "hasIcon": true
+    },
+    "GAROD": {
+      "cn": "引雷针",
+      "en": "Lightning Rod",
+      "armor": "lrod",
+      "hasIcon": true
+    },
+    "GASAND": {
+      "cn": "沙袋",
+      "en": "Generic Sandbags",
+      "armor": "wood",
+      "hasIcon": false
+    },
+    "GASCEA": {
+      "cn": "防御指挥部",
+      "en": "Shield Command",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "GASCPF": {
+      "cn": "机器人控制中心",
+      "en": "Robot Ops Control Center",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "GASNPR": {
+      "cn": "盟军哨塔",
+      "en": "Allied Watch Tower",
+      "armor": "steel",
+      "hasIcon": false
+    },
+    "GASTAS": {
+      "cn": "火控穹顶",
+      "en": "Ultra Dome",
+      "armor": "ultra",
+      "hasIcon": true
+    },
+    "GATECH": {
+      "cn": "科技中心",
+      "en": "Allied Tech Center",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "GAWALL": {
+      "cn": "混凝土墙",
+      "en": "Allied Concrete Wall",
+      "armor": "wall",
+      "hasIcon": true
+    },
+    "GAWEAP": {
+      "cn": "盟军战争工厂",
+      "en": "Allied War Factory",
+      "armor": "fact",
+      "hasIcon": true
+    },
+    "GAWEAPB": {
+      "cn": "盟军战争工厂（AI）",
+      "en": "Allied War Factory (AI)",
+      "armor": "fact",
+      "hasIcon": true
+    },
+    "GAWEAT": {
+      "cn": "天气控制机（天气控制器）",
+      "en": "Weather Controller",
+      "armor": "super2",
+      "hasIcon": true
+    },
+    "GAYARD": {
+      "cn": "盟军海军船坞",
+      "en": "Allied Naval Shipyard",
+      "armor": "shipyard",
+      "hasIcon": true
+    },
+    "GAYARDAI": {
+      "cn": "盟军海军船坞（AI）",
+      "en": "Allied Naval Shipyard (AI)",
+      "armor": "shipyard",
+      "hasIcon": true
+    },
+    "GBEAR": {
+      "cn": "灰熊",
+      "en": "Animal Grizzly Bear",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "GCHF": {
+      "cn": "工厂停产维护（生成器）",
+      "en": "Gear Change (Spawner)",
+      "armor": "target",
+      "hasIcon": false
+    },
+    "GGI": {
+      "cn": "守卫大兵",
+      "en": "Guardian G.I.",
+      "armor": "flak_t1",
+      "hasIcon": true
+    },
+    "GHOST": {
+      "cn": "海豹突击队",
+      "en": "Navy SEAL",
+      "armor": "flak",
+      "hasIcon": true
+    },
+    "GHTNK": {
+      "cn": "巨鳄载具",
+      "en": "Gharial",
+      "armor": "gharial",
+      "hasIcon": true
+    },
+    "GHTNKW": {
+      "cn": "巨鳄载具（水上）",
+      "en": "Gharial (Water)",
+      "armor": "gharial",
+      "hasIcon": false
+    },
+    "GIGA": {
+      "cn": "巨型怪兽车",
+      "en": "The Gigahorse",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "GJEEP": {
+      "cn": "吉普车B",
+      "en": "Jeep B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "GOTTER": {
+      "cn": "空中要塞伊利卡拉",
+      "en": "Aerial Fortress Irkalla",
+      "armor": "f_gotter",
+      "hasIcon": true
+    },
+    "GRAV": {
+      "cn": "力神飞碟",
+      "en": "Gravitron",
+      "armor": "f_heavy",
+      "hasIcon": false
+    },
+    "GRNBUS": {
+      "cn": "绿色公交车",
+      "en": "Bus Green",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "GRND": {
+      "cn": "机动粉碎机",
+      "en": "Mobile Grinder",
+      "armor": "mcv",
+      "hasIcon": true
+    },
+    "GROOMER": {
+      "cn": "压雪机",
+      "en": "Snow Groomer",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "GRUMBLE": {
+      "cn": "轰鸣防空导弹",
+      "en": "Grumble",
+      "armor": "grum",
+      "hasIcon": true
+    },
+    "GTGCAN": {
+      "cn": "巨炮",
+      "en": "Grand Cannon",
+      "armor": "defense_b",
+      "hasIcon": true
+    },
+    "GYRO": {
+      "cn": "旋翼飞行兵",
+      "en": "Gyrocopter",
+      "armor": "f_rock",
+      "hasIcon": true
+    },
+    "HARB": {
+      "cn": "先锋炮艇机",
+      "en": "Harbinger",
+      "armor": "f_harb",
+      "hasIcon": true
+    },
+    "HARP": {
+      "cn": "弓箭手",
+      "en": "Archer",
+      "armor": "flak_t1",
+      "hasIcon": true
+    },
+    "HARV": {
+      "cn": "武装采矿车",
+      "en": "War Miner",
+      "armor": "harvester",
+      "hasIcon": true
+    },
+    "HBIRD": {
+      "cn": "蜂鸟支援机",
+      "en": "Hummingbird",
+      "armor": "f_jet",
+      "hasIcon": true
+    },
+    "HCAN": {
+      "cn": "九头蛇炮",
+      "en": "Hydra Cannon",
+      "armor": "medium",
+      "hasIcon": false
+    },
+    "HCRUIS": {
+      "cn": "三叉戟战列舰",
+      "en": "Trident Battleship",
+      "armor": "s_heavy",
+      "hasIcon": true
+    },
+    "HEPH": {
+      "cn": "冥府守护神",
+      "en": "Ganzir Defender",
+      "armor": "cntr",
+      "hasIcon": false
+    },
+    "HIJACKER": {
+      "cn": "劫持者",
+      "en": "Hijacker",
+      "armor": "engi",
+      "hasIcon": true
+    },
+    "HKAMAZ": {
+      "cn": "重型卡玛兹卡车",
+      "en": "Heavy Kamaz Truck",
+      "armor": "heavy",
+      "hasIcon": false
+    },
+    "HORNET": {
+      "cn": "黄蜂无人机",
+      "en": "Enterprise Hornet",
+      "armor": "f_spawn",
+      "hasIcon": false
+    },
+    "HORV": {
+      "cn": "武装采矿车（倒矿态）",
+      "en": "War Miner (No Back)",
+      "armor": "harvester",
+      "hasIcon": false
+    },
+    "HOTR": {
+      "cn": "汽车S",
+      "en": "Automobile S",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "HOWI": {
+      "cn": "西风火炮",
+      "en": "Zephyr Artillery",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "HTK": {
+      "cn": "半履带车",
+      "en": "Halftrack",
+      "armor": "light",
+      "hasIcon": true
+    },
+    "HTNK": {
+      "cn": "犀牛重型坦克",
+      "en": "Rhino Heavy Tank",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "HUNTR": {
+      "cn": "女猎手",
+      "en": "Huntress",
+      "armor": "n_huntr",
+      "hasIcon": true
+    },
+    "HURR": {
+      "cn": "长生鸟空中哨站",
+      "en": "Alanqa Skystation",
+      "armor": "f_hurr",
+      "hasIcon": true
+    },
+    "HYENA": {
+      "cn": "鬣狗",
+      "en": "Animal Hyena",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "ICBM": {
+      "cn": "白杨M发射台",
+      "en": "Topol-M",
+      "armor": "medium",
+      "hasIcon": false
+    },
+    "ICBMROCKET": {
+      "cn": "白杨M导弹",
+      "en": "ICBM Rocket",
+      "armor": "special",
+      "hasIcon": false
+    },
+    "ICBMWO": {
+      "cn": "白杨M发射台（未载弹）",
+      "en": "Topol-M (No Rocket)",
+      "armor": "medium",
+      "hasIcon": false
+    },
+    "ICE1": {
+      "cn": "南极浮冰",
+      "en": "Antarctic Ice Floe",
+      "armor": "special",
+      "hasIcon": false
+    },
+    "IDRAG": {
+      "cn": "铁龙坦克",
+      "en": "Iron Dragon",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "INIT": {
+      "cn": "新兵",
+      "en": "Initiate",
+      "armor": "flak_t1",
+      "hasIcon": true
+    },
+    "INTRUDER": {
+      "cn": "渗透者",
+      "en": "Infiltrator",
+      "armor": "engi",
+      "hasIcon": true
+    },
+    "IRONWING": {
+      "cn": "铁翼喷气机",
+      "en": "Ironwing",
+      "armor": "f_heavy",
+      "hasIcon": false
+    },
+    "IVAN": {
+      "cn": "疯狂伊文",
+      "en": "Crazy Ivan",
+      "armor": "ivan",
+      "hasIcon": true
+    },
+    "JACKAL": {
+      "cn": "豺狼突击载具",
+      "en": "Jackal Racer",
+      "armor": "spin_light",
+      "hasIcon": true
+    },
+    "JEEP": {
+      "cn": "吉普车A",
+      "en": "Jeep A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "JOSH": {
+      "cn": "猴子",
+      "en": "Animal Monkey",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "JTNK": {
+      "cn": "捷豹战斗坦克",
+      "en": "Jaguar Battle Tank",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "JUMPJET": {
+      "cn": "火箭飞行兵",
+      "en": "Rocketeer",
+      "armor": "f_rock",
+      "hasIcon": true
+    },
+    "KAMAZ": {
+      "cn": "卡玛兹卡车",
+      "en": "Kamaz Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "KANGAROO": {
+      "cn": "袋鼠",
+      "en": "Animal Kangaroo",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "KAOS": {
+      "cn": "毒爆虱",
+      "en": "Bloatick",
+      "armor": "kaos",
+      "hasIcon": true
+    },
+    "KEYBLD": {
+      "cn": "心灵信标（山丘之王）",
+      "en": "Psychic Beacon KOTH",
+      "armor": "concrete",
+      "hasIcon": true
+    },
+    "KINGS": {
+      "cn": "皇家骑兵",
+      "en": "Kingsframe",
+      "armor": "n_plate",
+      "hasIcon": true
+    },
+    "KNIGHT": {
+      "cn": "铁骑兵",
+      "en": "Knightframe",
+      "armor": "n_knight",
+      "hasIcon": true
+    },
+    "KRUKOV": {
+      "cn": "库可夫",
+      "en": "Col. Krukov",
+      "armor": "krukov",
+      "hasIcon": true
+    },
+    "KSNK": {
+      "cn": "重型坦克",
+      "en": "Old Heavy Tank",
+      "armor": "medium",
+      "hasIcon": false
+    },
+    "KTNK": {
+      "cn": "河童悬浮坦克",
+      "en": "Kappa Hover Tank",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "LCRF": {
+      "cn": "旅行者运输艇",
+      "en": "Voyager Transport",
+      "armor": "s_trans",
+      "hasIcon": true
+    },
+    "LEVI": {
+      "cn": "利维坦无人机母舰",
+      "en": "Leviathan Helicarrier",
+      "armor": "s_spin_levi",
+      "hasIcon": true
+    },
+    "LEVIA": {
+      "cn": "利维坦无人机",
+      "en": "Leviathan Helibot",
+      "armor": "f_spawn",
+      "hasIcon": false
+    },
+    "LIBRA": {
+      "cn": "天秤",
+      "en": "Libra",
+      "armor": "libra",
+      "hasIcon": true
+    },
+    "LIBRC": {
+      "cn": "天秤复制人",
+      "en": "Libra Clone",
+      "armor": "librc",
+      "hasIcon": true
+    },
+    "LIMO": {
+      "cn": "黑色豪华轿车",
+      "en": "Limousine Black",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "LIMOW": {
+      "cn": "白色豪华轿车",
+      "en": "Limousine White",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "LION": {
+      "cn": "狮子",
+      "en": "Animal Lion",
+      "armor": "animal",
+      "hasIcon": true
+    },
+    "LIONH": {
+      "cn": "狮心王轰炸机",
+      "en": "Lionheart Bomber",
+      "armor": "f_jet",
+      "hasIcon": true
+    },
+    "LOG1": {
+      "cn": "木材装载机A",
+      "en": "Log Loader A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "LOG2": {
+      "cn": "木材装载机B",
+      "en": "Log Loader B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "LONGBO": {
+      "cn": "长弓直升机",
+      "en": "Old Longbow",
+      "armor": "f_medium",
+      "hasIcon": false
+    },
+    "LTNK": {
+      "cn": "鞭打者轻型坦克",
+      "en": "Lasher Light Tank",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "LUNR": {
+      "cn": "月球飞行兵",
+      "en": "Cosmonaut",
+      "armor": "f_rock",
+      "hasIcon": true
+    },
+    "MACK": {
+      "cn": "洒水车",
+      "en": "Water Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "MAD": {
+      "cn": "M.A.D.M.A.N.",
+      "en": "M.A.D.M.A.N.",
+      "armor": "madt",
+      "hasIcon": true
+    },
+    "MADAI": {
+      "cn": "M.A.D.M.A.N.（AI）",
+      "en": "M.A.D.M.A.N. (AI)",
+      "armor": "madt",
+      "hasIcon": true
+    },
+    "MADU": {
+      "cn": "M.A.D.坦克",
+      "en": "Old M.A.D. Tank",
+      "armor": "bggy",
+      "hasIcon": false
+    },
+    "MAGNET": {
+      "cn": "磁力射线",
+      "en": "Magnetic Beam",
+      "armor": "magnet",
+      "hasIcon": false
+    },
+    "MAGNET_1": {
+      "cn": "磁力射线插件",
+      "en": "Addon - Magnetic Beam",
+      "armor": "addon",
+      "hasIcon": false
+    },
+    "MAGNET_2": {
+      "cn": "鹦鹉螺磁力射线插件",
+      "en": "Addon - Nautilus Beam",
+      "armor": "addon",
+      "hasIcon": false
+    },
+    "MAMM": {
+      "cn": "天启坦克",
+      "en": "Apocalypse Tank",
+      "armor": "apoc",
+      "hasIcon": true
+    },
+    "MAMU": {
+      "cn": "猛犸坦克",
+      "en": "Old Mammoth Tank",
+      "armor": "heavy",
+      "hasIcon": false
+    },
+    "MANTA": {
+      "cn": "魔鬼鱼无人防空舰",
+      "en": "Whipray",
+      "armor": "s_spin_manta",
+      "hasIcon": true
+    },
+    "MARA": {
+      "cn": "掠夺者坦克",
+      "en": "Marauder",
+      "armor": "mara",
+      "hasIcon": true
+    },
+    "MARAW": {
+      "cn": "掠夺者坦克（水上）",
+      "en": "Marauder (Water)",
+      "armor": "mara",
+      "hasIcon": true
+    },
+    "MDUMMY1": {
+      "cn": "地图用虚拟单位1",
+      "en": "Map Dummy 1",
+      "armor": "(none)",
+      "hasIcon": false
+    },
+    "MDUMMY2": {
+      "cn": "地图用虚拟单位2",
+      "en": "Map Dummy 2",
+      "armor": "(none)",
+      "hasIcon": false
+    },
+    "MDUMMY3": {
+      "cn": "地图用虚拟单位3",
+      "en": "Map Dummy 3",
+      "armor": "(none)",
+      "hasIcon": false
+    },
+    "MECHA": {
+      "cn": "天狗机器人",
+      "en": "Robo Tengu",
+      "armor": "r_light",
+      "hasIcon": false
+    },
+    "MEGA": {
+      "cn": "巨齿鲨机甲",
+      "en": "Megalodon",
+      "armor": "mega",
+      "hasIcon": true
+    },
+    "MERC": {
+      "cn": "汽车R",
+      "en": "Automobile R",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "MGG": {
+      "cn": "机动黑幕产生器",
+      "en": "Old Mobile Gap",
+      "armor": "oxid",
+      "hasIcon": false
+    },
+    "MGTK": {
+      "cn": "幻影坦克",
+      "en": "Mirage Tank",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "MIGSPY": {
+      "cn": "米格运输机",
+      "en": "Mig Transport",
+      "armor": "special",
+      "hasIcon": false
+    },
+    "MIND": {
+      "cn": "心灵之主",
+      "en": "Mastermind",
+      "armor": "mind",
+      "hasIcon": true
+    },
+    "MIXER": {
+      "cn": "混凝土搅拌车",
+      "en": "Concrete Mixer Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "MORALES": {
+      "cn": "莫拉莱斯",
+      "en": "Morales",
+      "armor": "moral",
+      "hasIcon": true
+    },
+    "MOTHRA": {
+      "cn": "侦察乌鸦",
+      "en": "Scout Raven",
+      "armor": "f_mothra",
+      "hasIcon": true
+    },
+    "MOTOR": {
+      "cn": "火炮机车",
+      "en": "Mortar Quad",
+      "armor": "mort",
+      "hasIcon": true
+    },
+    "MSA": {
+      "cn": "机动声波侦测仪",
+      "en": "SODAR Array",
+      "armor": "oxid",
+      "hasIcon": true
+    },
+    "MSAW": {
+      "cn": "机动声波侦测仪（水上）",
+      "en": "SODAR Array (Water)",
+      "armor": "oxid",
+      "hasIcon": true
+    },
+    "MTNK": {
+      "cn": "骑士中型坦克",
+      "en": "Cavalier Medium Tank",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "MTRUCK": {
+      "cn": "怪物卡车A",
+      "en": "Monster Truck A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "MTRUCKB": {
+      "cn": "怪物卡车B",
+      "en": "Monster Truck B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "MTRUCKC": {
+      "cn": "怪物卡车C",
+      "en": "Monster Truck C",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "MUMY": {
+      "cn": "木乃伊",
+      "en": "Mummy",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "MWF": {
+      "cn": "斯大林之拳",
+      "en": "Stalin's Fist",
+      "armor": "mcv",
+      "hasIcon": true
+    },
+    "NAAIR": {
+      "cn": "苏联空军基地",
+      "en": "Soviet Airbase",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "NABNKR": {
+      "cn": "战斗碉堡",
+      "en": "Battle Bunker",
+      "armor": "garrison_b",
+      "hasIcon": true
+    },
+    "NABNKRR": {
+      "cn": "应急战斗碉堡",
+      "en": "Instant Shelter",
+      "armor": "garrison_b2",
+      "hasIcon": true
+    },
+    "NACLON": {
+      "cn": "克隆缸",
+      "en": "Cloning Vats",
+      "armor": "concrete",
+      "hasIcon": true
+    },
+    "NACNST": {
+      "cn": "苏联建造场",
+      "en": "Soviet Construction Yard",
+      "armor": "concrete_b",
+      "hasIcon": true
+    },
+    "NADIST": {
+      "cn": "裂解防空塔",
+      "en": "Disruptor",
+      "armor": "risen",
+      "hasIcon": false
+    },
+    "NADRON": {
+      "cn": "维修起重机",
+      "en": "Repair Crane",
+      "armor": "ultra",
+      "hasIcon": true
+    },
+    "NAEMPS": {
+      "cn": "电磁脉冲控制站",
+      "en": "EMP Control Station",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "NAFIST": {
+      "cn": "前线战争工厂",
+      "en": "Deployed Stalin's Fist",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "NAFLAK": {
+      "cn": "高射炮",
+      "en": "Flak Cannon",
+      "armor": "defense",
+      "hasIcon": true
+    },
+    "NAFTUR": {
+      "cn": "烈焰炮塔",
+      "en": "Flame Tower",
+      "armor": "ftur",
+      "hasIcon": true
+    },
+    "NAFURY": {
+      "cn": "怒焰地雷",
+      "en": "Deployed Fury Drone",
+      "armor": "fury",
+      "hasIcon": true
+    },
+    "NAGATE_A": {
+      "cn": "苏联闸门（南北方向）",
+      "en": "Soviet Gate NS",
+      "armor": "gate",
+      "hasIcon": true
+    },
+    "NAGATE_B": {
+      "cn": "苏联闸门（东西方向）",
+      "en": "Soviet Gate EW",
+      "armor": "gate",
+      "hasIcon": true
+    },
+    "NAGRUM": {
+      "cn": "轰鸣防空导弹（部署态）",
+      "en": "Deployed Grumble",
+      "armor": "grumble",
+      "hasIcon": true
+    },
+    "NAHAMM": {
+      "cn": "地锤防御装置",
+      "en": "Hammer Defense",
+      "armor": "defense_b",
+      "hasIcon": true
+    },
+    "NAHAND": {
+      "cn": "苏联兵营",
+      "en": "Soviet Barracks",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "NAHANDB": {
+      "cn": "苏联兵营（AI）",
+      "en": "Soviet Barracks (AI)",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "NAHOSP": {
+      "cn": "医疗碉堡",
+      "en": "Medic Bunker",
+      "armor": "wood",
+      "hasIcon": false
+    },
+    "NAINDP": {
+      "cn": "工业工厂",
+      "en": "Industrial Plant",
+      "armor": "indp",
+      "hasIcon": true
+    },
+    "NAIRDM": {
+      "cn": "钢铁守卫",
+      "en": "Iron Guard",
+      "armor": "ultra",
+      "hasIcon": true
+    },
+    "NAIRON": {
+      "cn": "铁幕装置",
+      "en": "Iron Curtain Device",
+      "armor": "super1",
+      "hasIcon": true
+    },
+    "NALASR": {
+      "cn": "哨戒机炮",
+      "en": "Sentry Gun",
+      "armor": "defense",
+      "hasIcon": true
+    },
+    "NAMISL": {
+      "cn": "战术核弹发射井",
+      "en": "Tactical Nuke Silo",
+      "armor": "super2",
+      "hasIcon": true
+    },
+    "NAMORT": {
+      "cn": "烟雾炮台",
+      "en": "Smoke Turret",
+      "armor": "armory_2",
+      "hasIcon": true
+    },
+    "NANRCT": {
+      "cn": "核子反应炉",
+      "en": "Nuclear Reactor",
+      "armor": "nuclear",
+      "hasIcon": true
+    },
+    "NANRCTUP": {
+      "cn": "核能转换器",
+      "en": "Nuclear Converter",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "NAPOWR": {
+      "cn": "磁能反应炉",
+      "en": "Tesla Reactor",
+      "armor": "tpower",
+      "hasIcon": true
+    },
+    "NAPRIS": {
+      "cn": "战地情报局",
+      "en": "Field Bureau",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "NAPSYA": {
+      "cn": "心灵控制增幅器",
+      "en": "Psychic Amplifier",
+      "armor": "concrete_b",
+      "hasIcon": true
+    },
+    "NAPSYB": {
+      "cn": "厄普西隆心灵信标",
+      "en": "Epsilon Psychic Beacon",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "NAPSYB2": {
+      "cn": "苏联心灵信标",
+      "en": "Soviet Psychic Beacon",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "NARADR": {
+      "cn": "雷达站",
+      "en": "Radar Dish",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "NAREFN": {
+      "cn": "苏联矿石精炼厂",
+      "en": "Soviet Ore Refinery",
+      "armor": "refinery",
+      "hasIcon": true
+    },
+    "NASAM": {
+      "cn": "爱国者防空导弹",
+      "en": "Patriot Missiles",
+      "armor": "defense",
+      "hasIcon": true
+    },
+    "NASCOM": {
+      "cn": "侦测塔",
+      "en": "Sensor Tower",
+      "armor": "armory_2",
+      "hasIcon": true
+    },
+    "NASPOT": {
+      "cn": "苏联哨塔",
+      "en": "Soviet Watch Tower",
+      "armor": "steel",
+      "hasIcon": false
+    },
+    "NATBNK": {
+      "cn": "坦克碉堡",
+      "en": "Tank Bunker",
+      "armor": "tbnk",
+      "hasIcon": true
+    },
+    "NATBNKK": {
+      "cn": "速成坦克碉堡",
+      "en": "Quick Fort",
+      "armor": "tbnk2",
+      "hasIcon": true
+    },
+    "NATECHC": {
+      "cn": "作战实验室",
+      "en": "Latin Battle Lab",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "NATECHR": {
+      "cn": "宫殿",
+      "en": "Russian Palace",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "NATEK": {
+      "cn": "原子核心",
+      "en": "Chinese Atomheart",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "NATRAP": {
+      "cn": "EMP地雷",
+      "en": "EMP Mine",
+      "armor": "venom",
+      "hasIcon": true
+    },
+    "NATRAPS": {
+      "cn": "EMP地雷（生成器）",
+      "en": "EMP Mines (Spawner)",
+      "armor": "target",
+      "hasIcon": true
+    },
+    "NAUT": {
+      "cn": "鹦鹉螺磁力潜艇",
+      "en": "Nautilus Magnetic Sub",
+      "armor": "s_naut",
+      "hasIcon": true
+    },
+    "NAWALL": {
+      "cn": "要塞墙",
+      "en": "Soviet Fortress Wall",
+      "armor": "wall",
+      "hasIcon": true
+    },
+    "NAWEAP": {
+      "cn": "苏联战争工厂",
+      "en": "Soviet War Factory",
+      "armor": "fact",
+      "hasIcon": true
+    },
+    "NAWEAPB": {
+      "cn": "苏联战争工厂（AI）",
+      "en": "Soviet War Factory (AI)",
+      "armor": "fact",
+      "hasIcon": true
+    },
+    "NAYARD": {
+      "cn": "苏联海军船坞",
+      "en": "Soviet Naval Shipyard",
+      "armor": "shipyard",
+      "hasIcon": true
+    },
+    "NAYARDAI": {
+      "cn": "苏联海军船坞（AI）",
+      "en": "Soviet Naval Shipyard (AI)",
+      "armor": "shipyard",
+      "hasIcon": true
+    },
+    "NCHF": {
+      "cn": "纳米回复场（生成器）",
+      "en": "Nanocharge (Spawner)",
+      "armor": "target",
+      "hasIcon": false
+    },
+    "NMIN": {
+      "cn": "矿甲虫",
+      "en": "Minermite",
+      "armor": "nmin",
+      "hasIcon": true
+    },
+    "OILTANKER": {
+      "cn": "油轮",
+      "en": "Oil Tanker",
+      "armor": "ship",
+      "hasIcon": false
+    },
+    "OILTRUCK": {
+      "cn": "油罐车",
+      "en": "Oil Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "ORCA": {
+      "cn": "鹞式战机",
+      "en": "Harrier",
+      "armor": "f_jet",
+      "hasIcon": true
+    },
+    "ORCIN": {
+      "cn": "虎鲸波动干扰器",
+      "en": "Orcinus Waveshaper",
+      "armor": "spin_orcin",
+      "hasIcon": true
+    },
+    "ORCINX": {
+      "cn": "虎鲸波动干扰器（无敌态）",
+      "en": "Immune Orcinus",
+      "armor": "orcinx",
+      "hasIcon": true
+    },
+    "OTRK": {
+      "cn": "旧自爆卡车",
+      "en": "Old Demo Truck",
+      "armor": "bggy",
+      "hasIcon": false
+    },
+    "PANTHER": {
+      "cn": "圣骑士猎杀坦克",
+      "en": "Paladin Tank Hunter",
+      "armor": "heavy",
+      "hasIcon": true
+    },
+    "PASPLN1": {
+      "cn": "客机A",
+      "en": "Passenger Plane A",
+      "armor": "f_medium",
+      "hasIcon": false
+    },
+    "PASPLN2": {
+      "cn": "客机B",
+      "en": "Passenger Plane B",
+      "armor": "f_medium",
+      "hasIcon": false
+    },
+    "PCV": {
+      "cn": "厄普西隆机动建设车",
+      "en": "Epsilon Construction Vehicle",
+      "armor": "mcv",
+      "hasIcon": true
+    },
+    "PDPLANE": {
+      "cn": "运输机A",
+      "en": "Cargo Plane A",
+      "armor": "f_harb",
+      "hasIcon": false
+    },
+    "PDPLANE2": {
+      "cn": "盟军运输机",
+      "en": "Cargo Plane Allied",
+      "armor": "f_harb",
+      "hasIcon": false
+    },
+    "PDPLANE3": {
+      "cn": "苏联运输机",
+      "en": "Cargo Plane Soviet",
+      "armor": "f_harb",
+      "hasIcon": false
+    },
+    "PDPLANE4": {
+      "cn": "厄普西隆运输机",
+      "en": "Cargo Plane Epsilon",
+      "armor": "f_harb",
+      "hasIcon": false
+    },
+    "PDPLANE5": {
+      "cn": "焚风运输机",
+      "en": "Cargo Plane Foehn",
+      "armor": "f_harb",
+      "hasIcon": false
+    },
+    "PDPLANEUS": {
+      "cn": "美国运输机",
+      "en": "Cargo Plane American",
+      "armor": "f_harb",
+      "hasIcon": false
+    },
+    "PENTGENX": {
+      "cn": "盟军将军",
+      "en": "General Allied",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "PERUN": {
+      "cn": "佩龙旗舰",
+      "en": "Perun Flagship",
+      "armor": "f_heroic",
+      "hasIcon": false
+    },
+    "PHNT": {
+      "cn": "幻光多管火箭炮",
+      "en": "Phantasm MLRS",
+      "armor": "phnt",
+      "hasIcon": true
+    },
+    "PICK": {
+      "cn": "皮卡货车A",
+      "en": "Pickup Truck A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "PIG": {
+      "cn": "猪",
+      "en": "Animal Pig",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "PLAG": {
+      "cn": "瘟疫投石机",
+      "en": "Plague Splatter",
+      "armor": "splat",
+      "hasIcon": true
+    },
+    "PLOW": {
+      "cn": "扫雪车",
+      "en": "Snowplow Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "PLYM": {
+      "cn": "汽车V",
+      "en": "Automobile V",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "POLARB": {
+      "cn": "北极熊",
+      "en": "Animal Polar Bear",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "PRES": {
+      "cn": "杜根总统",
+      "en": "President Dugan",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "PROME": {
+      "cn": "乳齿象坦克",
+      "en": "Mastodon",
+      "armor": "prome",
+      "hasIcon": true
+    },
+    "PROPA": {
+      "cn": "宣传车",
+      "en": "Propaganda Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "PROPPL": {
+      "cn": "螺旋桨飞机A",
+      "en": "Propeller Plane A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "PROPPLB": {
+      "cn": "螺旋桨飞机B",
+      "en": "Propeller Plane B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "PROS": {
+      "cn": "异教",
+      "en": "Proselyte",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "PRS": {
+      "cn": "汽车F",
+      "en": "Automobile F",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "PRSA": {
+      "cn": "汽车G",
+      "en": "Automobile G",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "PSBOM": {
+      "cn": "精神能量弹",
+      "en": "Psionic Bomb",
+      "armor": "special_2",
+      "hasIcon": false
+    },
+    "PTRUCK": {
+      "cn": "皮卡货车B",
+      "en": "Pickup Truck B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "QTNK": {
+      "cn": "螳螂拼装坦克",
+      "en": "Mantis Scrap Tank",
+      "armor": "mantis",
+      "hasIcon": true
+    },
+    "QUAD": {
+      "cn": "迷雾机动车",
+      "en": "Hazequad",
+      "armor": "r_haze",
+      "hasIcon": true
+    },
+    "QUETZ": {
+      "cn": "风神翼龙",
+      "en": "Quetzal",
+      "armor": "f_quetz",
+      "hasIcon": true
+    },
+    "QUICK": {
+      "cn": "跃迁载具",
+      "en": "Quickshifter",
+      "armor": "phal",
+      "hasIcon": true
+    },
+    "RACC": {
+      "cn": "浣熊干扰车",
+      "en": "Raccoon",
+      "armor": "racc",
+      "hasIcon": true
+    },
+    "RAIL": {
+      "cn": "轨道炮战士",
+      "en": "Railguneer",
+      "armor": "n_plate",
+      "hasIcon": true
+    },
+    "RAMW": {
+      "cn": "公羊",
+      "en": "Ramwagon",
+      "armor": "ramw",
+      "hasIcon": true
+    },
+    "RANGER": {
+      "cn": "巡逻车",
+      "en": "Old Ranger",
+      "armor": "light",
+      "hasIcon": false
+    },
+    "RAVA": {
+      "cn": "德拉库夫机动监狱",
+      "en": "Drakuv Prison Vehicle",
+      "armor": "heavy",
+      "hasIcon": true
+    },
+    "RDROLLER": {
+      "cn": "压路机",
+      "en": "Road Roller",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "REAP": {
+      "cn": "收割巡逻艇",
+      "en": "Reaper Corvette",
+      "armor": "s_reap",
+      "hasIcon": true
+    },
+    "REAPL": {
+      "cn": "收割巡逻艇（陆上）",
+      "en": "Reaper (Land)",
+      "armor": "s_reap",
+      "hasIcon": true
+    },
+    "RECON": {
+      "cn": "扫描无人机",
+      "en": "Recon Probe",
+      "armor": "special",
+      "hasIcon": false
+    },
+    "REDBUS": {
+      "cn": "红色公交车",
+      "en": "Bus Red",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "REDR12": {
+      "cn": "汽车C",
+      "en": "Automobile C",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "REJU": {
+      "cn": "空中维修机",
+      "en": "Rejuvenator",
+      "armor": "f_reju",
+      "hasIcon": true
+    },
+    "REPU": {
+      "cn": "磁震恶徒",
+      "en": "Repulsor",
+      "armor": "repu",
+      "hasIcon": true
+    },
+    "REZNOV": {
+      "cn": "雷泽诺夫",
+      "en": "Col. Reznov",
+      "armor": "tany",
+      "hasIcon": true
+    },
+    "RFARM": {
+      "cn": "拖拉机B",
+      "en": "Tractor B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "RHAD": {
+      "cn": "拉什迪",
+      "en": "Rashidi",
+      "armor": "tany",
+      "hasIcon": true
+    },
+    "RIOT": {
+      "cn": "镇暴部队",
+      "en": "Riot Trooper",
+      "armor": "riot",
+      "hasIcon": true
+    },
+    "RMNV": {
+      "cn": "罗曼诺夫总理",
+      "en": "Premier Romanov",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "ROACH": {
+      "cn": "蛮牛角斗坦克",
+      "en": "Bison Combat Tank",
+      "armor": "roach",
+      "hasIcon": true
+    },
+    "ROADR": {
+      "cn": "走鹃活动炸弹",
+      "en": "Roadrunner",
+      "armor": "roadr",
+      "hasIcon": true
+    },
+    "ROADR2": {
+      "cn": "走鹃活动炸弹（不主动攻击态）",
+      "en": "Roadrunner (No Attack)",
+      "armor": "roadr",
+      "hasIcon": true
+    },
+    "ROBO": {
+      "cn": "机器人坦克",
+      "en": "Robot Tank",
+      "armor": "r_light",
+      "hasIcon": true
+    },
+    "ROBOW": {
+      "cn": "机器人坦克（水上）",
+      "en": "Robot Tank (Water)",
+      "armor": "r_light",
+      "hasIcon": true
+    },
+    "ROLLER": {
+      "cn": "蒸汽压路机",
+      "en": "Steam Roller",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "RUINER": {
+      "cn": "压制飞碟",
+      "en": "Ruiner",
+      "armor": "f_light",
+      "hasIcon": true
+    },
+    "SALA": {
+      "cn": "火蜥蜴空中战舰",
+      "en": "Salamander",
+      "armor": "f_medium",
+      "hasIcon": true
+    },
+    "SALA_1": {
+      "cn": "火蜥蜴迷幻射线插件",
+      "en": "Addon - Salamander Confusion 1",
+      "armor": "addon",
+      "hasIcon": false
+    },
+    "SALA_2": {
+      "cn": "火蜥蜴迷幻立场插件",
+      "en": "Addon - Salamander Confusion 2",
+      "armor": "addon",
+      "hasIcon": false
+    },
+    "SAPC": {
+      "cn": "野牛运输艇",
+      "en": "Zubr Transport",
+      "armor": "s_trans",
+      "hasIcon": true
+    },
+    "SAVG": {
+      "cn": "蛮兽人",
+      "en": "Savage",
+      "armor": "brute",
+      "hasIcon": false
+    },
+    "SBOOMCAR": {
+      "cn": "闹市车",
+      "en": "Boom Car",
+      "armor": "train",
+      "hasIcon": false
+    },
+    "SBOXBR": {
+      "cn": "箱式货车A",
+      "en": "Box Car A",
+      "armor": "train",
+      "hasIcon": false
+    },
+    "SBOXBU": {
+      "cn": "箱式货车B",
+      "en": "Box Car B",
+      "armor": "train",
+      "hasIcon": false
+    },
+    "SBTR": {
+      "cn": "破坏者",
+      "en": "Saboteur",
+      "armor": "engi",
+      "hasIcon": true
+    },
+    "SCAR": {
+      "cn": "猛虎装甲运输车",
+      "en": "Tigr APC",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "SCAV": {
+      "cn": "暴君",
+      "en": "Tyrant",
+      "armor": "scav",
+      "hasIcon": true
+    },
+    "SCHP": {
+      "cn": "劫掠者武装直升机",
+      "en": "Vulture",
+      "armor": "f_medium",
+      "hasIcon": true
+    },
+    "SCHPAI": {
+      "cn": "劫掠者武装直升机（AI）",
+      "en": "Vulture (AI)",
+      "armor": "f_medium",
+      "hasIcon": true
+    },
+    "SCRG": {
+      "cn": "天灾突袭兵",
+      "en": "Scourge",
+      "armor": "plate",
+      "hasIcon": true
+    },
+    "SCTCAR": {
+      "cn": "集装箱货车A",
+      "en": "Container Car A",
+      "armor": "train",
+      "hasIcon": false
+    },
+    "SCTCRB": {
+      "cn": "集装箱货车B",
+      "en": "Container Car B",
+      "armor": "train",
+      "hasIcon": false
+    },
+    "SDOZ": {
+      "cn": "推土机B",
+      "en": "Bulldozer B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "SDRN": {
+      "cn": "维修无人机",
+      "en": "Repair Drone",
+      "armor": "sdrn",
+      "hasIcon": true
+    },
+    "SEAT": {
+      "cn": "海猫运输艇",
+      "en": "Watercat Transport",
+      "armor": "s_spin_seat",
+      "hasIcon": true
+    },
+    "SEEKERD": {
+      "cn": "风神无人机",
+      "en": "Quetzal Eyes",
+      "armor": "f_spawn",
+      "hasIcon": false
+    },
+    "SEITAAD": {
+      "cn": "塞泰龙弩炮",
+      "en": "Seitaad Ballista",
+      "armor": "seitaad",
+      "hasIcon": true
+    },
+    "SEIZER": {
+      "cn": "恶灵摄魂师",
+      "en": "Dybbuk-Seizer",
+      "armor": "f_seizer",
+      "hasIcon": true
+    },
+    "SEL": {
+      "cn": "海豹",
+      "en": "Animal Seal",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "SENGINEER": {
+      "cn": "苏联工程师",
+      "en": "Soviet Engineer",
+      "armor": "engi",
+      "hasIcon": true
+    },
+    "SENT": {
+      "cn": "哨兵防空车",
+      "en": "Sentinel",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "SFLTCAR": {
+      "cn": "平板货车",
+      "en": "Flat Car",
+      "armor": "train",
+      "hasIcon": false
+    },
+    "SHAD": {
+      "cn": "千里马运输直升机",
+      "en": "Stallion Transport",
+      "armor": "f_shad",
+      "hasIcon": true
+    },
+    "SHADOW": {
+      "cn": "魔影坦克",
+      "en": "Shadow Tank",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "SHADOWF": {
+      "cn": "魔影坦克（不主动攻击态）",
+      "en": "Shadow Tank (No Attack)",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "SHARK": {
+      "cn": "扁鲨迷幻潜艇",
+      "en": "Angelshark",
+      "armor": "s_shark",
+      "hasIcon": true
+    },
+    "SHEEP": {
+      "cn": "公羊",
+      "en": "Animal Sheep",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "SHINBOT": {
+      "cn": "新型长剑毁灭装甲",
+      "en": "Shin Tsurugi Decimator",
+      "armor": "r_heavy",
+      "hasIcon": false
+    },
+    "SHK": {
+      "cn": "磁暴步兵",
+      "en": "Tesla Trooper",
+      "armor": "shk",
+      "hasIcon": true
+    },
+    "SHOCK": {
+      "cn": "闪流步兵",
+      "en": "Shock Trooper",
+      "armor": "shk",
+      "hasIcon": true
+    },
+    "SHRAY": {
+      "cn": "沙德雷聚波坦克",
+      "en": "Shadray Torch Tank",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "SHRIKE": {
+      "cn": "伯劳防空无人机",
+      "en": "Shrike",
+      "armor": "f_shrike",
+      "hasIcon": false
+    },
+    "SIBFIN": {
+      "cn": "菲因",
+      "en": "Fin",
+      "armor": "sib_fin",
+      "hasIcon": true
+    },
+    "SICALI": {
+      "cn": "阿莉兹",
+      "en": "Alize",
+      "armor": "sib_ali",
+      "hasIcon": true
+    },
+    "SIEG": {
+      "cn": "西格弗里德",
+      "en": "Siegfried",
+      "armor": "sieg",
+      "hasIcon": true
+    },
+    "SIREN": {
+      "cn": "塞壬护卫舰",
+      "en": "Siren Frigate",
+      "armor": "s_siren",
+      "hasIcon": true
+    },
+    "SIREN2": {
+      "cn": "塞壬护卫舰（反转力场态）",
+      "en": "Siren (Shield)",
+      "armor": "s_siren2",
+      "hasIcon": true
+    },
+    "SLAV": {
+      "cn": "奴隶工人",
+      "en": "Slave Worker",
+      "armor": "slav",
+      "hasIcon": false
+    },
+    "SLED": {
+      "cn": "食人鱼迷你潜艇",
+      "en": "Piranha Minisub",
+      "armor": "s_medium",
+      "hasIcon": true
+    },
+    "SLOCOA": {
+      "cn": "机车A",
+      "en": "Locomotive A",
+      "armor": "train",
+      "hasIcon": false
+    },
+    "SLOCOB": {
+      "cn": "机车B",
+      "en": "Locomotive B",
+      "armor": "train",
+      "hasIcon": false
+    },
+    "SMCV": {
+      "cn": "苏联机动建设车",
+      "en": "Soviet Construction Vehicle",
+      "armor": "mcv",
+      "hasIcon": true
+    },
+    "SMIN": {
+      "cn": "雷格机动前哨站",
+      "en": "War Rig",
+      "armor": "wrig",
+      "hasIcon": true
+    },
+    "SMOB": {
+      "cn": "雪地机动车",
+      "en": "Snowmobile",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "SNAKE": {
+      "cn": "王蛇战机",
+      "en": "Kingsnake",
+      "armor": "f_jet",
+      "hasIcon": false
+    },
+    "SNIPE": {
+      "cn": "狙击手",
+      "en": "Sniper",
+      "armor": "flak",
+      "hasIcon": true
+    },
+    "SPGRE": {
+      "cn": "汽车B",
+      "en": "Automobile B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "SPORT": {
+      "cn": "跑车A",
+      "en": "Sports Car A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "SPORTB": {
+      "cn": "跑车B",
+      "en": "Sports Car B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "SPORTC": {
+      "cn": "跑车C",
+      "en": "Sports Car C",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "SPORTD": {
+      "cn": "跑车D",
+      "en": "Sports Car D",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "SPORTE": {
+      "cn": "跑车E",
+      "en": "Sports Car E",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "SPORTF": {
+      "cn": "跑车F",
+      "en": "Sports Car F",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "SPORTG": {
+      "cn": "跑车G",
+      "en": "Sports Car G",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "SPY": {
+      "cn": "间谍",
+      "en": "Spy",
+      "armor": "engi",
+      "hasIcon": true
+    },
+    "SPYP": {
+      "cn": "侦察机",
+      "en": "Spy Plane",
+      "armor": "special",
+      "hasIcon": false
+    },
+    "SQD": {
+      "cn": "巨型乌贼",
+      "en": "Giant Squid",
+      "armor": "s_seamon",
+      "hasIcon": true
+    },
+    "SREF": {
+      "cn": "光棱坦克",
+      "en": "Prism Tank",
+      "armor": "light",
+      "hasIcon": true
+    },
+    "SSRV": {
+      "cn": "秘密保镖",
+      "en": "Secret Service",
+      "armor": "flak",
+      "hasIcon": false
+    },
+    "SSUBCAR": {
+      "cn": "列车车厢C",
+      "en": "Train Car C",
+      "armor": "train",
+      "hasIcon": false
+    },
+    "SSUBCARB": {
+      "cn": "列车车厢A",
+      "en": "Train Car A",
+      "armor": "train",
+      "hasIcon": false
+    },
+    "SSUBCARC": {
+      "cn": "列车车厢B",
+      "en": "Train Car B",
+      "armor": "train",
+      "hasIcon": false
+    },
+    "STALKER": {
+      "cn": "梦魇行者",
+      "en": "Stalker",
+      "armor": "stalker",
+      "hasIcon": true
+    },
+    "STANG": {
+      "cn": "汽车M",
+      "en": "Automobile M",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "STARDUST": {
+      "cn": "悖论引擎（AI）",
+      "en": "The Paradox Engine (AI)",
+      "armor": "f_heavy",
+      "hasIcon": false
+    },
+    "STARDUSTB": {
+      "cn": "悖论引擎",
+      "en": "The Paradox Engine",
+      "armor": "f_paradox",
+      "hasIcon": false
+    },
+    "STEAM": {
+      "cn": "蒸汽机车",
+      "en": "Locomotive Steam",
+      "armor": "train",
+      "hasIcon": false
+    },
+    "STING": {
+      "cn": "毒刺无人载具",
+      "en": "Stinger",
+      "armor": "r_light",
+      "hasIcon": true
+    },
+    "STLN": {
+      "cn": "史泰龙",
+      "en": "Sammy Stallion",
+      "armor": "tany",
+      "hasIcon": false
+    },
+    "STNK": {
+      "cn": "奥普斯定制坦克",
+      "en": "Opus Custom Tank",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "STORM": {
+      "cn": "风暴之子战机",
+      "en": "Stormchild",
+      "armor": "f_jet",
+      "hasIcon": true
+    },
+    "SUB": {
+      "cn": "台风攻击潜艇",
+      "en": "Typhoon Attack Sub",
+      "armor": "s_heavy",
+      "hasIcon": true
+    },
+    "SUB2": {
+      "cn": "台风攻击潜艇（电磁炮态）",
+      "en": "Typhoon (Tesla)",
+      "armor": "s_heavy",
+      "hasIcon": true
+    },
+    "SUNB": {
+      "cn": "猎杀机器人",
+      "en": "Hunter-Seeker",
+      "armor": "f_hskr",
+      "hasIcon": false
+    },
+    "SUNB_1": {
+      "cn": "猎杀机器人插件",
+      "en": "Addon - Hunter-Seeker",
+      "armor": "addon",
+      "hasIcon": false
+    },
+    "SUPR": {
+      "cn": "反转士",
+      "en": "Suppressor",
+      "armor": "supr",
+      "hasIcon": true
+    },
+    "SUV": {
+      "cn": "汽车D",
+      "en": "Automobile D",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "SUVB": {
+      "cn": "汽车L",
+      "en": "Automobile L",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "SUVW": {
+      "cn": "汽车J",
+      "en": "Automobile J",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "SWAT1": {
+      "cn": "SWAT卡车",
+      "en": "SWAT Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "SWAT2": {
+      "cn": "SWAT货车",
+      "en": "SWAT Van",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "SWLF": {
+      "cn": "海狼炮艇",
+      "en": "Seawolf Gunboat",
+      "armor": "s_medium",
+      "hasIcon": true
+    },
+    "SWORD": {
+      "cn": "剑鱼护卫舰",
+      "en": "Swordfish",
+      "armor": "s_spin_medium",
+      "hasIcon": true
+    },
+    "SWPR": {
+      "cn": "扫荡者无人机",
+      "en": "Sweeper",
+      "armor": "spin_r_light",
+      "hasIcon": true
+    },
+    "SYCKLE": {
+      "cn": "镰刃摩托车",
+      "en": "Syckle",
+      "armor": "bike",
+      "hasIcon": true
+    },
+    "SYNC": {
+      "cn": "同步浪人",
+      "en": "Syncronin",
+      "armor": "n_sync",
+      "hasIcon": true
+    },
+    "SYNC_N": {
+      "cn": "同步忍者",
+      "en": "Syncronaut",
+      "armor": "n_sync2",
+      "hasIcon": true
+    },
+    "TANY": {
+      "cn": "谭雅",
+      "en": "Tanya",
+      "armor": "tany",
+      "hasIcon": true
+    },
+    "TAPIR": {
+      "cn": "貘",
+      "en": "Animal Tapir",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "TARCHIA": {
+      "cn": "多智龙火炮",
+      "en": "Tarchia Cannon",
+      "armor": "spin_medium",
+      "hasIcon": true
+    },
+    "TAXI": {
+      "cn": "出租车",
+      "en": "Taxi American",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "TAXI2": {
+      "cn": "欧洲出租车",
+      "en": "Taxi European",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "TELE": {
+      "cn": "磁控坦克",
+      "en": "Magnetron",
+      "armor": "medium",
+      "hasIcon": true
+    },
+    "TENGU": {
+      "cn": "长剑步兵装甲",
+      "en": "Tsurugi Powersuit",
+      "armor": "tengu",
+      "hasIcon": true
+    },
+    "TERA": {
+      "cn": "雷鸟无人防空车",
+      "en": "Teratorn",
+      "armor": "r_tera",
+      "hasIcon": true
+    },
+    "TERROR": {
+      "cn": "伊文实习兵（伊文驾驶员）",
+      "en": "Ivan Cadet (Ivan Pilot)",
+      "armor": "flak",
+      "hasIcon": false
+    },
+    "TESLA": {
+      "cn": "磁暴线圈",
+      "en": "Tesla Coil",
+      "armor": "tesla",
+      "hasIcon": true
+    },
+    "THOR": {
+      "cn": "雷神炮艇",
+      "en": "Thor Gunship",
+      "armor": "f_thor",
+      "hasIcon": true
+    },
+    "TIGER": {
+      "cn": "老虎",
+      "en": "Animal Tiger",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "TNKKIL": {
+      "cn": "坦克歼击车",
+      "en": "Tank Killer",
+      "armor": "medium",
+      "hasIcon": false
+    },
+    "TOW": {
+      "cn": "拖车",
+      "en": "Tow Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "TRACTOR": {
+      "cn": "清道夫坦克",
+      "en": "Scavenger",
+      "armor": "heavy",
+      "hasIcon": true
+    },
+    "TRASH": {
+      "cn": "垃圾车",
+      "en": "Garbage Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "TRIKE": {
+      "cn": "极速三轮摩托车",
+      "en": "Speeder Trike",
+      "armor": "light",
+      "hasIcon": true
+    },
+    "TRIKE2": {
+      "cn": "极速三轮摩托车（高抛发射态）",
+      "en": "Speeder (Lobber)",
+      "armor": "light",
+      "hasIcon": true
+    },
+    "TRKD": {
+      "cn": "卡车C",
+      "en": "Truck C",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "TRKG": {
+      "cn": "卡车B",
+      "en": "Truck B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "TRKO": {
+      "cn": "卡车A",
+      "en": "Truck A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "TRUCKA": {
+      "cn": "卡车（空）",
+      "en": "Truck (Empty)",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "TRUCKB": {
+      "cn": "卡车（载货）",
+      "en": "Truck (Loaded)",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "TTNK": {
+      "cn": "磁能巡航坦克",
+      "en": "Tesla Cruiser",
+      "armor": "ttnk",
+      "hasIcon": true
+    },
+    "TU16": {
+      "cn": "沙暴支援机",
+      "en": "Sandstorm",
+      "armor": "f_spawn",
+      "hasIcon": false
+    },
+    "TUG": {
+      "cn": "拖船",
+      "en": "Tug Boat",
+      "armor": "ship",
+      "hasIcon": false
+    },
+    "UMIN": {
+      "cn": "极限采矿车",
+      "en": "Ultra Miner",
+      "armor": "umin",
+      "hasIcon": true
+    },
+    "UMINW": {
+      "cn": "极限采矿车（水上）",
+      "en": "Ultra Miner (Water)",
+      "armor": "umin",
+      "hasIcon": true
+    },
+    "UMON": {
+      "cn": "极限采矿车（倒矿态）",
+      "en": "Ultra Miner (No Back)",
+      "armor": "umin",
+      "hasIcon": false
+    },
+    "UNDER": {
+      "cn": "马尔翁",
+      "en": "Malver",
+      "armor": "under",
+      "hasIcon": true
+    },
+    "URAGAN": {
+      "cn": "乌拉甘",
+      "en": "Uragan",
+      "armor": "f_hero",
+      "hasIcon": true
+    },
+    "UTOPIA": {
+      "cn": "乌托邦载具",
+      "en": "Utopia Transport Pod",
+      "armor": "light",
+      "hasIcon": false
+    },
+    "V2": {
+      "cn": "V2火箭发射车",
+      "en": "Old V2 Launcher",
+      "armor": "gcarr",
+      "hasIcon": false
+    },
+    "V2ROCKET": {
+      "cn": "V2火箭",
+      "en": "V2 Rocket",
+      "armor": "special_2",
+      "hasIcon": false
+    },
+    "V3": {
+      "cn": "飞毛腿导弹发射车",
+      "en": "Scud Launcher",
+      "armor": "gcarr",
+      "hasIcon": true
+    },
+    "V3ROCKET": {
+      "cn": "飞毛腿导弹",
+      "en": "Scud Rocket",
+      "armor": "special_2",
+      "hasIcon": false
+    },
+    "VAN1": {
+      "cn": "小型货车A",
+      "en": "Minivan A",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "VAN2": {
+      "cn": "小型货车B",
+      "en": "Minivan B",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "VAN3": {
+      "cn": "小型货车C",
+      "en": "Minivan C",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "VAN4": {
+      "cn": "小型货车D",
+      "en": "Minivan D",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "VCARR": {
+      "cn": "冰雹平台",
+      "en": "Hailstorm",
+      "armor": "gcarr",
+      "hasIcon": true
+    },
+    "VENOM": {
+      "cn": "恶灵基因升腾者",
+      "en": "Dybbuk-Evolver",
+      "armor": "f_jet",
+      "hasIcon": true
+    },
+    "VENTREX": {
+      "cn": "冰雹轰炸机",
+      "en": "Hailstorm Hailjet",
+      "armor": "f_spawn",
+      "hasIcon": false
+    },
+    "VIPER": {
+      "cn": "无齿翼龙突击机",
+      "en": "Pteranodon",
+      "armor": "f_viper",
+      "hasIcon": true
+    },
+    "VIRUS": {
+      "cn": "病毒狙击手",
+      "en": "Virus",
+      "armor": "viru",
+      "hasIcon": true
+    },
+    "VLADIMIRX": {
+      "cn": "苏联将军",
+      "en": "General Soviet",
+      "armor": "none",
+      "hasIcon": false
+    },
+    "VOLKOV": {
+      "cn": "沃尔科夫",
+      "en": "Volkov",
+      "armor": "c_hero",
+      "hasIcon": true
+    },
+    "WASP": {
+      "cn": "刺蜂行者",
+      "en": "Neonwasp",
+      "armor": "f_rock",
+      "hasIcon": true
+    },
+    "WASTE": {
+      "cn": "辐射自爆机",
+      "en": "Wastelot",
+      "armor": "f_waste",
+      "hasIcon": false
+    },
+    "WIDOW": {
+      "cn": "黑寡妇干扰机",
+      "en": "Black Widow",
+      "armor": "f_widow",
+      "hasIcon": true
+    },
+    "WIDOWA": {
+      "cn": "黑寡妇干扰机阿尔法",
+      "en": "Black Widow Alpha",
+      "armor": "f_widow",
+      "hasIcon": true
+    },
+    "WINI": {
+      "cn": "露营车",
+      "en": "Campervan",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "WOLF": {
+      "cn": "猎狼犬直升机",
+      "en": "Wolfhound",
+      "armor": "f_medium",
+      "hasIcon": true
+    },
+    "WORMQ": {
+      "cn": "虫群女王",
+      "en": "Wormqueen",
+      "armor": "wormq",
+      "hasIcon": true
+    },
+    "WTIGR": {
+      "cn": "白老虎",
+      "en": "Animal Tiger White",
+      "armor": "animal",
+      "hasIcon": false
+    },
+    "WZHDL": {
+      "cn": "运输卡车",
+      "en": "Delivery Truck",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "XPCV": {
+      "cn": "假厄普西隆机动建设车",
+      "en": "Fake Epsilon MCV",
+      "armor": "mcv",
+      "hasIcon": true
+    },
+    "YAAIRF": {
+      "cn": "厄普西隆停机坪",
+      "en": "Epsilon Aerodome",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "YABALL": {
+      "cn": "速成方尖碑",
+      "en": "Risen Monolith",
+      "armor": "risen",
+      "hasIcon": false
+    },
+    "YABRCK": {
+      "cn": "厄普西隆兵营",
+      "en": "Epsilon Barracks",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "YABRCKB": {
+      "cn": "厄普西隆兵营（AI）",
+      "en": "Epsilon Barracks (AI)",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "YACNST": {
+      "cn": "厄普西隆建造场",
+      "en": "Epsilon Construction Yard",
+      "armor": "concrete_b",
+      "hasIcon": true
+    },
+    "YACVLT": {
+      "cn": "化学研究组件",
+      "en": "Chemplug",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "YACXST": {
+      "cn": "假厄普西隆建造场",
+      "en": "Fake Construction Yard",
+      "armor": "concrete_b",
+      "hasIcon": true
+    },
+    "YAGATE_A": {
+      "cn": "厄普西隆闸门（南北方向）",
+      "en": "Epsilon Gate NS",
+      "armor": "gate",
+      "hasIcon": true
+    },
+    "YAGATE_B": {
+      "cn": "厄普西隆闸门（东西方向）",
+      "en": "Epsilon Gate EW",
+      "armor": "gate",
+      "hasIcon": true
+    },
+    "YAGGUN": {
+      "cn": "加特林机炮",
+      "en": "Gatling Cannon",
+      "armor": "defense",
+      "hasIcon": true
+    },
+    "YAGNTC": {
+      "cn": "狂暴激发器",
+      "en": "Rage Inductor",
+      "armor": "super1",
+      "hasIcon": true
+    },
+    "YAGRND": {
+      "cn": "粉碎回收厂",
+      "en": "Grinder",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "YAGVLT": {
+      "cn": "基因研究组件",
+      "en": "Geneplug",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "YAHADE": {
+      "cn": "安塔瑞斯炮台",
+      "en": "Antares Battery",
+      "armor": "defense_b",
+      "hasIcon": true
+    },
+    "YAHADEAI": {
+      "cn": "安塔瑞斯炮台（AI）",
+      "en": "Antares Battery (AI)",
+      "armor": "defense_b",
+      "hasIcon": true
+    },
+    "YAHCR": {
+      "cn": "炼狱防空平台",
+      "en": "Gehenna Platform",
+      "armor": "gcarr",
+      "hasIcon": true
+    },
+    "YAMPSI": {
+      "cn": "心灵感应器",
+      "en": "Mind Reader",
+      "armor": "armory",
+      "hasIcon": true
+    },
+    "YAMREF": {
+      "cn": "雷格机动前哨站（部署态）",
+      "en": "Deployed War Rig",
+      "armor": "drig",
+      "hasIcon": true
+    },
+    "YANEUR": {
+      "cn": "神经毒素厂",
+      "en": "Neurotoxin Plant",
+      "armor": "concrete",
+      "hasIcon": true
+    },
+    "YAPLN": {
+      "cn": "恶灵拦截机",
+      "en": "Dybbuk-Interceptor",
+      "armor": "f_dybb",
+      "hasIcon": false
+    },
+    "YAPLNB": {
+      "cn": "恶灵拦截机（恶灵巢型）",
+      "en": "Dybbuk-I (Hive)",
+      "armor": "f_dybb",
+      "hasIcon": false
+    },
+    "YAPOWR": {
+      "cn": "生化反应室",
+      "en": "Bio Reactor",
+      "armor": "power",
+      "hasIcon": true
+    },
+    "YAPOWRB": {
+      "cn": "生化反应室（AI）",
+      "en": "Bio Reactor (AI)",
+      "armor": "power",
+      "hasIcon": true
+    },
+    "YAPPET": {
+      "cn": "心灵支配仪",
+      "en": "Psychic Dominator",
+      "armor": "super2",
+      "hasIcon": true
+    },
+    "YAPPXT": {
+      "cn": "假心灵支配仪",
+      "en": "Fake Psychic Dominator",
+      "armor": "super2",
+      "hasIcon": true
+    },
+    "YAPSIS": {
+      "cn": "雷达旋塔",
+      "en": "Radar Spire",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "YAPSYT": {
+      "cn": "心灵控制塔",
+      "en": "Psychic Tower",
+      "armor": "armory_2",
+      "hasIcon": true
+    },
+    "YAPSYTAI": {
+      "cn": "心灵控制塔（AI）",
+      "en": "Psychic Tower (AI)",
+      "armor": "armory_2",
+      "hasIcon": true
+    },
+    "YAPVLT": {
+      "cn": "心灵研究组件",
+      "en": "Psychplug",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "YAQUAD": {
+      "cn": "迷雾核心",
+      "en": "Deployed Hazequad",
+      "armor": "r_quad",
+      "hasIcon": true
+    },
+    "YARAIL": {
+      "cn": "地狱热能塔",
+      "en": "Inferno Tower",
+      "armor": "defense",
+      "hasIcon": true
+    },
+    "YARIFT": {
+      "cn": "幻象核心",
+      "en": "Chimera Core",
+      "armor": "armory",
+      "hasIcon": true
+    },
+    "YARIFTAI": {
+      "cn": "幻象核心（AI）",
+      "en": "Chimera Core (AI)",
+      "armor": "armory",
+      "hasIcon": true
+    },
+    "YARIREFN": {
+      "cn": "厄普西隆矿石精炼厂",
+      "en": "Epsilon Ore Refinery",
+      "armor": "refinery",
+      "hasIcon": true
+    },
+    "YASPOT": {
+      "cn": "厄普西隆哨塔",
+      "en": "Epsilon Watch Tower",
+      "armor": "steel",
+      "hasIcon": false
+    },
+    "YATECH": {
+      "cn": "潘多拉枢纽",
+      "en": "Epsilon Pandora Hub",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "YATXCH": {
+      "cn": "假潘多拉枢纽",
+      "en": "Fake Pandora Hub",
+      "armor": "wood_b",
+      "hasIcon": true
+    },
+    "YAVISN": {
+      "cn": "心灵视界（不使用）",
+      "en": "Vision (Do Not Use)",
+      "armor": "vision",
+      "hasIcon": true
+    },
+    "YAVNMM": {
+      "cn": "基因地雷",
+      "en": "Genomine",
+      "armor": "venom",
+      "hasIcon": true
+    },
+    "YAVNMMS": {
+      "cn": "基因地雷（生成器）",
+      "en": "Genomines (Spawner)",
+      "armor": "target",
+      "hasIcon": true
+    },
+    "YAVULT": {
+      "cn": "合成缸",
+      "en": "Synthesis Vault",
+      "armor": "wood",
+      "hasIcon": true
+    },
+    "YAWEAP": {
+      "cn": "厄普西隆战争工厂",
+      "en": "Epsilon War Factory",
+      "armor": "fact",
+      "hasIcon": true
+    },
+    "YAWEAPB": {
+      "cn": "厄普西隆战争工厂（AI）",
+      "en": "Epsilon War Factory (AI)",
+      "armor": "fact",
+      "hasIcon": true
+    },
+    "YAYARD": {
+      "cn": "厄普西隆海军船坞",
+      "en": "Epsilon Naval Shipyard",
+      "armor": "shipyard",
+      "hasIcon": true
+    },
+    "YAYARDAI": {
+      "cn": "厄普西隆海军船坞（AI）",
+      "en": "Epsilon Naval Shipyard (AI)",
+      "armor": "shipyard",
+      "hasIcon": true
+    },
+    "YCAB": {
+      "cn": "汽车H",
+      "en": "Automobile H",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "YDOG": {
+      "cn": "精怪",
+      "en": "Spook",
+      "armor": "animal",
+      "hasIcon": true
+    },
+    "YENGINEER": {
+      "cn": "厄普西隆工程师",
+      "en": "Epsilon Engineer",
+      "armor": "engi",
+      "hasIcon": true
+    },
+    "YHVR": {
+      "cn": "神舟运输艇",
+      "en": "Mandjet Transport",
+      "armor": "s_yhvr",
+      "hasIcon": true
+    },
+    "YJEEP": {
+      "cn": "吉普车D",
+      "en": "Jeep D",
+      "armor": "car",
+      "hasIcon": false
+    },
+    "YMIN": {
+      "cn": "幽灵采矿车",
+      "en": "Ghost Miner",
+      "armor": "cmin",
+      "hasIcon": true
+    },
+    "YMON": {
+      "cn": "幽灵采矿车（倒矿态）",
+      "en": "Ghost Miner (No Back)",
+      "armor": "cmin",
+      "hasIcon": true
+    },
+    "YTNK": {
+      "cn": "加特林坦克",
+      "en": "Gatling Tank",
+      "armor": "light",
+      "hasIcon": true
+    },
+    "YUNRU": {
+      "cn": "云茹",
+      "en": "Yunru",
+      "armor": "yunru",
+      "hasIcon": true
+    },
+    "YURI": {
+      "cn": "心灵专家",
+      "en": "Epsilon Adept",
+      "armor": "yuri",
+      "hasIcon": true
+    },
+    "YURIPR": {
+      "cn": "心灵精英",
+      "en": "Epsilon Elite",
+      "armor": "yuri",
+      "hasIcon": true
+    },
+    "YURIX": {
+      "cn": "尤里",
+      "en": "Yuri",
+      "armor": "sieg",
+      "hasIcon": false
+    },
+    "ZEP": {
+      "cn": "基洛夫飞艇",
+      "en": "Kirov Airship",
+      "armor": "f_medium",
+      "hasIcon": true
+    },
+    "ZORB": {
+      "cn": "气压球使徒",
+      "en": "Zorbtrotter",
+      "armor": "n_zorb",
+      "hasIcon": true
+    },
+    "ZORB_N": {
+      "cn": "气压球晋升者",
+      "en": "Zorbfloater",
+      "armor": "n_zorb2",
+      "hasIcon": true
+    },
+    "ZTARGET": {
+      "cn": "西风定位机器人",
+      "en": "Zephyrobot",
+      "armor": "target",
+      "hasIcon": false
+    }
+  },
+  "supers": {
+    "AmericanParaDropSpecial": {
+      "cn": "空降部队",
+      "en": "Airborne",
+      "category": "Allied 盟军"
+    },
+    "BackwarpSpecial": {
+      "cn": "回溯",
+      "en": "Backwarp",
+      "category": "Allied 盟军"
+    },
+    "BlackWidowAlphaSpecial": {
+      "cn": "黑寡妇干扰机阿尔法",
+      "en": "Black Widow Alpha",
+      "category": "Allied 盟军"
+    },
+    "BlackWidowSpecial": {
+      "cn": "黑寡妇干扰机",
+      "en": "Black Widow",
+      "category": "Allied 盟军"
+    },
+    "BlackoutMissileSpecial": {
+      "cn": "断路导弹",
+      "en": "Blackout Missile",
+      "category": "Foehn 焚风"
+    },
+    "BlasticadeSpecial": {
+      "cn": "爆裂屏障",
+      "en": "Blasticade",
+      "category": "Foehn 焚风"
+    },
+    "BloodhoundsSpecial": {
+      "cn": "空降猎犬小队",
+      "en": "Bloodhounds",
+      "category": "Allied 盟军"
+    },
+    "BoidBlitzSpecial": {
+      "cn": "造物惩击",
+      "en": "Boid Blitz",
+      "category": "Foehn 焚风"
+    },
+    "ChaosTouchSpecial": {
+      "cn": "迷幻之触",
+      "en": "Chaos Touch",
+      "category": "Foehn 焚风"
+    },
+    "ChronoSphereSpecial": {
+      "cn": "超时空传送",
+      "en": "Chronoshift Pre",
+      "category": "Allied 盟军"
+    },
+    "ChronoboostSpecial": {
+      "cn": "超时空加速",
+      "en": "Chronoboost",
+      "category": "Allied 盟军"
+    },
+    "ChronoliftSpecial": {
+      "cn": "超时空起重机",
+      "en": "Chronolift",
+      "category": "Allied 盟军"
+    },
+    "CryomineSpawn": {
+      "cn": "冷冻地雷生成",
+      "en": "Cryomine Spawn",
+      "category": "Allied 盟军"
+    },
+    "CryoshotSpecial": {
+      "cn": "冰锥",
+      "en": "Cryoshot",
+      "category": "Allied 盟军"
+    },
+    "CryospearSpecial": {
+      "cn": "冰枪",
+      "en": "Cryospear",
+      "category": "Allied 盟军"
+    },
+    "DecoySquadronSpecial": {
+      "cn": "诱饵中队",
+      "en": "Decoy Squadron",
+      "category": "Foehn 焚风"
+    },
+    "DecoyTeamSpecial": {
+      "cn": "诱饵小队",
+      "en": "Decoy Team",
+      "category": "Foehn 焚风"
+    },
+    "DevourerSpecial": {
+      "cn": "吞并",
+      "en": "Devourer",
+      "category": "Foehn 焚风"
+    },
+    "DisruptorSpecial": {
+      "cn": "裂解防空塔",
+      "en": "Disruptor",
+      "category": "Soviet 苏联"
+    },
+    "DrakuvSpecial": {
+      "cn": "德拉库夫机动监狱",
+      "en": "Drakuv Prison Vehicle",
+      "category": "Soviet 苏联"
+    },
+    "EMPMineSpawn": {
+      "cn": "EMP地雷生成",
+      "en": "EMP Mine Spawn",
+      "category": "Soviet 苏联"
+    },
+    "EMPulsSpecial": {
+      "cn": "电磁脉冲",
+      "en": "EM Pulse",
+      "category": "Soviet 苏联"
+    },
+    "EliteReservesSpecial": {
+      "cn": "精英预备队",
+      "en": "Elite Reserves",
+      "category": "Soviet 苏联"
+    },
+    "FakeDominatorSpecial": {
+      "cn": "假心灵支配",
+      "en": "Fake Domination",
+      "category": "Epsilon 厄普西隆"
+    },
+    "FauxDominatorSpecial": {
+      "cn": "虚拟心灵支配",
+      "en": "Faux Domination",
+      "category": "Special 特殊"
+    },
+    "FlameTowerSpecial": {
+      "cn": "烈焰炮塔",
+      "en": "Flame Tower",
+      "category": "Soviet 苏联"
+    },
+    "ForceShieldSpecial": {
+      "cn": "力场护盾",
+      "en": "Force Shield",
+      "category": "Allied 盟军"
+    },
+    "GearChangeSpecial": {
+      "cn": "工厂停产维护",
+      "en": "Gear Change",
+      "category": "Soviet 苏联"
+    },
+    "GenomineSpawn": {
+      "cn": "基因地雷生成",
+      "en": "Genomine Spawn",
+      "category": "Epsilon 厄普西隆"
+    },
+    "GlacialScreenSpecial": {
+      "cn": "寒冰屏障",
+      "en": "Glacial Screen",
+      "category": "Allied 盟军"
+    },
+    "GoldenWindSpecial": {
+      "cn": "黄金之风",
+      "en": "Golden Wind",
+      "category": "Foehn 焚风"
+    },
+    "GreatTempestSpecial": {
+      "cn": "顶点暴风",
+      "en": "Great Tempest",
+      "category": "Foehn 焚风"
+    },
+    "HarbingerSpecial": {
+      "cn": "先锋炮艇机",
+      "en": "Harbinger",
+      "category": "Foehn 焚风"
+    },
+    "HijackersSpecial": {
+      "cn": "空降劫持者",
+      "en": "Hijackers",
+      "category": "Epsilon 厄普西隆"
+    },
+    "HunterSeekerSpecial": {
+      "cn": "猎杀机器人",
+      "en": "Hunter-Seeker",
+      "category": "Allied 盟军"
+    },
+    "IllusionSpecial": {
+      "cn": "暗影环绕",
+      "en": "Shadow Ring",
+      "category": "Epsilon 厄普西隆"
+    },
+    "InstantShelterSpecial": {
+      "cn": "应急战斗碉堡",
+      "en": "Instant Shelter",
+      "category": "Soviet 苏联"
+    },
+    "IronCurtainSpecial": {
+      "cn": "无敌",
+      "en": "Invulnerability",
+      "category": "Soviet 苏联"
+    },
+    "IrradiateBetaSpecial": {
+      "cn": "放射性装甲贝塔",
+      "en": "Irradiation Beta",
+      "category": "Soviet 苏联"
+    },
+    "IrradiateSpecial": {
+      "cn": "放射性装甲伽马",
+      "en": "Irradiation Gamma",
+      "category": "Soviet 苏联"
+    },
+    "KineticBarrierSpecial": {
+      "cn": "动能屏障",
+      "en": "Kinetic Barrier",
+      "category": "Epsilon 厄普西隆"
+    },
+    "KingsnakesSpecial": {
+      "cn": "王蛇战机",
+      "en": "Kingsnakes",
+      "category": "Allied 盟军"
+    },
+    "KnightfallSpecial": {
+      "cn": "天降神兵",
+      "en": "Knightfall",
+      "category": "Foehn 焚风"
+    },
+    "LibraCloneSpecial": {
+      "cn": "天秤复制人",
+      "en": "Libra Clones",
+      "category": "Epsilon 厄普西隆"
+    },
+    "LightningRodSpecial": {
+      "cn": "引雷针",
+      "en": "Lightning Rod",
+      "category": "Allied 盟军"
+    },
+    "LightningStormSpecial": {
+      "cn": "闪电风暴",
+      "en": "Lightning Storm",
+      "category": "Allied 盟军"
+    },
+    "MADMineSpecial": {
+      "cn": "M.A.D.地雷",
+      "en": "M.A.D. Mine",
+      "category": "Foehn 焚风"
+    },
+    "MagnetShiftSpecial": {
+      "cn": "磁力射线",
+      "en": "Magnetic Beam",
+      "category": "Epsilon 厄普西隆"
+    },
+    "MaintenanceSpecial": {
+      "cn": "建筑维护",
+      "en": "Maintenance",
+      "category": "Neutral 中立"
+    },
+    "MegaarenaSpecial": {
+      "cn": "巨齿鲨竞技场",
+      "en": "Megaarena",
+      "category": "Foehn 焚风"
+    },
+    "MercurySpecial": {
+      "cn": "墨丘利激光打击",
+      "en": "Mercury Strike",
+      "category": "Allied 盟军"
+    },
+    "MotorAmbushSpecial": {
+      "cn": "火炮机车突袭",
+      "en": "Motor Ambush",
+      "category": "Soviet 苏联"
+    },
+    "MutationSpecial": {
+      "cn": "基因震爆",
+      "en": "Geneburst",
+      "category": "Epsilon 厄普西隆"
+    },
+    "NanochargeSpecial": {
+      "cn": "纳米回复场",
+      "en": "Nanocharge",
+      "category": "Foehn 焚风"
+    },
+    "NanofiberSyncSpecial": {
+      "cn": "纳米纤维同步",
+      "en": "Nanofiber Sync",
+      "category": "Foehn 焚风"
+    },
+    "NavalMineSpecial": {
+      "cn": "水雷",
+      "en": "Naval Mine",
+      "category": "Soviet 苏联"
+    },
+    "NuclearPathSpecial": {
+      "cn": "核能奔涌",
+      "en": "Nuclear Path",
+      "category": "Soviet 苏联"
+    },
+    "NukeSpecial": {
+      "cn": "战术核弹攻击",
+      "en": "Tactical Nuke",
+      "category": "Soviet 苏联"
+    },
+    "OldIronCurtainSpecial": {
+      "cn": "老式无敌",
+      "en": "Old Invulnerability",
+      "category": "Soviet 苏联"
+    },
+    "OverchargeSpecial": {
+      "cn": "磁能过载",
+      "en": "Overcharge",
+      "category": "Soviet 苏联"
+    },
+    "PackAttackSpecial": {
+      "cn": "辐射四联空袭",
+      "en": "Pack Attack",
+      "category": "Soviet 苏联"
+    },
+    "PaladinAidSpecial": {
+      "cn": "圣骑士增援",
+      "en": "Paladin Aid",
+      "category": "Allied 盟军"
+    },
+    "ParaDropSpecial": {
+      "cn": "伞兵",
+      "en": "Paradrop",
+      "category": "Neutral 中立"
+    },
+    "PsychicDominatorSpecial": {
+      "cn": "心灵支配",
+      "en": "Domination",
+      "category": "Epsilon 厄普西隆"
+    },
+    "PsychicFlashSpecial": {
+      "cn": "心灵之火",
+      "en": "Psychic Flash",
+      "category": "Epsilon 厄普西隆"
+    },
+    "QuickFortSpecial": {
+      "cn": "速成坦克碉堡",
+      "en": "Quick Fort",
+      "category": "Epsilon 厄普西隆"
+    },
+    "RadAttackSpecial": {
+      "cn": "辐射空袭",
+      "en": "Rad Attack",
+      "category": "Soviet 苏联"
+    },
+    "RageInductorSpecial": {
+      "cn": "狂暴",
+      "en": "Rage",
+      "category": "Epsilon 厄普西隆"
+    },
+    "RavenSpecial": {
+      "cn": "侦察乌鸦",
+      "en": "Scout Raven",
+      "category": "Epsilon 厄普西隆"
+    },
+    "ReconSortieSpecial": {
+      "cn": "侦察扫描",
+      "en": "Recon Sortie",
+      "category": "Foehn 焚风"
+    },
+    "RegenDrugsSpecial": {
+      "cn": "恢复剂",
+      "en": "Regen Drugs",
+      "category": "Epsilon 厄普西隆"
+    },
+    "ReinfoPadSpecial": {
+      "cn": "增援空降",
+      "en": "Reinforcement",
+      "category": "Neutral 中立"
+    },
+    "RepairDroneSpecial": {
+      "cn": "维修无人机",
+      "en": "Repair Drone",
+      "category": "Soviet 苏联"
+    },
+    "RepairDronesSpecial": {
+      "cn": "双子维修机",
+      "en": "Repair Drones",
+      "category": "Soviet 苏联"
+    },
+    "RisenMonolithSpecial": {
+      "cn": "速成方尖碑",
+      "en": "Risen Monolith",
+      "category": "Epsilon 厄普西隆"
+    },
+    "RuinerSpecial": {
+      "cn": "压制飞碟",
+      "en": "Ruiner",
+      "category": "Epsilon 厄普西隆"
+    },
+    "SignalJammerSpecial": {
+      "cn": "信号干扰",
+      "en": "Signal Jammer",
+      "category": "Foehn 焚风"
+    },
+    "SmokebombsSpecial": {
+      "cn": "烟雾弹空袭",
+      "en": "Smoke Bombs",
+      "category": "Soviet 苏联"
+    },
+    "SonarPulseSpecial": {
+      "cn": "声呐脉冲",
+      "en": "Sonar Pulse",
+      "category": "Allied 盟军"
+    },
+    "SpinbladeSpecial": {
+      "cn": "加速旋塔",
+      "en": "Spinblade",
+      "category": "Foehn 焚风"
+    },
+    "SpyPlaneSpecial": {
+      "cn": "侦察机",
+      "en": "Spy Plane",
+      "category": "Soviet 苏联"
+    },
+    "SpySatSpecial": {
+      "cn": "侦察卫星",
+      "en": "Satellite Scan",
+      "category": "Allied 盟军"
+    },
+    "StasisGridSpawn": {
+      "cn": "静滞网格生成",
+      "en": "Stasis Grid Spawn",
+      "category": "Foehn 焚风"
+    },
+    "SweeperDropSpecial": {
+      "cn": "空降扫荡者无人机",
+      "en": "Sweeper Drop",
+      "category": "Foehn 焚风"
+    },
+    "TankDropSpecial": {
+      "cn": "空降坦克",
+      "en": "Tank Drop",
+      "category": "Soviet 苏联"
+    },
+    "TargetPainterSpecial": {
+      "cn": "目标锁定",
+      "en": "Target Painter",
+      "category": "Allied 盟军"
+    },
+    "TechMissileSpecial": {
+      "cn": "导弹攻击",
+      "en": "Missile Strike",
+      "category": "Neutral 中立"
+    },
+    "TerrorDropSpecial": {
+      "cn": "恐怖机器人降临",
+      "en": "Terror Drop",
+      "category": "Soviet 苏联"
+    },
+    "TickTrapSpecial": {
+      "cn": "毒爆虱陷阱",
+      "en": "Bloatick Trap",
+      "category": "Epsilon 厄普西隆"
+    },
+    "TimeFreezeSpecial": {
+      "cn": "时间静止",
+      "en": "The World (Time Freeze)",
+      "category": "Allied 盟军"
+    },
+    "ToxicStrikeSpecial": {
+      "cn": "剧毒空袭",
+      "en": "Toxic Strike",
+      "category": "Epsilon 厄普西隆"
+    },
+    "VisionSpecial": {
+      "cn": "心灵视界",
+      "en": "Vision",
+      "category": "Epsilon 厄普西隆"
+    },
+    "WallbusterSpecial": {
+      "cn": "壁垒杀手导弹",
+      "en": "Wallbuster",
+      "category": "Soviet 苏联"
+    },
+    "WarpMinersSpecial": {
+      "cn": "极限采矿车",
+      "en": "Ultra Miner",
+      "category": "Allied 盟军"
+    },
+    "WonderDrugsSpecial": {
+      "cn": "治疗剂",
+      "en": "Wonder Drugs",
+      "category": "Epsilon 厄普西隆"
+    },
+    "ZephyrBeaconSpecial": {
+      "cn": "西风定位机器人",
+      "en": "Zephyrobot",
+      "category": "Allied 盟军"
+    }
+  }
+}

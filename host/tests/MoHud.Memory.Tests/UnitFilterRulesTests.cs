@@ -48,4 +48,23 @@ public sealed class UnitFilterRulesTests
         Assert.Equal("ETNK", rules.NormalizeMorphId("ETNK2"));
         Assert.Equal("APOC", rules.NormalizeMorphId("APOC"));
     }
+
+    [Theory]
+    [InlineData("BOREKW", "BOREK")]
+    [InlineData("borekw", "BOREK")]
+    [InlineData("ARMAW", "ARMA")]
+    [InlineData("GHTNKW", "GHTNK")]
+    [InlineData("ROBOW", "ROBO")]
+    [InlineData("REAPL", "REAP")]
+    [InlineData("UMINW", "UMIN")]
+    [InlineData("MARAW", "MARA")]
+    [InlineData("COYOW", "COYO")]
+    [InlineData("MSAW", "MSA")]
+    [InlineData("ARCHW", "ARCH")]
+    public void MorphUnitMap_NormalizesAmphibiousWaterAndLandForms(string variantId, string expectedCanonicalId)
+    {
+        var rules = new UnitFilterRules();
+        Assert.Equal(expectedCanonicalId, rules.NormalizeMorphId(variantId));
+        Assert.Equal(expectedCanonicalId, rules.NormalizeMorphId(expectedCanonicalId));
+    }
 }

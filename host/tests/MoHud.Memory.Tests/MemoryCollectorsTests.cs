@@ -477,4 +477,74 @@ public sealed class MemoryCollectorsTests
         Assert.Equal("Chinese", player.Country);
         Assert.Equal("MapHouse1", player.Faction);
     }
+
+    [Fact]
+    public void UnitCollector_MergesAmphibiousWaterAndLandFormsIntoCanonicalBucket()
+    {
+        using var mem = new FakeMemoryReader();
+        mem.Alloc(0x00A80220u, 0x10000);
+
+        const uint housePtr = 0x10000000u;
+        const uint unitItemsPtr = 0x14000000u;
+        const uint borekPtr = 0x15000000u;
+        const uint borekw1Ptr = 0x15100000u;
+        const uint borekw2Ptr = 0x15200000u;
+        const uint reaplPtr = 0x15300000u;
+        const uint borekTypePtr = 0x16000000u;
+        const uint borekwTypePtr = 0x16100000u;
+        const uint reaplTypePtr = 0x16200000u;
+
+        mem.Alloc(unitItemsPtr, 0x40);
+        mem.Alloc(borekPtr, 0x800);
+        mem.Alloc(borekw1Ptr, 0x800);
+        mem.Alloc(borekw2Ptr, 0x800);
+        mem.Alloc(reaplPtr, 0x800);
+        mem.Alloc(borekTypePtr, 0x1000);
+        mem.Alloc(borekwTypePtr, 0x1000);
+        mem.Alloc(reaplTypePtr, 0x1000);
+
+        mem.WriteUInt32(YrOffsets.UnitArray + YrOffsets.VecItems, unitItemsPtr);
+        mem.WriteInt32(YrOffsets.UnitArray + YrOffsets.VecCount, 4);
+        mem.WriteInt32(YrOffsets.UnitArray + YrOffsets.VecCapacity, 8);
+        mem.WriteUInt32(unitItemsPtr + 0, borekPtr);
+        mem.WriteUInt32(unitItemsPtr + 4, borekw1Ptr);
+        mem.WriteUInt32(unitItemsPtr + 8, borekw2Ptr);
+        mem.WriteUInt32(unitItemsPtr + 12, reaplPtr);
+
+        void WriteUnit(uint objPtr, uint typePtr, string id, int maxHp, int hp, float vet)
+        {
+            mem.WriteByte(objPtr + YrOffsets.ObjIsAlive, 1);
+            mem.WriteInt32(objPtr + YrOffsets.ObjHealth, hp);
+            mem.WriteUInt32(objPtr + YrOffsets.TechnoOwner, housePtr);
+            mem.WriteSingle(objPtr + YrOffsets.TechnoVeterancy, vet);
+            mem.WriteUInt32(objPtr + YrOffsets.UnitTypePtr, typePtr);
+            mem.WriteAscii(typePtr + YrOffsets.TypeId, id);
+            mem.WriteInt32(typePtr + YrOffsets.TypeStrength, maxHp);
+            mem.WriteByte(typePtr + YrOffsets.TypeSpawned, 0);
+        }
+
+        // 1 辆陆地 BOREK（老兵） + 2 辆水上 BOREKW（其中 1 辆精英） + 1 辆陆上 REAPL
+        WriteUnit(borekPtr, borekTypePtr, "BOREK", 500, 400, 1.0f);
+        WriteUnit(borekw1Ptr, borekwTypePtr, "BOREKW", 500, 500, 0.0f);
+        WriteUnit(borekw2Ptr, borekwTypePtr, "BOREKW", 500, 300, 2.0f);
+        WriteUnit(reaplPtr, reaplTypePtr, "REAPL", 420, 420, 1.0f);
+
+        var collector = new UnitCollector(new MoHud.Memory.Rules.UnitFilterRules());
+        var result = collector.Collect(mem, new HashSet<uint> { housePtr });
+
+        Assert.Equal(0, result.SkippedCount);
+        var units = result.ByOwner[housePtr];
+        Assert.Equal(2, units.Count);
+
+        var borek = Assert.Single(units, u => u.Id == "BOREK");
+        Assert.Equal(3, borek.Count);
+        Assert.Equal(1200, borek.Hp);
+        Assert.Equal(1500, borek.MaxHp);
+        Assert.Equal(2, borek.Veterancy);
+
+        var reap = Assert.Single(units, u => u.Id == "REAP");
+        Assert.Equal(1, reap.Count);
+        Assert.Equal(420, reap.Hp);
+        Assert.Equal(1, reap.Veterancy);
+    }
 }

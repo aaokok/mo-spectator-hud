@@ -3,7 +3,7 @@
 # MO Spectator HUD
 ### 《心灵终结 3.3.6》实时观战 HUD 与赛事导播系统
 
-[![Release](https://img.shields.io/badge/Release-v1.0.0-0EA5E9?style=flat-square)](https://github.com/aaokok/mo-spectator-hud/releases)
+[![Release](https://img.shields.io/badge/Release-v1.0.1-0EA5E9?style=flat-square)](https://github.com/aaokok/mo-spectator-hud/releases)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6?style=flat-square&logo=windows&logoColor=white)](https://github.com/aaokok/mo-spectator-hud)
 [![Game](https://img.shields.io/badge/Game-Mental%20Omega%203.3.6-E63946?style=flat-square)](https://mentalomega.com)
 [![Stack](https://img.shields.io/badge/Stack-.NET%208%20%2B%20React%2019-512BD4?style=flat-square)](https://dotnet.microsoft.com)
@@ -48,12 +48,12 @@
 ![游戏窗口化设置示例](docs/images/windowed-mode.png)
 
 ### 2. 下载便携版
-前往 [GitHub Releases](https://github.com/aaokok/mo-spectator-hud/releases) 下载 `v1.0.0` 压缩包（已采用单文件打包，解压后根目录仅有唯一主程序 `MoHud.Desktop.exe`）：
+前往 [GitHub Releases](https://github.com/aaokok/mo-spectator-hud/releases) 下载 `v1.0.1` 压缩包（已采用单文件打包，解压后根目录仅有唯一主程序 `MoHud.Desktop.exe`）：
 
 | 版本 | 压缩包名称 | 约计体积 | 说明 |
 |---|---|---|---|
-| **独立便携版（推荐）** | `MO-Spectator-HUD-v1.0.0-win-x64-standalone.zip` | ~74 MB | **免装 .NET 8 运行时**，解压即用，适合绝大多数玩家与主播 |
-| 轻量便携版 | `MO-Spectator-HUD-v1.0.0-win-x64-framework.zip` | ~5.5 MB | 需系统已安装 [.NET 8 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/8.0)，适合已有环境或后续轻量更新 |
+| **独立便携版（推荐）** | `MO-Spectator-HUD-v1.0.1-win-x64-standalone.zip` | ~74 MB | **免装 .NET 8 运行时**，解压即用，适合绝大多数玩家与主播 |
+| 轻量便携版 | `MO-Spectator-HUD-v1.0.1-win-x64-framework.zip` | ~5.5 MB | 需系统已安装 [.NET 8 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/8.0)，适合已有环境或后续轻量更新 |
 
 ### 3. 启动使用
 1. 解压压缩包至任意非系统保护目录（建议避开 `Program Files`），双击根目录唯一的 **`MoHud.Desktop.exe`**；
@@ -124,6 +124,7 @@ mo-spectator-hud/
 - [01 · 架构与接口契约](docs/01-架构与接口契约.md)
 - [02 · 逆向地址与内存布局速查](docs/02-逆向地址与内存布局速查.md)
 - [03 · 解耦规范与扩展指南](docs/03-V2解耦规范与扩展指南.md)
+- [04 · MO 3.3.6 单位与支援技能 ID 对照表](docs/04-MO336单位与支援技能ID对照表.md)
 - [更新日志 (CHANGELOG.md)](CHANGELOG.md)
 
 </details>

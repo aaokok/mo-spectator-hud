@@ -28,6 +28,7 @@ public sealed class UnitFilterRules
 
     private static readonly Dictionary<string, string> DefaultMorphToCanonical = new(StringComparer.OrdinalIgnoreCase)
     {
+        // 部署变形次形态（Convert.Deploy）
         ["DEVOD"] = "DEVO",
         ["ETNK2"] = "ETNK",
         ["BASS2"] = "BASS",
@@ -41,7 +42,19 @@ public sealed class UnitFilterRules
         ["ROADR2"] = "ROADR",
         ["ARCH2"] = "ARCH",
         ["AHVYBOT2B"] = "AHVYBOT2",
-        ["SIREN2"] = "SIREN"
+        ["SIREN2"] = "SIREN",
+
+        // 两栖水陆转换态（Ares Convert.Water / Convert.Land）
+        ["BOREKW"] = "BOREK",
+        ["ARMAW"] = "ARMA",
+        ["GHTNKW"] = "GHTNK",
+        ["ROBOW"] = "ROBO",
+        ["REAPL"] = "REAP",
+        ["UMINW"] = "UMIN",
+        ["MARAW"] = "MARA",
+        ["COYOW"] = "COYO",
+        ["MSAW"] = "MSA",
+        ["ARCHW"] = "ARCH"
     };
 
     private readonly string? _iniPath;

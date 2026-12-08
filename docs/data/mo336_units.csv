@@ -1,0 +1,1722 @@
+﻿seq,id,name_cn,name_en,armor,section_l1,section_l2,section_l3,in_hud_manifest,has_hud_icon,hud_cat
+16,E2,动员兵,Conscript,flak_t1,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv
+17,FLAKT,防空步兵,Flak Trooper,flak_t1,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv
+18,DOG,苏联军犬,Soviet Attack Dog,animal,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:multi
+19,SENGINEER,苏联工程师,Soviet Engineer,engi,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv
+20,SHK,磁暴步兵,Tesla Trooper,shk,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv
+21,FLAMER,喷火工兵,Pyro,fire,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv
+22,MOTOR,火炮机车,Mortar Quad,mort,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv
+23,IVAN,疯狂伊文,Crazy Ivan,ivan,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv
+24,DESO,辐射工兵,Desolator,deso,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv
+25,DESOR,辐射根除者,Eradicator,erad,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv
+26,SHOCK,闪流步兵,Shock Trooper,shk,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv
+27,SBTR,破坏者,Saboteur,engi,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv
+28,ARSO,纵火狂,Arsonist,arso,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv
+29,GYRO,旋翼飞行兵,Gyrocopter,f_rock,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv
+30,VOLKOV,沃尔科夫,Volkov,c_hero,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv:hero:one
+31,CHITZ,契特卡伊,Chitzkoi,c_hero2,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv:hero:one
+32,MORALES,莫拉莱斯,Morales,moral,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv:hero:one
+33,YUNRU,云茹,Yunru,yunru,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv:hero:one
+73,CYBO,半机械人先驱,Cyborg Vanguard,cyborg,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:gen
+90,BIKE,伊文摩托兵,Ivan Biker,mort,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,False,
+91,REZNOV,雷泽诺夫,Col. Reznov,tany,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:gen:one
+92,KRUKOV,库可夫,Col. Krukov,krukov,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:gen:hero:one
+142,TERROR,伊文实习兵（伊文驾驶员）,Ivan Cadet (Ivan Pilot),flak,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,False,
+143,AIMORA,莫拉莱斯（AI）,Morales (AI),moral,步兵 / Infantry,苏联步兵 / Soviet Infantry,,True,True,inf:sv:one
+0,E1,盟军大兵,G.I.,flak_t1,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al
+1,GGI,守卫大兵,Guardian G.I.,flak_t1,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al
+2,ADOG,盟军军犬,Allied Attack Dog,animal,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:multi
+3,ENGINEER,盟军工程师,Allied Engineer,engi,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al
+4,ENFO,光棱攻城兵,Siege Cadre,plate,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al
+5,JUMPJET,火箭飞行兵,Rocketeer,f_rock,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al
+6,GHOST,海豹突击队,Navy SEAL,flak,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al
+7,SPY,间谍,Spy,engi,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al
+8,CLEG,超时空军团兵,Chrono Legionnaire,chro,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al
+9,AMEDIC,军医,Field Medic,medic,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al
+10,RIOT,镇暴部队,Riot Trooper,riot,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al
+11,SNIPE,狙击手,Sniper,flak,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al
+12,SUPR,反转士,Suppressor,supr,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al
+13,TANY,谭雅,Tanya,tany,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al:hero:one
+14,SIEG,西格弗里德,Siegfried,sieg,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al:hero:one
+15,ARMR,友川纪夫,Norio,f_hero,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al:hero:one
+138,AICLEG,超时空军团兵（AI）,Chrono Legionnaire (AI),chro,步兵 / Infantry,盟军步兵 / Allied Infantry,,True,True,inf:al
+34,INIT,新兵,Initiate,flak_t1,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:ep
+35,HARP,弓箭手,Archer,flak_t1,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:ep
+36,YENGINEER,厄普西隆工程师,Epsilon Engineer,engi,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:ep
+37,MOTHRA,侦察乌鸦,Scout Raven,f_mothra,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:gen
+38,YDOG,精怪,Spook,animal,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:multi
+39,KAOS,毒爆虱,Bloatick,kaos,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:ep
+40,BRUTE,狂兽人,Brute,brute,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:ep
+41,YURI,心灵专家,Epsilon Adept,yuri,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:multi
+42,YURIPR,心灵精英,Epsilon Elite,yuri,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:multi
+43,DUNE,沙丘骑兵,Dunerider,dune,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:ep
+44,STALKER,梦魇行者,Stalker,stalker,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:ep
+45,INTRUDER,渗透者,Infiltrator,engi,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:ep
+46,HIJACKER,劫持者,Hijacker,engi,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:multi
+47,VIRUS,病毒狙击手,Virus,viru,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:ep
+48,ASSN,拉恩,Rahn,rahn,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:multi:hero:one
+49,UNDER,马尔翁,Malver,under,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:ep:hero:one
+50,LIBRA,天秤,Libra,libra,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:ep:hero:one
+51,RHAD,拉什迪,Rashidi,tany,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:gen
+72,SCRG,天灾突袭兵,Scourge,plate,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:ep
+78,LIBRC,天秤复制人,Libra Clone,librc,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:gen:clone
+148,REPU,磁震恶徒,Repulsor,repu,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,True,inf:ep
+149,SAVG,蛮兽人,Savage,brute,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,False,
+150,PROS,异教,Proselyte,none,步兵 / Infantry,厄普西隆步兵 / Epsilon Infantry,,True,False,
+52,KNIGHT,铁骑兵,Knightframe,n_knight,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo
+53,KINGS,皇家骑兵,Kingsframe,n_plate,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:gen:sync
+54,COVE,长枪战士,Lancer,n_cove,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo
+55,RAIL,轨道炮战士,Railguneer,n_plate,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:gen:sync
+56,FENGINEER,焚风工程师,Foehn Engineer,n_engi,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo
+57,CLAIR,千里眼机器人,Clairvoyant,n_clair,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo
+58,DUPL,增殖机器人,Duplicant,n_dupl,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,False,
+59,HUNTR,女猎手,Huntress,n_huntr,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo
+60,DEVI,迷幻猎手,Deviatress,n_devi,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,False,
+61,SYNC,同步浪人,Syncronin,n_sync,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo
+62,SYNC_N,同步忍者,Syncronaut,n_sync2,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:gen:sync
+63,WASP,刺蜂行者,Neonwasp,f_rock,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo
+64,ZORB,气压球使徒,Zorbtrotter,n_zorb,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo
+65,ZORB_N,气压球晋升者,Zorbfloater,n_zorb2,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:gen:sync
+66,BANE,巨人克星,Giantsbane,n_bane,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo
+67,BANE_N,天神克星,Godsbane,n_plate,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:gen:sync
+68,SIBFIN,菲因,Fin,sib_fin,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo:hero:one
+69,SICALI,阿莉兹,Alize,sib_ali,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo:hero:one
+70,EUREKA,优莱卡,Eureka,eureka,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo:hero:one
+71,URAGAN,乌拉甘,Uragan,f_hero,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo:hero:one
+144,D_KNIGHT,铁骑兵诱饵,Decoy Knightframe,h_knight,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo
+145,D_COVE,长枪战士诱饵,Decoy Lancer,h_cove,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo
+146,D_CLAIR,千里眼机器人诱饵,Decoy Clairvoyant,h_clair,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo
+147,CLAIRAI,千里眼机器人（AI）,Clairvoyant (AI),n_clair,步兵 / Infantry,焚风步兵 / Foehn Infantry,,True,True,inf:fo
+74,CBRIS,太空特种兵,Space Commando,c_hero,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+75,CYCOM,半机械特种兵,Cyborg Commando,c_hero2,步兵 / Infantry,其他步兵 / Others Infantry,,True,True,inf:gen:hero:one
+76,LUNR,月球飞行兵,Cosmonaut,f_rock,步兵 / Infantry,其他步兵 / Others Infantry,,True,True,inf:gen
+77,SLAV,奴隶工人,Slave Worker,slav,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+79,YURIX,尤里,Yuri,sieg,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+80,CTECH,技师,Technician,none,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+81,CTECHM,M.A.D.M.A.N.技师,M.A.D. Technician,none,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+82,EINS,爱因斯坦,Albert Einstein,none,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+83,RMNV,罗曼诺夫总理,Premier Romanov,none,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+84,PRES,杜根总统,President Dugan,none,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+85,CARV,卡维利将军,General Carville,none,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+86,SSRV,秘密保镖,Secret Service,flak,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+87,PENTGENX,盟军将军,General Allied,none,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+88,BLACKGEN,天蝎组织将军,General Cell,none,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+89,VLADIMIRX,苏联将军,General Soviet,none,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+139,ARND,法兰克福特,Arnie Frankfurter,c_hero2,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+140,STLN,史泰龙,Sammy Stallion,tany,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+141,CLNT,克林特·西木,Flint Westwood,tany,步兵 / Infantry,其他步兵 / Others Infantry,,True,False,
+116,CIV1,黄衣女子,Civilian Fem Yellow,none,步兵 / Infantry,平民 / Civilian,,True,False,
+117,CIV3,棕衣男子,Civilian Male Brown,none,步兵 / Infantry,平民 / Civilian,,True,False,
+118,CIV2,白衣男子A,Civilian Male White A,none,步兵 / Infantry,平民 / Civilian,,True,False,
+119,CIV4,得克萨斯人A,Civilian Texan A,none,步兵 / Infantry,平民 / Civilian,,True,False,
+120,CIVBBR,棒球运动员A,Civilian Baseball Player A,none,步兵 / Infantry,平民 / Civilian,,True,False,
+121,CIVA,得克萨斯人B,Civilian Texan B,none,步兵 / Infantry,平民 / Civilian,,True,False,
+122,CIVB,得克萨斯人C,Civilian Texan C,none,步兵 / Infantry,平民 / Civilian,,True,False,
+123,CIVC,得克萨斯人D,Civilian Texan D,none,步兵 / Infantry,平民 / Civilian,,True,False,
+124,CIVBBP,棒球运动员B,Civilian Baseball Player B,none,步兵 / Infantry,平民 / Civilian,,True,False,
+125,CIVBFM,沙滩胖男,Civilian Beach Fat Male,none,步兵 / Infantry,平民 / Civilian,,True,False,
+126,CIVBF,沙滩女子A,Civilian Beach Female A,none,步兵 / Infantry,平民 / Civilian,,True,False,
+127,CIVBTM,沙滩瘦男,Civilian Beach Thin Male,none,步兵 / Infantry,平民 / Civilian,,True,False,
+128,CIVSFM,雪地胖男A,Civilian Snow Fat Male A,none,步兵 / Infantry,平民 / Civilian,,True,False,
+129,CIVSF,雪地女子A,Civilian Snow Female A,none,步兵 / Infantry,平民 / Civilian,,True,False,
+130,CIVSTM,雪地瘦男,Civilian Snow Thin Male,none,步兵 / Infantry,平民 / Civilian,,True,False,
+131,CIVX1,白衣女子,Civilian Fem White,none,步兵 / Infantry,平民 / Civilian,,True,False,
+132,CIVX2,白衣男子B,Civilian Male White B,none,步兵 / Infantry,平民 / Civilian,,True,False,
+133,CIVX3,绿衣男子,Civilian Male Green,none,步兵 / Infantry,平民 / Civilian,,True,False,
+134,CIVX4,沙滩女子B,Civilian Beach Female B,none,步兵 / Infantry,平民 / Civilian,,True,False,
+135,CIVX5,雪地女子B,Civilian Snow Female B,none,步兵 / Infantry,平民 / Civilian,,True,False,
+136,CIVX6,雪地女子C,Civilian Snow Female C,none,步兵 / Infantry,平民 / Civilian,,True,False,
+137,CIVX7,雪地胖男B,Civilian Snow Fat Male B,none,步兵 / Infantry,平民 / Civilian,,True,False,
+93,MUMY,木乃伊,Mummy,animal,步兵 / Infantry,动物 / Animal,,True,False,
+94,DNOA,暴龙,Animal T-Rex,animal_b,步兵 / Infantry,动物 / Animal,,True,False,
+95,DNOB,雷龙,Animal Brontosaurus,animal_b,步兵 / Infantry,动物 / Animal,,True,False,
+96,COW,奶牛,Animal Cow,animal,步兵 / Infantry,动物 / Animal,,True,False,
+97,PIG,猪,Animal Pig,animal,步兵 / Infantry,动物 / Animal,,True,False,
+98,SEL,海豹,Animal Seal,animal,步兵 / Infantry,动物 / Animal,,True,False,
+99,BISON,野牛,Animal Bison,animal,步兵 / Infantry,动物 / Animal,,True,False,
+100,DEER,麋鹿,Animal Deer,animal,步兵 / Infantry,动物 / Animal,,True,False,
+101,SHEEP,公羊,Animal Sheep,animal,步兵 / Infantry,动物 / Animal,,True,False,
+102,TAPIR,貘,Animal Tapir,animal,步兵 / Infantry,动物 / Animal,,True,False,
+103,HYENA,鬣狗,Animal Hyena,animal,步兵 / Infantry,动物 / Animal,,True,False,
+104,ALL,鳄鱼,Animal Alligator,animal,步兵 / Infantry,动物 / Animal,,True,False,
+105,POLARB,北极熊,Animal Polar Bear,animal,步兵 / Infantry,动物 / Animal,,True,False,
+106,JOSH,猴子,Animal Monkey,animal,步兵 / Infantry,动物 / Animal,,True,False,
+107,CAML,骆驼,Animal Camel,animal,步兵 / Infantry,动物 / Animal,,True,False,
+108,ELEPHANT,大象,Animal Elephant,animal_b,步兵 / Infantry,动物 / Animal,,True,False,
+109,GBEAR,灰熊,Animal Grizzly Bear,animal,步兵 / Infantry,动物 / Animal,,True,False,
+110,LION,狮子,Animal Lion,animal,步兵 / Infantry,动物 / Animal,,True,True,inf:multi
+111,TIGER,老虎,Animal Tiger,animal,步兵 / Infantry,动物 / Animal,,True,False,
+112,WTIGR,白老虎,Animal Tiger White,animal,步兵 / Infantry,动物 / Animal,,True,False,
+113,KANGAROO,袋鼠,Animal Kangaroo,animal,步兵 / Infantry,动物 / Animal,,True,False,
+114,CDOG,狗,Animal Dog,animal,步兵 / Infantry,动物 / Animal,,True,False,
+115,BEETLE,巨型甲虫,Animal Giant Beetle,animal_b,步兵 / Infantry,动物 / Animal,,True,False,
+31,SMCV,苏联机动建设车,Soviet Construction Vehicle,mcv,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+32,SCAR,猛虎装甲运输车,Tigr APC,medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+33,HARV,武装采矿车,War Miner,harvester,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+34,HTNK,犀牛重型坦克,Rhino Heavy Tank,medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+35,JTNK,捷豹战斗坦克,Jaguar Battle Tank,medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+36,CTNK,麒麟强袭坦克,Qilin Assault Tank,medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+37,HTK,半履带车,Halftrack,light,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+38,DRON,恐怖机器人,Terror Drone,tdrn,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv:morph
+39,BOREK,破坏神载具,Borillo,heavy,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+40,SCHP,劫掠者武装直升机,Vulture,f_medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+41,BGGY,自爆吉普车,Bomb Buggy,bggy,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+42,DTRUCK,自爆卡车,Demolition Truck,bggy,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+43,BURA,布拉提诺火箭车,Buratino,light,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv:morph
+44,V3,飞毛腿导弹发射车,Scud Launcher,gcarr,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+45,TTNK,磁能巡航坦克,Tesla Cruiser,ttnk,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+46,WOLF,猎狼犬直升机,Wolfhound,f_medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+47,APOC,灾厄坦克,Catastrophe Tank,heavy,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+48,EMPR,女娲加农炮,Nuwa Cannon,empr,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+49,SENT,哨兵防空车,Sentinel,medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+50,EDRN,蜻蜓无人机,Dragonfly,f_edrn,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+51,RAVA,德拉库夫机动监狱,Drakuv Prison Vehicle,heavy,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+52,CNTR,百夫长攻城机甲,Centurion Siege Crawler,cntr,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv:one
+53,MWF,斯大林之拳,Stalin's Fist,mcv,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv:one
+54,ZEP,基洛夫飞艇,Kirov Airship,f_medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+55,SAPC,野牛运输艇,Zubr Transport,s_trans,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,shi:multi
+56,SUB,台风攻击潜艇,Typhoon Attack Sub,s_heavy,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,shi:sv:morph
+57,SWLF,海狼炮艇,Seawolf Gunboat,s_medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,shi:sv
+58,DRED,库兹涅佐夫无畏舰,Kuznetsov Dreadnought,s_capital,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,shi:sv
+59,AKULA,阿库拉导弹潜艇,Akula Missile Sub,s_capital,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,shi:sv
+60,SDRN,维修无人机,Repair Drone,sdrn,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:gen
+61,SYCKLE,镰刃摩托车,Syckle,bike,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:gen
+62,ARMA,犰狳重型载具,Armadillo,heavy,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+95,ICBM,白杨M发射台,Topol-M,medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+100,MAMM,天启坦克,Apocalypse Tank,apoc,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:gen
+101,FDRON,怒焰地雷无人机,Fury Drone,tdrn,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+102,IDRAG,铁龙坦克,Iron Dragon,medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:gen
+135,KAMAZ,卡玛兹卡车,Kamaz Truck,car,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+140,FLATA,飞毛腿导弹运输车A,Scud Transport A,car,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+161,BOREKW,破坏神载具（水上）,Borillo (Water),heavy,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+167,ICBMWO,白杨M发射台（未载弹）,Topol-M (No Rocket),medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+208,GRUMBLE,轰鸣防空导弹,Grumble,grum,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:gen
+215,DBOAT,烈蚊自爆快艇,Mosquito Demoboat,s_scorch,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,shi:sv
+217,PERUN,佩龙旗舰,Perun Flagship,f_heroic,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+218,REAP,收割巡逻艇,Reaper Corvette,s_reap,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,shi:sv
+219,REAPL,收割巡逻艇（陆上）,Reaper (Land),s_reap,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+271,BURA2,布拉提诺火箭车（散射态）,Buratino (Spread),light,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv:morph
+279,SUB2,台风攻击潜艇（电磁炮态）,Typhoon (Tesla),s_heavy,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,shi:sv:morph
+280,TNKKIL,坦克歼击车,Tank Killer,medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+281,HCAN,九头蛇炮,Hydra Cannon,medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+284,SCHPAI,劫掠者武装直升机（AI）,Vulture (AI),f_medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv
+285,DRON2,恐怖机器人（不主动攻击态）,Terror Drone (No Attack),tdrn,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,True,veh:sv:morph
+302,MADU,M.A.D.坦克,Old M.A.D. Tank,bggy,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+303,OTRK,旧自爆卡车,Old Demo Truck,bggy,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+304,KSNK,重型坦克,Old Heavy Tank,medium,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+305,MAMU,猛犸坦克,Old Mammoth Tank,heavy,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+306,V2,V2火箭发射车,Old V2 Launcher,gcarr,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+334,FLATB,飞毛腿导弹运输车B,Scud Transport B,car,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+335,FLATC,飞毛腿导弹运输车C,Scud Transport C,car,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+347,HORV,武装采矿车（倒矿态）,War Miner (No Back),harvester,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+357,ARMAW,犰狳重型载具（水上）,Armadillo (Water),heavy,载具 / Vehicle,苏联载具 / Soviet Vehicle,,True,False,
+0,AMCV,盟军机动建设车,Allied Construction Vehicle,mcv,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+1,AHMV,武装悍马车,Airborne Humvee,light,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+2,CMIN,超时空采矿车,Chrono Miner,cmin,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+3,MTNK,骑士中型坦克,Cavalier Medium Tank,medium,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+4,KTNK,河童悬浮坦克,Kappa Hover Tank,medium,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+5,ETNK,斗牛犬轻型坦克,Bulldog Light Tank,medium,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al:morph
+6,FV,斯特瑞克步兵战车,Stryker IFV,light,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+7,AMC,执政官装甲步兵车,Archon AMC,medium,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+8,UMIN,极限采矿车,Ultra Miner,umin,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+9,ROBO,机器人坦克,Robot Tank,r_light,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+10,SHAD,千里马运输直升机,Stallion Transport,f_shad,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+11,MGTK,幻影坦克,Mirage Tank,medium,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+12,COMA,战鹰直升机,Warhawk,f_medium,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+13,HOWI,西风火炮,Zephyr Artillery,medium,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+14,BASS,雅典娜炮,Athena Cannon,athena,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al:morph
+15,ABRM,艾布拉姆斯坦克,Abrams Tank,heavy,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+16,AERO,天火防空坦克,Aeroblaze,medium,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al:morph
+17,SREF,光棱坦克,Prism Tank,light,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+18,CHRTNK,冥卫坦克,Charon Tank,charon,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al:morph
+19,THOR,雷神炮艇,Thor Gunship,f_thor,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+20,VCARR,冰雹平台,Hailstorm,gcarr,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+21,BLZZ,暴风雪坦克,Blizzard Tank,blzz,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+22,BFRT,玄武战斗要塞,Battle Tortoise,bfrt,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+23,LCRF,旅行者运输艇,Voyager Transport,s_trans,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,shi:multi
+24,DEST,地平线驱逐舰,Horizon Destroyer,s_heavy,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,shi:al
+25,DLPH,海豚,Dolphin,s_seamon,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,shi:al
+26,AEGIS,神盾巡洋舰,Aegis Cruiser,s_medium,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,shi:al
+27,CARRIER,企业航空母舰,Enterprise Aircraft Carrier,s_capital,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,shi:al
+28,HCRUIS,三叉戟战列舰,Trident Battleship,s_heavy,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,shi:al
+29,AHVYBOT,未来坦克X-0,Future Tank X-0,r_heavy,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:gen
+30,CHRP,超时空监狱,Chrono Prison,prison,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:gen
+96,SHINBOT,新型长剑毁灭装甲,Shin Tsurugi Decimator,r_heavy,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,False,
+97,AMWC,科技卡车A,Tech Truck A,car,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,False,
+99,AMWB,科技卡车B,Tech Truck B,car,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,False,
+103,CRYO,冷冻直升机,Cryocopter,f_cryoc,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+104,AMWD,科技卡车C,Tech Truck C,car,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,False,
+172,PANTHER,圣骑士猎杀坦克,Paladin Tank Hunter,heavy,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:gen
+176,SUNB,猎杀机器人,Hunter-Seeker,f_hskr,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,False,
+180,STARDUSTB,悖论引擎,The Paradox Engine,f_paradox,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,False,
+191,QUICK,跃迁载具,Quickshifter,phal,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:gen
+213,AHVYBOT2,未来坦克阿尔法,Future Tank Alpha,r_heavy,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:gen:morph
+216,SIREN,塞壬护卫舰,Siren Frigate,s_siren,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,shi:al:morph
+221,MECHA,天狗机器人,Robo Tengu,r_light,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,False,
+227,ROBOW,机器人坦克（水上）,Robot Tank (Water),r_light,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,shi:al
+277,AHVYBOT2B,未来坦克阿尔法（粒子撞击炮态）,F-Tank Alpha (Cannon),r_heavy,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:gen:morph
+278,ETNK2,斗牛犬轻型坦克（目标锁定器态）,Bulldog (Painter),medium,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al:morph
+282,CHRTNK2,冥卫坦克（不主动攻击态）,Charon Tank (No Attack),charon,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al:morph
+287,TENGU,长剑步兵装甲,Tsurugi Powersuit,tengu,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+299,SIREN2,塞壬护卫舰（反转力场态）,Siren (Shield),s_siren2,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,shi:gen:morph
+307,ARTY,远程火炮,Old Artillery,medium,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,False,
+308,RANGER,巡逻车,Old Ranger,light,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,False,
+309,MGG,机动黑幕产生器,Old Mobile Gap,oxid,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,False,
+310,LONGBO,长弓直升机,Old Longbow,f_medium,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,False,
+336,BASS2,雅典娜炮（不主动攻击态）,Athena Cannon (No Attack),athena,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al:morph
+346,CMON,超时空采矿车（倒矿态）,Chrono Miner (No Back),cmin,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,False,
+351,UMON,极限采矿车（倒矿态）,Ultra Miner (No Back),umin,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,False,
+352,UMINW,极限采矿车（水上）,Ultra Miner (Water),umin,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+354,CRYOAI,冷冻直升机（AI）,Cryocopter (AI),f_cryoc,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+355,AERO2,天火防空坦克（狙击模式）,Aeroblaze (Long),medium,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al:morph
+358,F_KSNAK,王蛇战机传送节点,Kingsnake Warp,target,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,False,
+359,AITHOR,雷神炮艇（AI）,Thor Gunship (AI),f_thor,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+360,AIHOWI,西风火炮（AI）,Zephyr Artillery (AI),medium,载具 / Vehicle,盟军载具 / Allies Vehicle,,True,True,veh:al
+63,PCV,厄普西隆机动建设车,Epsilon Construction Vehicle,mcv,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+64,SALA,火蜥蜴空中战舰,Salamander,f_medium,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:gen
+65,XPCV,假厄普西隆机动建设车,Fake Epsilon MCV,mcv,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep:one
+66,YMIN,幽灵采矿车,Ghost Miner,cmin,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+67,QUAD,迷雾机动车,Hazequad,r_haze,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+68,LTNK,鞭打者轻型坦克,Lasher Light Tank,medium,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+69,STNK,奥普斯定制坦克,Opus Custom Tank,medium,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+70,QTNK,螳螂拼装坦克,Mantis Scrap Tank,mantis,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+71,YTNK,加特林坦克,Gatling Tank,light,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+72,STING,毒刺无人载具,Stinger,r_light,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+73,TRIKE,极速三轮摩托车,Speeder Trike,light,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep:morph
+74,DRIL,钻地运输车,Driller APC,dril,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+75,SHADOW,魔影坦克,Shadow Tank,medium,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep:morph
+76,MARA,掠夺者坦克,Marauder,mara,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+77,TELE,磁控坦克,Magnetron,medium,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+78,COYO,氧化者防空支援车,Oxidizer,oxid,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+79,SCAV,暴君,Tyrant,scav,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+80,PLAG,瘟疫投石机,Plague Splatter,splat,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+81,DEVO,巨像,Colossus,heavy,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep:morph
+82,BASIL,毒蜥空中战舰,Basilisk,f_medium,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+83,YAHCR,炼狱防空平台,Gehenna Platform,gcarr,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+84,MIND,心灵之主,Mastermind,mind,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+85,DISK,入侵飞碟,Invader,f_light,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+86,YHVR,神舟运输艇,Mandjet Transport,s_yhvr,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,shi:multi
+87,SLED,食人鱼迷你潜艇,Piranha Minisub,s_medium,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,shi:ep
+88,SQD,巨型乌贼,Giant Squid,s_seamon,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,shi:ep
+89,BSUB,瘟神弹道潜艇,Resheph Ballistic Sub,s_capital,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,shi:ep
+90,GOTTER,空中要塞伊利卡拉,Aerial Fortress Irkalla,f_gotter,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep:one
+91,NAUT,鹦鹉螺磁力潜艇,Nautilus Magnetic Sub,s_naut,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,shi:ep
+98,UTOPIA,乌托邦载具,Utopia Transport Pod,light,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,False,
+162,MARAW,掠夺者坦克（水上）,Marauder (Water),mara,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+163,HEPH,冥府守护神,Ganzir Defender,cntr,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,False,
+164,YMON,幽灵采矿车（倒矿态）,Ghost Miner (No Back),cmin,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:sv
+166,WORMQ,虫群女王,Wormqueen,wormq,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:gen
+200,TRACTOR,清道夫坦克,Scavenger,heavy,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:gen
+211,HKAMAZ,重型卡玛兹卡车,Heavy Kamaz Truck,heavy,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,False,
+226,RUINER,压制飞碟,Ruiner,f_light,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+232,GRAV,力神飞碟,Gravitron,f_heavy,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,False,
+233,DHANDL,左埃列什基伽勒之手（左死神之手）,Hand of Ereshkigal Left,f_heroic,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,False,
+234,DHANDR,右埃列什基伽勒之手（右死神之手）,Hand of Ereshkigal Right,f_heroic,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,False,
+273,COYOW,氧化者防空支援车（水上）,Oxidizer (Water),oxid,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+275,GRND,机动粉碎机,Mobile Grinder,mcv,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+276,SHADOWF,魔影坦克（不主动攻击态）,Shadow Tank (No Attack),medium,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep:morph
+283,SMIN,雷格机动前哨站,War Rig,wrig,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep
+300,TRIKE2,极速三轮摩托车（高抛发射态）,Speeder (Lobber),light,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep:morph
+356,DEVOD,巨像（防空态）,Colossus (Anti-Air),heavy,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,True,veh:ep:morph
+362,ESDR,监视者无人机,Beholder,r_light,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,False,
+363,CAOS,基因突击车,Genequad,r_light,载具 / Vehicle,厄普西隆载具 / Epsilon Vehicle,,True,False,
+92,FMCV,焚风机动建设车,Foehn Construction Vehicle,mcv,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+93,BUZZ,秃鹰攻击机,Buzzard,f_medium,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+94,COND,苍鹰攻击机,Condor,f_medium,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+169,JACKAL,豺狼突击载具,Jackal Racer,spin_light,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+170,PROME,乳齿象坦克,Mastodon,prome,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+171,HURR,长生鸟空中哨站,Alanqa Skystation,f_hurr,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+173,SEAT,海猫运输艇,Watercat Transport,s_spin_seat,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,shi:fo
+174,ROACH,蛮牛角斗坦克,Bison Combat Tank,roach,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+175,DRACO,飞蜥弹射坦克,Draco Light Tank,spin_medium,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+177,NMIN,矿甲虫,Minermite,nmin,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+178,VIPER,无齿翼龙突击机,Pteranodon,f_viper,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+179,CONF,激怒者支援车,Irritator,conf,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+181,MAD,M.A.D.M.A.N.,M.A.D.M.A.N.,madt,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo:one
+182,CONFD,激怒者支援车（部署态）,Deployed Irritator,conf,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+183,MEGA,巨齿鲨机甲,Megalodon,mega,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+185,GHTNK,巨鳄载具,Gharial,gharial,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+186,RACC,浣熊干扰车,Raccoon,racc,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+187,COON,浣熊悬浮干扰车,Hovracoon,spin_racc,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+188,QUETZ,风神翼龙,Quetzal,f_quetz,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+189,CYCL,独眼装甲巨人,Cyclops Walker,medium,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+190,ROADR,走鹃活动炸弹,Roadrunner,roadr,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo:morph
+192,DRACOD,飞蜥炮台无人机,Draco Autoturret,f_draco,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,False,
+193,SWPR,扫荡者无人机,Sweeper,spin_r_light,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+194,SEITAAD,塞泰龙弩炮,Seitaad Ballista,seitaad,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:gen
+195,RAMW,公羊,Ramwagon,ramw,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:gen
+196,TERA,雷鸟无人防空车,Teratorn,r_tera,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+197,ORCIN,虎鲸波动干扰器,Orcinus Waveshaper,spin_orcin,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+198,MSA,机动声波侦测仪,SODAR Array,oxid,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+199,SHRAY,沙德雷聚波坦克,Shadray Torch Tank,medium,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+201,MADAI,M.A.D.M.A.N.（AI）,M.A.D.M.A.N. (AI),madt,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo:one
+202,TARCHIA,多智龙火炮,Tarchia Cannon,spin_medium,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+203,ARCH,恐龟加农炮,Archelon,arch,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:gen:morph
+204,MANTA,魔鬼鱼无人防空舰,Whipray,s_spin_manta,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,shi:fo
+205,BOID,机械造物,Boidmachine,boid,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo:one
+206,SWORD,剑鱼护卫舰,Swordfish,s_spin_medium,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,shi:fo
+207,SHARK,扁鲨迷幻潜艇,Angelshark,s_shark,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,shi:fo
+209,PHNT,幻光多管火箭炮,Phantasm MLRS,phnt,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:gen
+210,LEVI,利维坦无人机母舰,Leviathan Helicarrier,s_spin_levi,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,shi:fo
+214,DIVER,爆裂蜂,Diverbee,f_diver,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+272,ROADR2,走鹃活动炸弹（不主动攻击态）,Roadrunner (No Attack),roadr,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo:morph
+274,ARCH2,恐龟加农炮（不主动攻击态）,Archelon (No Attack),arch,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:gen:morph
+337,MSAW,机动声波侦测仪（水上）,SODAR Array (Water),oxid,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+349,D_VIPER,无齿翼龙突击机诱饵,Decoy Pteranodon,f_viper,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+350,D_QUETZ,风神翼龙诱饵,Decoy Quetzal,f_quetz,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:fo
+353,GHTNKW,巨鳄载具（水上）,Gharial (Water),gharial,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,False,
+361,ARCHW,恐龟加农炮（水上）,Archelon (Water),heavy,载具 / Vehicle,焚风载具 / Foehn Vehicle,,True,True,veh:gen
+105,SPGRE,汽车B,Automobile B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+106,REDR12,汽车C,Automobile C,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+107,SUV,汽车D,Automobile D,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+108,BEETL,汽车E,Automobile E,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+109,PRS,汽车F,Automobile F,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+110,PRSA,汽车G,Automobile G,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+111,BUS,校车,School Bus,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+112,WINI,露营车,Campervan,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+113,PICK,皮卡货车A,Pickup Truck A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+114,TRUCKA,卡车（空）,Truck (Empty),car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+115,TRUCKB,卡车（载货）,Truck (Loaded),car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+116,PROPA,宣传车,Propaganda Truck,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+117,CONA,挖掘机,Excavator,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+118,COP,警车,Police Car,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+119,LIMO,黑色豪华轿车,Limousine Black,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+120,TAXI,出租车,Taxi American,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+121,PTRUCK,皮卡货车B,Pickup Truck B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+122,CRUISE,游轮,Cruise Ship,ship,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+123,TUG,拖船,Tug Boat,ship,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+124,DDBX,双层巴士,Double Decker Bus,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+125,JEEP,吉普车A,Jeep A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+126,TAXI2,欧洲出租车,Taxi European,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+127,DOLY,摄影车,Camera Dolly,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+128,CBLC,缆车,Cable Car,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+129,FTRK,消防车A,Fire Truck A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+130,AMBU,救护车A,Ambulance A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+131,CIVP,运输机,Transport Plane,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+132,WZHDL,运输卡车,Delivery Truck,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+133,TRASH,垃圾车,Garbage Truck,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+134,CAR,汽车A,Automobile A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+136,COPCAR,警车（囚车）,Police Van,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+137,CONVEH,建设车,Construction Vehicle,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+138,ARGT,阿根廷出租车,Taxi Argentinian,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+139,DOZER,推土机,Dozer,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+141,FTRUCK,消防车B,Fire Truck B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+142,YCAB,汽车H,Automobile H,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+143,AMBL,救护车B,Ambulance B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+144,EUROC,汽车I,Automobile I,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+145,SUVW,汽车J,Automobile J,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+146,SLOCOA,机车A,Locomotive A,train,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+147,SLOCOB,机车B,Locomotive B,train,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+148,SBOOMCAR,闹市车,Boom Car,train,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+149,SFLTCAR,平板货车,Flat Car,train,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+150,SSUBCARB,列车车厢A,Train Car A,train,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+151,SSUBCARC,列车车厢B,Train Car B,train,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+152,STEAM,蒸汽机车,Locomotive Steam,train,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+153,SSUBCAR,列车车厢C,Train Car C,train,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+154,SCTCAR,集装箱货车A,Container Car A,train,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+155,SCTCRB,集装箱货车B,Container Car B,train,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+156,SBOXBR,箱式货车A,Box Car A,train,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+157,SBOXBU,箱式货车B,Box Car B,train,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+158,BCAB,汽车K,Automobile K,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+159,SUVB,汽车L,Automobile L,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+160,STANG,汽车M,Automobile M,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+212,MIXER,混凝土搅拌车,Concrete Mixer Truck,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+235,BLDZ,推土机A,Bulldozer A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+236,DRLLTRCK,钻井车,Drill Truck,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+237,BOBC,山猫挖掘机,Bobcat,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+238,FLOAD,前端装载机A,Front Loader A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+239,FLOADB,前端装载机B,Front Loader B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+240,SDOZ,推土机B,Bulldozer B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+241,ROLLER,蒸汽压路机,Steam Roller,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+242,SMOB,雪地机动车,Snowmobile,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+243,GROOMER,压雪机,Snow Groomer,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+244,FARM,拖拉机A,Tractor A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+245,RFARM,拖拉机B,Tractor B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+246,TOW,拖车,Tow Truck,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+247,PROPPL,螺旋桨飞机A,Propeller Plane A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+248,PROPPLB,螺旋桨飞机B,Propeller Plane B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+249,SPORT,跑车A,Sports Car A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+250,SPORTB,跑车B,Sports Car B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+251,SPORTC,跑车C,Sports Car C,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+252,SPORTD,跑车D,Sports Car D,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+253,SPORTE,跑车E,Sports Car E,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+254,SPORTF,跑车F,Sports Car F,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+255,SPORTG,跑车G,Sports Car G,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+256,GIGA,巨型怪兽车,The Gigahorse,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+257,FBOAT,渔船,Fishing Boat,ship,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+258,BOAT,船A,Boat A,ship,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+259,BOATB,船B,Boat B,ship,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+260,BOATC,船C,Boat C,ship,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+261,OILTANKER,油轮,Oil Tanker,ship,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+262,DIGG,小型挖掘机,Mini Digger,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+263,RDROLLER,压路机,Road Roller,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+264,MTRUCK,怪物卡车A,Monster Truck A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+265,MTRUCKB,怪物卡车B,Monster Truck B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+266,MTRUCKC,怪物卡车C,Monster Truck C,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+267,CREAM,冰淇淋车,Ice Cream Truck,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+288,COMBA,联合收割机A,Combine A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+289,COMBB,联合收割机B,Combine B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+290,COMBC,联合收割机C,Combine C,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+291,CARN,汽车N,Automobile N,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+292,CARO,汽车O,Automobile O,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+293,CONTR,建造卡车,Construction Truck,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+294,DTRK,翻斗车,Dump Truck,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+295,CONTP,平台单位,Platform Unit,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+296,CAD,汽车P,Automobile P,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+297,MERC,汽车R,Automobile R,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+298,HOTR,汽车S,Automobile S,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+301,REJU,空中维修机,Rejuvenator,f_reju,载具 / Vehicle,其它载具 / Others Vehicle,,True,True,veh:multi
+311,FITRK,消防车C,Fire Truck C,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+312,FTRUK,消防车D,Fire Truck D,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+313,EMC1,应急车A,Emergency Unit A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+314,EMC2,应急车B,Emergency Unit B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+315,BEET2,汽车T,Automobile T,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+316,BUICK,汽车U,Automobile U,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+317,PLYM,汽车V,Automobile V,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+318,VAN1,小型货车A,Minivan A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+319,VAN2,小型货车B,Minivan B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+320,VAN3,小型货车C,Minivan C,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+321,VAN4,小型货车D,Minivan D,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+322,GJEEP,吉普车B,Jeep B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+323,BJEEP,吉普车C,Jeep C,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+324,YJEEP,吉普车D,Jeep D,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+325,BLOWER,铲雪机,Snow Blower,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+326,CTRUCK,运输卡车,Cargo Truck,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+327,LOG1,木材装载机A,Log Loader A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+328,LOG2,木材装载机B,Log Loader B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+329,SWAT1,SWAT卡车,SWAT Truck,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+330,SWAT2,SWAT货车,SWAT Van,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+331,TRKO,卡车A,Truck A,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+332,TRKG,卡车B,Truck B,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+333,TRKD,卡车C,Truck C,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+338,REDBUS,红色公交车,Bus Red,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+339,BLUBUS,白色公交车,Bus White,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+340,GRNBUS,绿色公交车,Bus Green,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+341,FIAT,汽车W,Automobile W,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+342,MACK,洒水车,Water Truck,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+343,BTRUCK,箱式卡车,Box Truck,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+344,OILTRUCK,油罐车,Oil Truck,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+345,PLOW,扫雪车,Snowplow Truck,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+348,LIMOW,白色豪华轿车,Limousine White,car,载具 / Vehicle,其它载具 / Others Vehicle,,True,False,
+165,DMCV,虚拟基地单位,Dummy Base Unit,special,载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+168,MAGNET,磁力射线,Magnetic Beam,magnet,载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+184,BOIDF,任务标记（生成器）,Mission Marker (Spawner),target,载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+220,NCHF,纳米回复场（生成器）,Nanocharge (Spawner),target,载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+222,MAGNET_1,磁力射线插件,Addon - Magnetic Beam,addon,载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+223,SALA_1,火蜥蜴迷幻射线插件,Addon - Salamander Confusion 1,addon,载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+224,SALA_2,火蜥蜴迷幻立场插件,Addon - Salamander Confusion 2,addon,载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+225,MAGNET_2,鹦鹉螺磁力射线插件,Addon - Nautilus Beam,addon,载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+228,CYCL_1,独眼装甲巨人近战插件,Addon - Cyclops Close Combat,addon,载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+229,MDUMMY1,地图用虚拟单位1,Map Dummy 1,(none),载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+230,MDUMMY2,地图用虚拟单位2,Map Dummy 2,(none),载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+231,MDUMMY3,地图用虚拟单位3,Map Dummy 3,(none),载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+268,ICE1,南极浮冰,Antarctic Ice Floe,special,载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+269,CDUMMY,工具箱投放（生成器）,Crate Drop (Spawner),target,载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+270,SUNB_1,猎杀机器人插件,Addon - Hunter-Seeker,addon,载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+286,GCHF,工厂停产维护（生成器）,Gear Change (Spawner),target,载具 / Vehicle,特殊载具 / Special Vehicle,,True,False,
+4,FOX,狐步舞者战机,Foxtrot,f_jet,飞行器 / Aircraft,苏联飞行器 / Soviet Aircraft,,True,True,air:sv
+8,BPLN,米格X,X-Mig,f_spawn,飞行器 / Aircraft,苏联飞行器 / Soviet Aircraft,,True,True,air:gen
+9,BPLNE,米格X（精英级）,X-Mig (Elite),f_spawn,飞行器 / Aircraft,苏联飞行器 / Soviet Aircraft,,True,True,air:gen
+12,PDPLANE3,苏联运输机,Cargo Plane Soviet,f_harb,飞行器 / Aircraft,苏联飞行器 / Soviet Aircraft,,True,False,
+15,TU16,沙暴支援机,Sandstorm,f_spawn,飞行器 / Aircraft,苏联飞行器 / Soviet Aircraft,,True,False,
+16,SPYP,侦察机,Spy Plane,special,飞行器 / Aircraft,苏联飞行器 / Soviet Aircraft,,True,False,
+17,V3ROCKET,飞毛腿导弹,Scud Rocket,special_2,飞行器 / Aircraft,苏联飞行器 / Soviet Aircraft,,True,False,
+18,DMISL,无畏导弹,Dreadnought Missile,special_2,飞行器 / Aircraft,苏联飞行器 / Soviet Aircraft,,True,False,
+19,CMISL,阿库拉导弹,Akula Missile,special_2,飞行器 / Aircraft,苏联飞行器 / Soviet Aircraft,,True,False,
+20,ICBMROCKET,白杨M导弹,ICBM Rocket,special,飞行器 / Aircraft,苏联飞行器 / Soviet Aircraft,,True,False,
+22,MIGSPY,米格运输机,Mig Transport,special,飞行器 / Aircraft,苏联飞行器 / Soviet Aircraft,,True,False,
+35,DUST,尘旋风支援机,Dustdevil,f_jet,飞行器 / Aircraft,苏联飞行器 / Soviet Aircraft,,True,True,air:al
+41,WASTE,辐射自爆机,Wastelot,f_waste,飞行器 / Aircraft,苏联飞行器 / Soviet Aircraft,,True,False,
+48,V2ROCKET,V2火箭,V2 Rocket,special_2,飞行器 / Aircraft,苏联飞行器 / Soviet Aircraft,,True,False,
+0,ORCA,鹞式战机,Harrier,f_jet,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,True,air:al
+1,STORM,风暴之子战机,Stormchild,f_jet,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,True,air:al
+2,BEAG,黑鹰战机,Black Eagle,f_jet,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,True,air:al
+3,FORTRESS,梭鱼轰炸机,Barracuda,f_jet,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,True,air:al
+5,HORNET,黄蜂无人机,Enterprise Hornet,f_spawn,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,False,
+7,ASW,鱼鹰无人机,Horizon Osprey,f_spawn,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,False,
+11,PDPLANE2,盟军运输机,Cargo Plane Allied,f_harb,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,False,
+21,PDPLANEUS,美国运输机,Cargo Plane American,f_harb,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,False,
+24,VENTREX,冰雹轰炸机,Hailstorm Hailjet,f_spawn,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,False,
+29,WIDOW,黑寡妇干扰机,Black Widow,f_widow,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,True,air:gen
+32,STARDUST,悖论引擎（AI）,The Paradox Engine (AI),f_heavy,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,False,
+34,LIONH,狮心王轰炸机,Lionheart Bomber,f_jet,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,True,air:gen
+36,HBIRD,蜂鸟支援机,Hummingbird,f_jet,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,True,air:al
+42,WIDOWA,黑寡妇干扰机阿尔法,Black Widow Alpha,f_widow,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,True,air:gen
+43,SNAKE,王蛇战机,Kingsnake,f_jet,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,False,
+50,B52,同温层堡垒轰炸机,Stratofortress,f_spawn,飞行器 / Aircraft,盟军飞行器 / Allied Aircraft,,True,True,air:al
+6,YAPLN,恶灵拦截机,Dybbuk-Interceptor,f_dybb,飞行器 / Aircraft,厄普西隆飞行器 / Epsilon Aircraft,,True,False,
+13,PDPLANE4,厄普西隆运输机,Cargo Plane Epsilon,f_harb,飞行器 / Aircraft,厄普西隆飞行器 / Epsilon Aircraft,,True,False,
+25,DYBTR,恶灵运输机,Dybbuk-Transport,f_hskr,飞行器 / Aircraft,厄普西隆飞行器 / Epsilon Aircraft,,True,False,
+27,BLIGHT,恶灵战机（恶灵攻击机）,Dybbuk-Attacker,f_jet,飞行器 / Aircraft,厄普西隆飞行器 / Epsilon Aircraft,,True,True,air:ep
+28,VENOM,恶灵基因升腾者,Dybbuk-Evolver,f_jet,飞行器 / Aircraft,厄普西隆飞行器 / Epsilon Aircraft,,True,True,air:ep
+31,SEIZER,恶灵摄魂师,Dybbuk-Seizer,f_seizer,飞行器 / Aircraft,厄普西隆飞行器 / Epsilon Aircraft,,True,True,air:gen
+38,DBAT,恶灵攻击机（恶灵空袭机）,Dybbuk-Striker,f_spawn,飞行器 / Aircraft,厄普西隆飞行器 / Epsilon Aircraft,,True,False,
+47,YAPLNB,恶灵拦截机（恶灵巢型）,Dybbuk-I (Hive),f_dybb,飞行器 / Aircraft,厄普西隆飞行器 / Epsilon Aircraft,,True,False,
+49,PSBOM,精神能量弹,Psionic Bomb,special_2,飞行器 / Aircraft,厄普西隆飞行器 / Epsilon Aircraft,,True,False,
+23,PDPLANE5,焚风运输机,Cargo Plane Foehn,f_harb,飞行器 / Aircraft,焚风飞行器 / Foehn Aircraft,,True,False,
+26,RECON,扫描无人机,Recon Probe,special,飞行器 / Aircraft,焚风飞行器 / Foehn Aircraft,,True,False,
+30,SEEKERD,风神无人机,Quetzal Eyes,f_spawn,飞行器 / Aircraft,焚风飞行器 / Foehn Aircraft,,True,False,
+33,SHRIKE,伯劳防空无人机,Shrike,f_shrike,飞行器 / Aircraft,焚风飞行器 / Foehn Aircraft,,True,False,
+37,HARB,先锋炮艇机,Harbinger,f_harb,飞行器 / Aircraft,焚风飞行器 / Foehn Aircraft,,True,True,air:gen
+39,LEVIA,利维坦无人机,Leviathan Helibot,f_spawn,飞行器 / Aircraft,焚风飞行器 / Foehn Aircraft,,True,False,
+40,IRONWING,铁翼喷气机,Ironwing,f_heavy,飞行器 / Aircraft,焚风飞行器 / Foehn Aircraft,,True,False,
+46,D_SEEKERD,风神无人机诱饵,Decoy Quetzal Eyes,f_spawn,飞行器 / Aircraft,焚风飞行器 / Foehn Aircraft,,True,False,
+10,PDPLANE,运输机A,Cargo Plane A,f_harb,飞行器 / Aircraft,其它飞行器 / Others Aircraft,,True,False,
+14,CARGOPLANE,运输机B,Cargo Plane B,f_medium,飞行器 / Aircraft,其它飞行器 / Others Aircraft,,True,False,
+44,PASPLN1,客机A,Passenger Plane A,f_medium,飞行器 / Aircraft,其它飞行器 / Others Aircraft,,True,False,
+45,PASPLN2,客机B,Passenger Plane B,f_medium,飞行器 / Aircraft,其它飞行器 / Others Aircraft,,True,False,
+29,NACNST,苏联建造场,Soviet Construction Yard,concrete_b,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:sv
+30,NAPOWR,磁能反应炉,Tesla Reactor,tpower,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi
+31,NAHAND,苏联兵营,Soviet Barracks,wood,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi
+32,NAREFN,苏联矿石精炼厂,Soviet Ore Refinery,refinery,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi
+33,NAWEAP,苏联战争工厂,Soviet War Factory,fact,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi
+34,NARADR,雷达站,Radar Dish,wood,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi
+35,NAAIR,苏联空军基地,Soviet Airbase,wood_b,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi
+36,NAYARD,苏联海军船坞,Soviet Naval Shipyard,shipyard,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi
+37,NATEK,原子核心,Chinese Atomheart,wood_b,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:sv
+38,NATECHR,宫殿,Russian Palace,wood_b,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:sv
+39,NATECHC,作战实验室,Latin Battle Lab,wood_b,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:sv
+40,NANRCTUP,核能转换器,Nuclear Converter,wood,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi
+41,NAINDP,工业工厂,Industrial Plant,indp,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi:one
+42,NANRCT,核子反应炉,Nuclear Reactor,nuclear,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi
+43,NAFIST,前线战争工厂,Deployed Stalin's Fist,wood_b,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi:one
+44,NAWALL,要塞墙,Soviet Fortress Wall,wall,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:multi
+45,NAGATE_A,苏联闸门（南北方向）,Soviet Gate NS,gate,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:multi
+46,NAGATE_B,苏联闸门（东西方向）,Soviet Gate EW,gate,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:multi
+47,NALASR,哨戒机炮,Sentry Gun,defense,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:multi
+48,NAFLAK,高射炮,Flak Cannon,defense,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:multi
+49,TESLA,磁暴线圈,Tesla Coil,tesla,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:multi
+50,NABNKR,战斗碉堡,Battle Bunker,garrison_b,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:multi
+51,NAPRIS,战地情报局,Field Bureau,wood,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi
+52,NAMISL,战术核弹发射井,Tactical Nuke Silo,super2,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi:one
+53,NAIRON,铁幕装置,Iron Curtain Device,super1,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi:one
+89,NAWEAPB,苏联战争工厂（AI）,Soviet War Factory (AI),fact,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi
+103,NASPOT,苏联哨塔,Soviet Watch Tower,steel,建筑物 / Building,苏联建筑 / Soviet Building,,True,False,
+105,NAHOSP,医疗碉堡,Medic Bunker,wood,建筑物 / Building,苏联建筑 / Soviet Building,,True,False,
+111,NADRON,维修起重机,Repair Crane,ultra,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:multi
+115,NADIST,裂解防空塔,Disruptor,risen,建筑物 / Building,苏联建筑 / Soviet Building,,True,False,
+125,NATRAP,EMP地雷,EMP Mine,venom,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:sv
+130,NAHAMM,地锤防御装置,Hammer Defense,defense_b,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:multi
+131,HINATECH,中国军事司令部,Chinese Military HQ,concrete_b,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+159,NAFTUR,烈焰炮塔,Flame Tower,ftur,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:multi
+222,CAGARD01,苏联警戒哨,Guard Shack Soviet,misc,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+234,CAMISC06,飞毛腿导弹架,Scud Ammunition,trap,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+288,CASPAC,火箭发射台,Rocket Launch Bay,passif_b,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+635,NAAPP,老式苏联高级发电厂,Old Soviet Advanced Power,power,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+636,NASAIR,老式苏联机场,Old Soviet Airfield,wood_b,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+637,NAPILE,老式苏联兵营,Old Soviet Barracks,wood,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+638,NACONY,老式苏联建造场,Old Construction Yard,concrete_b,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+639,NAFMLT,老式火焰炮塔（老式烈焰炮塔）,Old Flame Tower,defense,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+640,NAHELI,老式苏联直升机坪,Old Helipad,wood,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+641,NAPWR,老式苏联发电厂,Old Soviet Power Plant,power,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+642,NADOME,老式苏联雷达球,Old Soviet Radar Dome,wood,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+643,NASAMT,老式苏联防空导弹,Old SAM Site,defense,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+644,NADPT,老式维修厂,Old Service Depot,wood,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+645,NATEKN,老式苏联科技中心,Old Soviet Tech Center,wood_b,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+646,NATCOIL,老式磁暴线圈,Old Tesla Coil,tesla,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+647,NAFACT,老式苏联战争工厂,Old Soviet War Factory,wood_b,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+648,NAICUR,老式铁幕装置,Old Iron Curtain,concrete,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+649,NAREF,老式苏联矿石精炼厂,Old Soviet Ore Refinery,refinery,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+689,CANMIN,水雷,Naval Mine,trap,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:multi
+691,NABNKRR,应急战斗碉堡,Instant Shelter,garrison_b2,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:gen
+701,NAEMPS,电磁脉冲控制站,EMP Control Station,wood,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:sv:one
+703,NASCOM,侦测塔,Sensor Tower,armory_2,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:multi
+739,CASCRG01,苏联集装箱（右）,Container Soviet Right,passif,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+740,CASCRG02,苏联集装箱（左）,Container Soviet Left,passif,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+750,CAHERT,最高指挥部苏维埃宫,High Command Heart Building,passif_b,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+817,NAIRDM,钢铁守卫,Iron Guard,ultra,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:multi
+822,NAMORT,烟雾炮台,Smoke Turret,armory_2,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:sv
+839,NAPSYB2,苏联心灵信标,Soviet Psychic Beacon,wood,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:gen
+842,NATRAPS,EMP地雷（生成器）,EMP Mines (Spawner),target,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:sv
+843,NANANA,苏联纳米离心机,Soviet Nanocentrifuge,passif_b,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+868,NAGRUM,轰鸣防空导弹（部署态）,Deployed Grumble,grumble,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:sv
+873,NAFURY,怒焰地雷,Deployed Fury Drone,fury,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,def:sv
+875,NAHANDB,苏联兵营（AI）,Soviet Barracks (AI),wood,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi
+885,NAYARDAI,苏联海军船坞（AI）,Soviet Naval Shipyard (AI),shipyard,建筑物 / Building,苏联建筑 / Soviet Building,,True,True,bld:multi
+897,NACSTB01,废弃的矿石精炼厂,Abandoned Refinery,passif_b,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+900,CATESL,废弃的反应炉,Abandoned Reactor,passif,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+904,CAFTNK01,燃料罐A,Fuel Tank A,misc,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+905,CAFTNK02,燃料罐B,Fuel Tank B,misc,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+906,CAFTNK03,燃料罐C,Fuel Tank C,misc,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+907,CAFTNK04,燃料罐D,Fuel Tank D,misc,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+908,CAFTNK05,燃料罐E,Fuel Tank E,misc,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+909,CAFTNK06,燃料罐F,Fuel Tank F,misc,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+912,CALCFGL,拉丁同盟旗帜,Confederation Flag,misc,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+988,CAFUEL,大型燃料罐,Fuel Tank Large,passif,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+1008,CANPLM,苏联燃烧弹仓库,Soviet Napalm Storage,passif_b,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+1009,CAMINF,苏联浓缩设施,Soviet Enrichment Facility,passif_b,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+1011,CAHALL02N,苏联弹药仓库,Magazine Soviet,passif_b,建筑物 / Building,苏联建筑 / Soviet Building,,False,False,
+1127,F_ERESB,虚拟精英预备队（不使用）,Fake Elite Reserves (Do Not Use),killself,建筑物 / Building,苏联建筑 / Soviet Building,,True,False,
+0,GACNST,盟军建造场,Allied Construction Yard,concrete_b,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:al
+1,GAPOWR,发电厂,Power Plant,power,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi
+2,GAPILE,盟军兵营,Allied Barracks,wood,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi
+3,GAREFN,盟军矿石精炼厂,Allied Ore Refinery,refinery,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi
+4,GAWEAP,盟军战争工厂,Allied War Factory,fact,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi
+5,GAAIRC,盟军空军指挥部,Allied Air Force Command Headquarters,wood_b,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi
+6,GAYARD,盟军海军船坞,Allied Naval Shipyard,shipyard,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi
+7,GADEPO,军械库,Arsenal Depot,wood,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi
+8,GASCPF,机器人控制中心,Robot Ops Control Center,wood,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:al
+9,GASCEA,防御指挥部,Shield Command,wood,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:al
+10,GAAIRC_D,空降控制站,Allied Drop Control,wood,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:multi
+11,GAOREP,矿石提纯器,Ore Purifier,concrete_b,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi:one
+12,GAMERC,墨丘利卫星系统终端,Mercury Network Uplink,wood,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:al
+13,GATECH,科技中心,Allied Tech Center,wood_b,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi
+14,GAWEAPB,盟军战争工厂（AI）,Allied War Factory (AI),fact,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi
+15,GAHPAD,扩展跑道,Runway,wood_b,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi
+16,GAWALL,混凝土墙,Allied Concrete Wall,wall,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:multi
+17,GAGATE_C,盟军闸门（南北方向）,Allied Gate NS,gate,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:multi
+18,GAGATE_D,盟军闸门（东西方向）,Allied Gate EW,gate,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:multi
+19,GAPILL,机枪碉堡,Pillbox,defense,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:multi
+20,GAGUN,定点炮台,Gun Turret,defense,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:multi
+21,NASAM,爱国者防空导弹,Patriot Missiles,defense,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:multi
+22,ATESLA,光棱塔,Prism Tower,defense,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:multi
+23,GTGCAN,巨炮,Grand Cannon,defense_b,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:multi
+24,GASTAS,火控穹顶,Ultra Dome,ultra,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:al:one
+25,GACLAB,实验型传送平台,Experimental Warpshop,wood_b,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi:one
+26,GAGAP,黑幕产生器,Gap Generator,armory,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:multi
+27,GAWEAT,天气控制机（天气控制器）,Weather Controller,super2,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi:one
+28,GACSPH,超时空传送仪,Chronosphere,super1b,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi:one
+102,GASNPR,盟军哨塔,Allied Watch Tower,steel,建筑物 / Building,盟军建筑 / Allied Building,,True,False,
+106,GAPOST,传送节点,Warpnode,armory_2,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:al
+108,GAHYPE,休伯利安防空炮,Hyperion,hyper,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:al
+117,GAMISL,和平守护者导弹发射井,Peacekeeper Missile Silo,concrete,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+123,GARAIN,气象晶体,Weather Crystal,concrete,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+126,GAPOWRUP,动力涡轮,Power Turbine,wood,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:multi
+145,ZTARGET,西风定位机器人,Zephyrobot,target,建筑物 / Building,盟军建筑 / Allied Building,,True,False,
+146,GACPIL,迷彩机枪碉堡,Camo Pillbox,camo,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:al
+178,CACARG1,盟军集装箱（右）,Container Allied Right,passif,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+179,CACARG2,盟军集装箱（左）,Container Allied Left,passif,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+223,CAGARD03,盟军警戒哨,Guard Shack Allied,misc,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+283,CAAFLG,盟军旗帜,Small Allied Flag,misc,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+650,GAAAGUN,老式盟军防空炮,Old AA Gun,defense,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+651,GAAPP,老式盟军先进发电厂,Old Allied Advanced Power,power,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+652,GABARR,老式盟军兵营,Old Allied Army Tents,wood,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+653,GARGAP,老式黑幕产生器,Old Gap Generator,armory,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+654,GAPWR,老式盟军发电厂,Old Allied Power Plant,power,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+655,GADOME,老式盟军雷达球,Old Allied Radar Dome,wood,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+656,GAREF,老式盟军矿石精炼厂,Old Allied Ore Refinery,refinery,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+657,GAFACT,老式盟军战争工厂,Old Allied War Factory,wood_b,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+658,GAPDOX,老式超时空传送仪,Old Chronosphere,concrete,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+670,CADEFN,短剑防御系统,Gladius Defense System,steel,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+687,CADEFNB,短剑防御系统B,Gladius Defense System B,steel,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+688,CADEFNC,短剑防御系统C,Gladius Defense System C,steel,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+851,CABATT,悖论引擎电池,Paradox Battery,special,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+869,GAROD,引雷针,Lightning Rod,lrod,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:al
+871,GACREM,超时空传送仪残骸,Chronosphere Elements,passif_b,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+874,GAPILEB,盟军兵营（AI）,Allied Barracks (AI),wood,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi
+884,GAYARDAI,盟军海军船坞（AI）,Allied Naval Shipyard (AI),shipyard,建筑物 / Building,盟军建筑 / Allied Building,,True,True,bld:multi
+890,GACOND,悖论传导器,Paradox Conductor,passif_b,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+898,GAENGN,悖论引擎残骸,Paradox Engine Wreckage,steel_b,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+910,CAPFFLG,太平洋阵线旗帜,Pacific Front Flag,misc,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+916,GACRYO,冷冻地雷,Cryomine,madm,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:al
+917,GACRYOS,冷冻地雷（生成器）,Cryomines (Spawner),target,建筑物 / Building,盟军建筑 / Allied Building,,True,True,def:al
+927,GACIRC,传送导管,Warp Circuit,passif,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+931,GAMGG,机动黑幕产生器（部署态）,Deployed Old Mobile Gap,sodar,建筑物 / Building,盟军建筑 / Allied Building,,True,False,
+992,GAHYBR,混合塔,Hybrid Tower,defense,建筑物 / Building,盟军建筑 / Allied Building,,True,False,
+1010,CAACOM,盟军通讯塔,Allied Comm Tower,passif,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+1015,CAEAFLG,欧洲联盟旗帜,Euro Alliance Flag,misc,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+1090,CACRTK01,冷冻液贮藏罐A,Cryo Tank A,passif,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+1091,CACRTK02,冷冻液贮藏罐B,Cryo Tank B,passif,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+1092,CACRTK03,冷冻液贮藏罐C,Cryo Tank C,passif,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+1117,CACOOL01,低温冷冻液A,Cryocoolant A,misc,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+1118,CACOOL02,低温冷冻液B,Cryocoolant B,misc,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+1119,CACOOL03,低温冷冻液C,Cryocoolant C,misc,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+1120,CACOOL04,低温冷冻液D,Cryocoolant D,misc,建筑物 / Building,盟军建筑 / Allied Building,,False,False,
+54,YACNST,厄普西隆建造场,Epsilon Construction Yard,concrete_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:ep
+55,YAPOWR,生化反应室,Bio Reactor,power,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi
+56,YABRCK,厄普西隆兵营,Epsilon Barracks,wood,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi
+57,YARIREFN,厄普西隆矿石精炼厂,Epsilon Ore Refinery,refinery,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi
+58,YAROCK,厄普西隆火箭发射台,Epsilon Rocket Launchpad,wood_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+59,YAWEAP,厄普西隆战争工厂,Epsilon War Factory,fact,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi
+60,YAPSIS,雷达旋塔,Radar Spire,wood,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi
+61,YAYARD,厄普西隆海军船坞,Epsilon Naval Shipyard,shipyard,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi
+62,YATECH,潘多拉枢纽,Epsilon Pandora Hub,wood_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi
+63,YAWEAPB,厄普西隆战争工厂（AI）,Epsilon War Factory (AI),fact,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi
+64,YAGVLT,基因研究组件,Geneplug,wood,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:ep
+65,YACVLT,化学研究组件,Chemplug,wood,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:ep
+66,YAPVLT,心灵研究组件,Psychplug,wood,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:ep
+67,YAGRND,粉碎回收厂,Grinder,wood_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi
+68,NACLON,克隆缸,Cloning Vats,concrete,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi:one
+69,GAFWLL,护城墙,Epsilon Citadel Wall,wall,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:multi
+70,YAGATE_A,厄普西隆闸门（南北方向）,Epsilon Gate NS,gate,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:multi
+71,YAGATE_B,厄普西隆闸门（东西方向）,Epsilon Gate EW,gate,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:multi
+72,YAGGUN,加特林机炮,Gatling Cannon,defense,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:multi
+73,NATBNK,坦克碉堡,Tank Bunker,tbnk,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:multi
+74,YARIFT,幻象核心,Chimera Core,armory,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:multi
+75,YARAIL,地狱热能塔,Inferno Tower,defense,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:multi
+76,YAAIRF,厄普西隆停机坪,Epsilon Aerodome,wood_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi
+77,YAMPSI,心灵感应器,Mind Reader,armory,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:multi
+78,YAPPET,心灵支配仪,Psychic Dominator,super2,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi:one
+79,YAPPXT,假心灵支配仪,Fake Psychic Dominator,super2,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:ep:one
+80,YAGNTC,狂暴激发器,Rage Inductor,super1,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi:one
+81,YACXST,假厄普西隆建造场,Fake Construction Yard,concrete_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:ep:one
+83,YAPSYT,心灵控制塔,Psychic Tower,armory_2,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:ep
+96,YAVULT,合成缸,Synthesis Vault,wood,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi
+104,YASPOT,厄普西隆哨塔,Epsilon Watch Tower,steel,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,False,
+107,YACOMD,厄普西隆指挥中心,Epsilon Command Center,concrete_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+113,MODEV,心灵终结仪,Mental Omega Device,concrete_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+122,YABALL,速成方尖碑,Risen Monolith,risen,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,False,
+124,YAMREF,雷格机动前哨站（部署态）,Deployed War Rig,drig,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:multi
+128,CAYURST,尤里雕像,Statue of Yuri,passif_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+129,YAHADE,安塔瑞斯炮台,Antares Battery,defense_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:multi
+140,NAPSYB,厄普西隆心灵信标,Epsilon Psychic Beacon,wood,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:gen
+141,NAPSYA,心灵控制增幅器,Psychic Amplifier,concrete_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:gen
+142,CAYBAN,厄普西隆旗帜,Yuri Banner,misc,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+143,CAEAST02,尤里半身雕像,Yuri's Bust,defense_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+156,YAPOWRB,生化反应室（AI）,Bio Reactor (AI),power,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi
+160,YATXCH,假潘多拉枢纽,Fake Pandora Hub,wood_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:ep:one
+161,YADYNA,心灵能量源,Mental Dynamo,passif_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+252,YARCON,火箭控制单元,Rocket Control Unit,passif,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+472,YANEUR,神经毒素厂,Neurotoxin Plant,concrete,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:gen
+692,YAHIVE,恶灵防空巢,Epsilon Dybbuk Hive,special,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+836,YABIO1,生化罐A,Epsilon Bio Tank A,concrete,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+837,YABIO2,生化罐B,Epsilon Bio Tank B,concrete,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+838,YABIO3,生化罐C,Epsilon Bio Tank C,concrete,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+840,YABIOB,大生化罐,Epsilon Bio Tank Large,concrete,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+857,YAHADEAI,安塔瑞斯炮台（AI）,Antares Battery (AI),defense_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:multi
+860,YAQUAD,迷雾核心,Deployed Hazequad,r_quad,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:multi
+865,YAVNMM,基因地雷,Genomine,venom,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:ep
+866,YAKAOS,毒爆虱巢穴,Bloatick Tunnel,steel,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+870,YAPSYTAI,心灵控制塔（AI）,Psychic Tower (AI),armory_2,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:ep
+872,YAVISN,心灵视界（不使用）,Vision (Do Not Use),vision,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:multi
+876,YABRCKB,厄普西隆兵营（AI）,Epsilon Barracks (AI),wood,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi
+886,YAYARDAI,厄普西隆海军船坞（AI）,Epsilon Naval Shipyard (AI),shipyard,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,bld:multi
+889,YAVNMMS,基因地雷（生成器）,Genomines (Spawner),target,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:ep
+893,NATBNKK,速成坦克碉堡,Quick Fort,tbnk2,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:gen
+895,YASPAT,天剑防御系统,Spatha Defense System,steel_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+899,YARIFTAI,幻象核心（AI）,Chimera Core (AI),armory,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,True,True,def:multi
+915,YABOLT,超能转换器,Psionic Converter,passif_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+929,YAPPPT,建设中的心灵支配仪,Partially Built Psychic Dominator,garrison_a,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+932,YATUNL,一次性毒爆虱巢穴（不使用）,Bloatick Tunnel (Do Not Use),tunnel,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+1026,YAULAB,地下设施实验室,Underground Lab,passif_b,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+1061,CASBAN,天蝎组织旗帜,Scorpion Banner,misc,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+1062,CAPBAN,心灵军团旗帜,PsiCorps Banner,misc,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+1063,CAHBAN,厄普西隆总部守卫旗帜,Epsilon HQ Banner,misc,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+1064,CAYCRG01,厄普西隆集装箱（右）,Container Epsilon Right,passif,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+1065,CAYCRG02,厄普西隆集装箱（左）,Container Epsilon Left,passif,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+1110,CATCSK01,大地新星贮藏桶,Terranova Casks A,misc,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+1111,CATCSK02,大地新星贮藏桶,Terranova Casks B,misc,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+1112,CATCSK03,大地新星贮藏桶,Terranova Casks C,misc,建筑物 / Building,厄普西隆建筑 / Epsilon Building,,False,False,
+690,FAJAMM,信号干扰器（不使用）,Signal Jammer (Do Not Use),jammer,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+694,FACNST,焚风建造场,Foehn Construction Yard,concrete_b,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:fo
+695,FATRAP,发电风箱,Windtrap,wpower,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:multi
+696,FAPOST,发电风带节点,Windbelt Post,wblt,建筑物 / Building,焚风建筑 / Foehn Building,,True,False,
+697,FABARR,焚风兵营,Foehn Barracks,wood_b,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:multi
+698,FAREFN,焚风矿石精炼厂,Foehn Ore Refinery,refinery,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:multi
+699,FAWEAP,焚风战争工厂,Foehn War Factory,fact,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:multi
+700,FAYARD,焚风海军船坞,Foehn Naval Shipyard,shipyard,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:multi
+702,FAMSA,声波侦测仪（部署态）,Deployed SODAR,sodar,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:fo
+704,FASPIN,加速旋塔,Spinblade,spinb,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+705,FANANO,纳米纤维织机,Foehn Nanofiber Loom,wood_b,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:multi
+706,FACYBR,网络核心,Foehn Cyberkernel,wood_b,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:multi
+707,FACLDP,穿云尖塔,Foehn Cloud Piercer,wood,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:multi
+708,FACYBR_B,网络核心扩展模组,Cyberkernel Expansion,wood,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:fo
+709,FACLDP_B,穿云尖塔扩展模组,Cloud Piercer Expansion,wood,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:fo
+710,FANANO_B,纳米纤维织机扩展模组,Nanofiber Loom Expansion,wood,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:fo
+714,FABARR_D,网络流协议,Netrunner Protocol,wood,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:fo
+732,FAAVAL,离子要塞炮,Plasmerizer,bfg,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:fo:one
+743,FAINHIB,信号抑制器（AI）,Signal Inhibitor (AI),armory,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+805,FAHARB,先锋导航塔,Harbinger Tower,wood,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:fo:one
+806,FAREPR,资源再生室,Reprocessor,concrete,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:multi:one
+807,FABARR_B,轨道舱协议,Knightfall Protocol,wood,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:fo
+808,FAELEV,暴风起源,Tempest Architect,super2,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:multi:one
+809,FASPINAI,加速旋塔（AI）,Spinblade (AI),spinb,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+810,FAINHI,信号抑制器,Signal Inhibitor,armory,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+811,FABLST,爆裂熔炉,Blast Furnace,super1,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:multi:one
+812,FAWEAPB,焚风战争工厂（AI）,Foehn War Factory (AI),fact,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:multi
+813,FABTRC,爆裂战壕,Blast Trench,trench,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+814,FACOMPAI,离子切割机（AI）,Foehn Neutralizer (AI),defense_b,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+815,FAFILD,静滞网格,Stun Grid Segment,grid,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+818,FAORCI,虎鲸波动干扰器（部署态）,Deployed Orcinus,boidf,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:fo
+820,FACOAT,纳米护甲生成器,Nanocoat Regulator,ncoat,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+821,FARAIL,轨道炮塔,Railgun Tower,defense,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+823,FAFNCE,发电风带墙体,Windbelt Section,wfnce,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+824,FAAREN,巨齿鲨强化塔,Megaarena Projector,mproj,建筑物 / Building,焚风建筑 / Foehn Building,,True,False,
+841,FASONI,声波发射器,Sonic Emitter,defense,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+850,FAGUAR,伯劳防空鸟巢,Shrike Nest,armory_2,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+852,FAFILDS,静滞网格（生成器）,Stun Grid (Spawner),target,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+856,FASWPR,扫荡者无人机（部署态）,Deployed Sweeper,sweeper,建筑物 / Building,焚风建筑 / Foehn Building,,True,False,
+858,FADROP,轨道舱信标,Knightfall Beacon,kfall,建筑物 / Building,焚风建筑 / Foehn Building,,True,False,
+859,CACORE,中枢计算机,VOLKNET Mainframe,passif_b,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+861,FACONFS,迷幻网格（生成器）,Turmoil Grid (Spawner),target,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+862,FACONF,迷幻网格,Turmoil Grid Segment,grid,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+864,FAMMIN,M.A.D. 地雷,M.A.D. Mine,madm,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:fo
+877,FABARRB,焚风兵营（AI）,Foehn Barracks (AI),wood_b,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:multi
+879,FACOMP,离子切割机,Neutralizer,defense_b,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+887,FAYARDAI,焚风海军船坞（AI）,Foehn Naval Shipyard (AI),shipyard,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,bld:multi
+888,FAWALL,焚风防御壁垒,Foehn Bastion Wall,wall,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:multi
+930,FABOID,机械造物（部署态）,Deployed Boidmachine,boidf,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:fo:one
+1005,CAHHFLG,狂鲨先锋旗帜,Haihead Flag,passif,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1006,CAWCFLG,科洛尼亚旗帜,Coronia Flag,passif,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1007,CALBFLG,最后堡垒旗帜,Last Bastion Flag,passif,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1013,CAHOLO01,焚风投影板A,Foehn Holoboard A,passif,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1014,CAHOLO02,焚风投影板B,Foehn Holoboard B,passif,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1027,FAMSAW,声波侦测仪（水上部署态）,Deployed SODAR (Water),sodar,建筑物 / Building,焚风建筑 / Foehn Building,,True,True,def:fo
+1066,CAFCRG01,焚风集装箱（右）,Container Foehn Right,passif,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1067,CAFCRG02,焚风集装箱（左）,Container Foehn Left,passif,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1069,CAFSUP01,焚风补给A,Supplies Foehn A,misc,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1070,CAFSUP02,焚风补给B,Supplies Foehn B,misc,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1071,CAFSUP03,焚风补给C,Supplies Foehn C,misc,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1072,CAFSUP04,焚风补给D,Supplies Foehn D,misc,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1073,CAFBRL01,焚风滚筒A,Drum Foehn A,misc,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1074,CAFBRL02,焚风滚筒B,Drum Foehn B,misc,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1075,CAFBRL03,焚风滚筒C,Drum Foehn C,misc,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1076,CANCON01,纳米纤维贮藏仓A,Nanocontainer A,passif,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1077,CANCON02,纳米纤维贮藏仓B,Nanocontainer B,passif,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1078,CANCON03,纳米纤维贮藏仓C,Nanocontainer C,passif,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1079,CAFWAT,焚风水塔,Water Tower Foehn,passif,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1080,FASPOT,焚风哨塔,Foehn Watch Tower,steel,建筑物 / Building,焚风建筑 / Foehn Building,,True,False,
+1081,FANANA,焚风纳米离心机,Foehn Nanocentrifuge,passif_b,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1082,CAGLOB,投影地球仪（全息地球仪）,Hologlobe,passif,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1083,CANTHR01,纳米织线A,Nanothreads A,passif,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1084,CANTHR02,纳米织线B,Nanothreads B,passif,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1085,FATURB,纳米塑形器,Transformer,passif_b,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1086,FARWALA,加固墙墙角,Reinforced Wall Corner,wall,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1087,FARWALB,加固墙（南北）,Reinforced Wall NS,wall,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1088,FARWALC,加固墙（东西）,Reinforced Wall EW,wall,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+1089,CAFSIL,焚风燃料罐,Fuel Tank Foehn,passif,建筑物 / Building,焚风建筑 / Foehn Building,,False,False,
+82,CABHUT,桥梁维修小屋,Bridge Repair Hut,bridge,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+84,CAAIRP,科技机场,Tech Airfield,concrete_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+85,CABANK,科技银行,Tech Deposit Bank,concrete_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+86,CAREFN,科技矿石精炼厂,Tech Refinery,refinery,建筑物 / Building,中立科技 / Neutral Tech Building,,True,False,
+87,CACOMN,科技卫星入侵中心,Tech Satellite Hack Center,concrete_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+88,CAEXPS,科技扩张前哨站,Tech Base Expansion Post,concrete,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+90,CAOILD,科技钻油井,Tech Oil Derrick,concrete,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+91,CAPOWR,科技发电厂,Tech Power Plant,xpower,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+92,CAMACH,科技机械维修车间,Tech Machine Shop,concrete_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+93,CATHOSP,科技医院,Tech Hospital,concrete_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+94,CAMISL,科技导弹发射井,Tech Missile Bunker,concrete_b,建筑物 / Building,中立科技 / Neutral Tech Building,,True,False,
+95,CASLAB,秘密科技实验室,Tech Secret Lab,concrete_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+97,CAFHOSP,战地科技医院,Tech Field Hospital,concrete_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+112,CASHLD,科技保护伞,Tech Protector,armory_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+119,CAPP,煤炭发电厂,Coal Plant,xpower,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+120,CAOILDOM,科技钻油井（石油争霸）/科技补给碉堡,Oil/Bounty Capturable,N/A,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+144,CAFDZ,风力发电站（风力发电厂）,Wind Plant,xpower,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+241,CABUNK01,科技混凝土碉堡（左下）,Tech Bunker Bottom-Left,garrison_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+242,CABUNK02,科技混凝土碉堡（右下）,Tech Bunker Bottom-Right,garrison_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+243,CABUNK03,科技混凝土碉堡（右上）,Tech Bunker Top-Right,garrison_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+244,CABUNK04,科技混凝土碉堡（左上）,Tech Bunker Top-Left,garrison_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+512,CAPOWR2,民用电厂,Civilian Power Test,xpower,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+681,CATUR,科技加农炮阵地,Tech Cannon Bunker,defense_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+682,CAART,科技重型火炮,Tech Artillery Bunker,defense_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+683,CASAM,科技防空阵地,Tech SAM Bunker,defense_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+684,CAHMG,科技重机枪塔,Tech HMG Tower,defense,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+685,CASSAM,科技防空导弹,Tech SAM Site,defense,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+686,CACANN,科技炮台,Tech Turret,defense,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+693,CAWALL,混凝土墙,Generic Concrete Wall,wall,建筑物 / Building,中立科技 / Neutral Tech Building,,True,False,
+816,CASTRF,科技建筑维护中心,Tech Maintenance Facility,concrete_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+846,CAACAD,科技步兵学院,Tech Academy,concrete_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+847,CADEFB,科技防卫局,Tech Defense Bureau,concrete_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+848,CAHMCH,科技重机械厂,Tech Heavy Machinery,concrete_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+849,CAAERO,科技航空学院,Tech Aeronautics,concrete_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+853,CANRCT,科技核电站,Tech Nuclear Plant,nuclear,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+854,CATPAD,科技增援平台,Tech Reinforcement Pad,concrete_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+878,CADOCK,科技军事码头,Tech Military Docks,concrete_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+882,CAFORT,科技混凝土要塞,Tech Concrete Fortress,garrison_c,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+1024,NATUNE,隧道入口,Tunnel Entrance,passif,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+1025,NATUNH,隧道枢纽,Tunnel Hub,passif_b,建筑物 / Building,中立科技 / Neutral Tech Building,,False,False,
+110,CAFUSI,地震平衡杆,Seismic Stabilizer,fusi,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+118,KEYBLD,心灵信标（山丘之王）,Psychic Beacon KOTH,concrete,建筑物 / Building,特殊建筑 / Special Building,,True,True,bld:gen
+127,CAOPER,特内里费歌剧院,Tenerife Opera House,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+148,KENNL,狗窝,Kennel,misc,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+152,CAGARD,守卫塔,Guard Tower,passif,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+162,CARRELS,油桶架,Barrels Rack,trap,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+163,CAMISC0X,凝固汽油桶,Barrel Napalm,trap,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+164,CAMISC01,橙色油桶（成对）,Barrels Orange,trap,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+165,CAMISC02,橙色油桶,Barrel Orange,trap,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+166,CAMISC01B,红色油桶（成对）,Barrels Red,trap,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+167,CAMISC02B,红色油桶,Barrel Red,trap,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+195,CALUNR01,登月小艇,Lunar Lander,passif,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+196,CALUNR02,小型美国旗帜,Small US Flag,misc,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+224,CAGARD02,警戒哨,Guard Shack,misc,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+291,CADOME,大型雷达球,Radar Dome Large,concrete_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+314,ORCINX,虎鲸波动干扰器（无敌态）,Immune Orcinus,orcinx,建筑物 / Building,特殊建筑 / Special Building,,True,True,bld:gen
+443,CACHUR03,克罗地亚圣詹姆士天主教堂,St. James' Cathedral,passif,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+482,CACOLO01,空军学院礼拜堂,Air Force Academy Chapel Colorado,concrete_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+496,CAMONA,土耳其圣索菲亚大教堂,Haga Sophia,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+524,CAMEX01,玛雅光棱塔A,Mayan Prism A,defense_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+525,MAYAN,玛雅光棱塔B,Mayan Prism B,defense_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+535,CAEMBA,美国大使馆,American Embassy,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+537,CATIME01,时间机器（启动）,Time Machine Active,steel_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+538,CATIME02,时间机器（未启动）,Time Machine Inactive,steel_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+542,CATRAN03,特兰西瓦尼亚要塞,Transylvania Fortress,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+543,CAMIAM08,亚历桑那纪念馆,Arizona Memorial,passif,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+605,CAMINE,矿井入口A,Mine Entrance A,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+607,CAMONU,方尖碑,Obelisk,passif,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+615,CAAZIZ,拉什迪的宫殿,Rashidi's Palace,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+616,CABARR,反抗军避难所,Rebel Hideout,passif,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+617,CANAVY,港务大楼,Port Authority Building,concrete_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+632,CAPOZN,波兹南哈拉竞技场,Hala Arena,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+633,DUMMYDUMMY,普通虚拟单位（不使用）,Dummy Normal (Do Not Use),special,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+634,NOTHING,虚拟无关单位（不使用）,Dummy Insignificant (Do Not Use),special,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+671,CASHTAKE,虚拟夺钱单位,Dummy Cash Take,special,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+672,CASHGIVE,虚拟给钱单位,Dummy Cash Give,special,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+754,CAPALA,韦恩庄园,Manor,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+778,CAMSC13,废弃的猛犸坦克,Derelict Mammoth Tank,misc,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+779,CAPETE,圣彼得大教堂废墟,St. Peter's Basilica Ruin,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+780,CARING,圣彼得广场A,St. Peter's Square A,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+781,CARING2,圣彼得广场B,St. Peter's Square B,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+804,CASANT,圣天使堡,Castel Sant'Angelo,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+828,CASEIM01,波兰下议院A,Polish Sejm A,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+829,CASEIM02,波兰下议院B,Polish Sejm B,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+830,CASEIM03,波兰下议院C,Polish Sejm C,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+831,CASEIM04,波兰下议院D,Polish Sejm D,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+832,CASEIM05,波兰下议院E,Polish Sejm E,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+833,CASEIM06,波兰下议院F,Polish Sejm F,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+834,CAWSIR,华沙美人鱼,Warsaw Mermaid,passif,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+844,CAPRLT,上海东方明珠塔,Shanghai Pearl Tower,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+855,CACOLO,罗马斗兽场,The Colosseum,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+863,CASING,新加坡国会,Congress of Singapore,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+867,CACPTL,美国国会,The Capitol,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+883,CABORS,鲍里斯雕像,Statue of Boris,passif,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+979,CACRSS1,自定义道具A,Custom Prop A,special,建筑物 / Building,特殊建筑 / Special Building,,True,False,
+980,CACRSS2,自定义道具B,Custom Prop B,special,建筑物 / Building,特殊建筑 / Special Building,,True,False,
+981,CACRSS3,自定义道具C,Custom Prop C,special,建筑物 / Building,特殊建筑 / Special Building,,True,False,
+982,CACRSS4,自定义道具D,Custom Prop D,special,建筑物 / Building,特殊建筑 / Special Building,,True,False,
+983,RADFLD1,大型辐射场,Radiation Field Large,passif,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+984,RADFLD2,小型辐射场,Radiation Field Small,passif,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+989,CASHROUD,地图遮盖产生器,Map Shroud Generator,special,建筑物 / Building,特殊建筑 / Special Building,,True,False,
+1028,AILOCK,AI科技锁（不使用）,AI Locker (Do Not Use),special,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+1042,CACEAS,停火产生器,Ceasefire Spawn (Do Not Use),special,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+1068,CACRSSX,自定义道具X,Custom Prop X,special,建筑物 / Building,特殊建筑 / Special Building,,True,False,
+1108,CAMINEB,矿井入口B,Mine Entrance B,passif_b,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+1113,AMMOCRAT,弹药箱A,Ammo Crates A,trap,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+1114,AMMOCRATB,弹药箱B,Ammo Crates B,trap,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+1136,CAWSTT01,控制面板A,Control Panel A,misc,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+1137,CAWSTT02,控制面板B,Control Panel B,misc,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+1138,CAWSTT03,控制面板C,Control Panel C,misc,建筑物 / Building,特殊建筑 / Special Building,,False,False,
+1146,CACRSSY,自定义道具Y,Custom Prop Y,special,建筑物 / Building,特殊建筑 / Special Building,,True,False,
+573,GALITE,光柱（不使用）,Light Post (Do Not Use),passif,建筑物 / Building,光柱 / Light Post,,False,False,
+574,REDLAMP,红色光柱（不使用）,Red Light Post (Do Not Use),passif,建筑物 / Building,光柱 / Light Post,,False,False,
+575,GRENLAMP,绿色光柱（不使用）,Green Light Post (Do Not Use),passif,建筑物 / Building,光柱 / Light Post,,False,False,
+576,BLUELAMP,蓝色光柱（不使用）,Blue Light Post (Do Not Use),passif,建筑物 / Building,光柱 / Light Post,,False,False,
+577,YELWLAMP,黄色光柱（不使用）,Yellow Light Post (Do Not Use),passif,建筑物 / Building,光柱 / Light Post,,False,False,
+578,PURPLAMP,紫色光柱（不使用）,Purple Light Post (Do Not Use),passif,建筑物 / Building,光柱 / Light Post,,False,False,
+579,INORANLAMP,隐形橙色光柱,Invisible Orange Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+580,INGRNLMP,隐形绿色光柱,Invisible Green Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+581,INREDLMP,隐形红色光柱,Invisible Red Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+582,INBLULMP,隐形蓝色光柱,Invisible Blue Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+583,INGALITE,隐形白色光柱,Invisible White Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+584,INYELWLAMP,隐形黄色光柱,Invisible Yellow Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+585,INPURPLAMP,隐形紫色光柱,Invisible Purple Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+586,NEGBLUE,淡黄色光柱,Tint Yellow Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+587,NEGRED,淡青色光柱,Tint Teal Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+588,NEGGREEN,淡紫色光柱,Tint Purple Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+589,TEMMORLAMP,温和早晨光柱,Temperate Morning Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+590,TEMDAYLAMP,温和白昼光柱,Temperate Day Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+591,TEMDUSLAMP,温和黄昏光柱,Temperate Dusk Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+592,TEMNITLAMP,温和夜间光柱,Temperate Night Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+593,SNOMORLAMP,雪地早晨光柱,Snow Morning Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+594,SNODAYLAMP,雪地白昼光柱,Snow Day Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+595,SNODUSLAMP,雪地黄昏光柱,Snow Dusk Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+596,SNONITLAMP,雪地夜间光柱,Snow Night Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+958,INTEALLAMP,隐形青色光柱,Invisible Teal Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+959,INMAGNLAMP,隐形品红色光柱,Invisible Magenta Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+960,INBLCKLAMP,隐形黑色光柱,Invisible Black Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+961,INAQUALAMP,隐形浅蓝色光柱,Invisible Aqua Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+962,INPINKLAMP,隐形粉色光柱,Invisible Pink Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+963,NEGLAMP,负白色光柱,Negative White Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+964,NEGBLACK,深黑色光柱,Absolute Black Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+965,REDTLAMP,淡红色光柱,Tint Red Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+966,GREENTLAMP,淡绿色光柱,Tint Green Light Post,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+967,TSTLAMP,α光圆形A,Alpha Light Circle A,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+968,TSTLAMPB,α光圆形B,Alpha Light Circle B,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+969,TSTLAMPC,α光方形A,Alpha Light Square A,special,建筑物 / Building,光柱 / Light Post,,False,False,
+970,TSTLAMPD,α光方形B,Alpha Light Square B,special,建筑物 / Building,光柱 / Light Post,,False,False,
+971,XLAMP,负α光圆形,Negative Alpha Light Circle,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+972,XLAMPB,负α光方形,Negative Alpha Light Square,wood,建筑物 / Building,光柱 / Light Post,,False,False,
+98,GASAND,沙袋,Generic Sandbags,wood,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,True,False,
+99,CAFNCB,黑色栅栏,Generic Black Fence,wood,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,True,False,
+100,CAFNCW,白色栅栏,Generic White Fence,wood,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,True,False,
+101,CAFNCP,监狱栅栏,Generic Prison Fence,wood,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,True,False,
+116,CAROAD,混凝土路障,Concrete Block,misc,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+173,CABARR01,拒马A,Hedgehog A,passif,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+174,CABARR02,拒马B,Hedgehog B,passif,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+180,CASIN03S,施工标志B,Construction Sign B,misc,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+181,CASIN03E,施工标志A,Construction Sign A,misc,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+253,CARDBK01,路障A,Road Block A,misc,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+254,CARDBK02,路障B,Road Block B,misc,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+255,CARDBK03,路障C,Road Block C,misc,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+256,CARDBK04,路障D,Road Block D,misc,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+880,CABARB,铁丝网,Generic Barbed Wire,wood,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,True,False,
+896,CACRCK,可摧毁岩石基底,Destructible Rocks Base,rockb,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+918,GAGATE_A,闸门A,Gate Civilian A,wood,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,True,False,
+919,GAGATE_A2,闸门B,Gate Civilian B,wood,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,True,False,
+920,GAGATE_A3,闸门C,Gate Civilian C,wood,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,True,False,
+921,GAGATE_A4,闸门D,Gate Civilian D,wood,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,True,False,
+973,CARCK01,可摧毁岩石A,Destructible Rocks A,rock,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+974,CARCK02,可摧毁岩石B,Destructible Rocks B,rock,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+975,CARCK03,可摧毁岩石C,Destructible Rocks C,rock,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+976,CARCK04,可摧毁岩石D,Destructible Rocks D,rock,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+977,CARCK05,可摧毁岩石E,Destructible Rocks E,rock,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+978,CARCK06,可摧毁岩石F,Destructible Rocks F,rock,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,False,False,
+1106,CASWLL,石头围墙,Generic Stone Wall,wall,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,True,False,
+1107,CABRFC,砖瓦围墙,Generic Brick Fence,wood,建筑物 / Building,栅栏围墙路障 / Fence & Wall & Block,,True,False,
+132,CAKANE01,金川实验室A,Kanegawa Laboratories A,passif_b,建筑物 / Building,金川工业建筑 / Kanegawa Building,,False,False,
+133,CAKANE02,金川实验室B,Kanegawa Laboratories B,passif_b,建筑物 / Building,金川工业建筑 / Kanegawa Building,,False,False,
+134,CAKANE03,金川雷达球,Kanegawa Radar Dome,concrete,建筑物 / Building,金川工业建筑 / Kanegawa Building,,False,False,
+135,CAKANE04,金川实验室C,Kanegawa Laboratories C,passif_b,建筑物 / Building,金川工业建筑 / Kanegawa Building,,False,False,
+136,CAKANE05,金川装配车间,Kanegawa Assembly,passif_b,建筑物 / Building,金川工业建筑 / Kanegawa Building,,False,False,
+137,CAKANE06,金川工业总部,Kanegawa HQ,passif_b,建筑物 / Building,金川工业建筑 / Kanegawa Building,,False,False,
+914,GABSTA,断电武器研究站,Blackout Research Station,passif_b,建筑物 / Building,金川工业建筑 / Kanegawa Building,,False,False,
+1036,CAKIND,金川工业广告牌A,KI Billboard A,passif,建筑物 / Building,金川工业建筑 / Kanegawa Building,,False,False,
+1037,CAKIND2,金川工业广告牌B,KI Billboard B,passif,建筑物 / Building,金川工业建筑 / Kanegawa Building,,False,False,
+114,FTHQ,命运科技塔,SteinsTech Spectral Tower,passif_b,建筑物 / Building,命运科技建筑 / SteinsTech Building,,False,False,
+536,CALAB,命运科技实验室,SteinsTech Lab,passif_b,建筑物 / Building,命运科技建筑 / SteinsTech Building,,False,False,
+729,CAMUSE04,命运科技大学,SteinsTech University,passif_b,建筑物 / Building,命运科技建筑 / SteinsTech Building,,False,False,
+819,CAVHNG,伦敦命运科技机库,SteinsTech London Hangar,hangar,建筑物 / Building,命运科技建筑 / SteinsTech Building,,False,False,
+827,CASTSGN,命运科技标志,SteinsTech Sign,passif,建筑物 / Building,命运科技建筑 / SteinsTech Building,,False,False,
+1018,CASTOF01,命运科技办公楼A,SteinsTech Office A,passif_b,建筑物 / Building,命运科技建筑 / SteinsTech Building,,False,False,
+1019,CASTOF02,命运科技办公楼B,SteinsTech Office B,passif_b,建筑物 / Building,命运科技建筑 / SteinsTech Building,,False,False,
+1020,CASTOF03,命运科技办公楼C,SteinsTech Office C,passif_b,建筑物 / Building,命运科技建筑 / SteinsTech Building,,False,False,
+1021,CASTOF04,命运科技办公楼D,SteinsTech Office D,passif_b,建筑物 / Building,命运科技建筑 / SteinsTech Building,,False,False,
+1022,CASTOF05,命运科技办公楼塔A,SteinsTech Office Tower A,passif_b,建筑物 / Building,命运科技建筑 / SteinsTech Building,,False,False,
+1023,CASTOF06,命运科技办公楼塔B,SteinsTech Office Tower B,passif_b,建筑物 / Building,命运科技建筑 / SteinsTech Building,,False,False,
+1034,CASTCH,命运科技广告牌A,SteinsTech Billboard A,passif,建筑物 / Building,命运科技建筑 / SteinsTech Building,,False,False,
+1035,CASTCH2,命运科技广告牌B,SteinsTech Billboard B,passif,建筑物 / Building,命运科技建筑 / SteinsTech Building,,False,False,
+1032,CAKNIN,未来科技广告牌A,FutureTech Billboard A,passif,建筑物 / Building,未来科技建筑 / FutureTech Building,,False,False,
+1033,CAKNIN2,未来科技广告牌B,FutureTech Billboard B,passif,建筑物 / Building,未来科技建筑 / FutureTech Building,,False,False,
+268,CACHIN,中国旗帜,Chinese Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+269,CANRKR,朝鲜旗帜,North Korean Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+270,CAUSFGL,美国旗帜,US Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+271,CARUFGL,苏俄旗帜,Russian Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+272,CAFRFGL,法国旗帜,French Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+273,CAIRFGL,伊拉克旗帜,Iraqi Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+274,CACUFGL,古巴旗帜,Cuban Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+275,CASKFGL,韩国旗帜,South Korean Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+276,CALBFGL,利比亚旗帜,Libyan Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+277,CAGEFGL,德国旗帜,German Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+278,CAUKFGL,英国旗帜,British Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+279,CAARFGL,阿根廷旗帜,Argentinian Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+280,CAPOFGL,波兰旗帜,Polish Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+281,CAJPFLG,日本旗帜,Japanese Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+282,CAIFLG,意大利旗帜,Italian Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+911,CASPAFGL,西班牙旗帜,Spanish Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+913,CAGREFGL,希腊旗帜,Greek Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+934,CASWFGL,瑞典旗帜,Swedish Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+935,CANWFGL,挪威旗帜,Norwegian Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+936,CAIDFGL,冰岛旗帜,Icelandic Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1016,CAAUFLG,澳大利亚旗帜,Australian Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1017,CAMXFLG,墨西哥旗帜,Mexican Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1045,CABRFLG,巴西旗帜,Brazilian Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1046,CAMCFLG,摩洛哥旗帜,Moroccan Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1047,CATRFLG,土耳其旗帜,Turkish Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1048,CAFNFLG,芬兰旗帜,Finnish Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1049,CAIRFLG,爱尔兰旗帜,Irish Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1050,CABSFLG,几内亚比绍旗帜,Bissauan Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1051,CASGFLG,新加坡旗帜,Singaporean Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1052,CACAFLG,加拿大旗帜,Canadian Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1053,CAPHFLG,菲律宾旗帜,Philippine Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1054,CAAEFLG,阿联酋旗帜,Emirates Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1055,CAINDFLG,印度尼西亚旗帜,Indonesian Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1056,CAINFLG,印度旗帜,Indian Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1057,CANGFLG,尼日利亚旗帜,Nigerian Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1058,CAPEFLG,秘鲁旗帜,Peruvian Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1059,CAVEFLG,委内瑞拉旗帜,Venezuelan Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1060,CAKZFLG,哈萨克斯坦旗帜,Kazakhstani Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1100,CAPKFLG,巴基斯坦旗帜,Pakistani Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1101,CADKFLG,丹麦旗帜,Danish Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1102,CANZFLG,新西兰旗帜,New Zealand Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1103,CAVNFLG,越南旗帜,Vietnamese Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1104,CAUAFLG,乌克兰旗帜,Ukrainian Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+1105,CASSFLG,苏维埃美利坚旗帜,SSA Flag,misc,建筑物 / Building,通用旗帜 / Generic Flag,,False,False,
+168,CALA10,西木广告牌,Westwood Sign,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+169,CALB10,你家被偷了 ！广告牌,All Your Base Sign,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+175,CARSIN01,放射性标志A,Radiation Sign A,misc,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+176,CARSIN02,放射性标志B,Radiation Sign B,misc,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+238,CAMOV01,香蕉显示屏,Movie Screen Banana,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+239,CAMOV03,蚂蚁显示屏,Movie Screen Ants,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+246,CAASHN,克莱帕基广告牌,Klepacki Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+247,CAASHN2,克莱帕基广告牌,Klepacki Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+673,CAMDDB,ModDB广告牌A,ModDB Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+674,CAMDDB2,ModDB广告牌B,ModDB Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+675,CAMIKU,World Beyond 广告牌A,World Beyond Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+676,CAMIKU2,World Beyond 广告牌B,World Beyond Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+677,CAYUNO,CnCNet 广告牌A,CnCNet Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+678,CAYUNO2,CnCNet 广告牌B,CnCNet Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+679,CASTEI,经典老作广告牌A,Classics Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+680,CASTEI2,经典老作广告牌B,Classics Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+774,CAASUK,Ares广告牌A,Ares Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+775,CAASUK2,Ares广告牌B,Ares Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+776,CADTBG,扩展包广告牌A,Expansion Pack Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+777,CADTBG2,扩展包广告牌B,Expansion Pack Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+782,CABILL01A,我是尤里， 你得服从广告牌A,Yuri Obey Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+783,CABILL01B,我是尤里， 你得服从广告牌B,Yuri Obey Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+784,CABILL02A,锤子与镰刀广告牌A,Hammer & Sickle Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+785,CABILL02B,锤子与镰刀广告牌B,Hammer & Sickle Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+786,CABILL03A,苏维埃世界广告牌A,Soviet World Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+787,CABILL03B,苏维埃世界广告牌B,Soviet World Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+788,CABILL04A,尤里的意志广告牌A,Be One With Yuri Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+789,CABILL04B,尤里的意志广告牌B,Be One With Yuri Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+790,CABILL05A,苏军广告牌A,Soviet Army Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+791,CABILL05B,苏军广告牌B,Soviet Army Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+792,CABILL06A,使命召唤广告牌A,Duty Calls Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+793,CABILL06B,使命召唤广告牌B,Duty Calls Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+794,CABILL07A,罗曼诺夫广告牌A,Romanov Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+795,CABILL07B,罗曼诺夫广告牌B,Romanov Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+796,CABILL08A,尤里和罗曼诺夫广告牌A,Yuri & Romanov Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+797,CABILL08B,尤里和罗曼诺夫广告牌B,Yuri & Romanov Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+798,CABILL09A,月球飞行兵广告牌A,Soviet Cosmonaut Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+799,CABILL09B,月球飞行兵广告牌B,Soviet Cosmonaut Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+800,CABILL10A,苏维埃宇宙广告牌A,Soviet Space Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+801,CABILL10B,苏维埃宇宙广告牌B,Soviet Space Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+802,CABILL11A,列宁广告牌A,Lenin Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+803,CABILL11B,列宁广告牌B,Lenin Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+835,CAOWLF,猫头鹰与朋友标志,Owl & Friends Sign,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+891,CAWOAH01,哇！这是一个广告牌A,Woah Sign A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+892,CAWOAH02,哇！这是一个广告牌B,Woah Sign B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+928,CAWTXS,欢迎来到德克萨斯标志,Welcome To Texas Sign,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+941,CASSUN,落日投影板A,Synth Sun Holoboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+942,CASSUNB,落日投影板B,Synth Sun Holoboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+990,DBMOV,黑之契约者LOGO广告牌,Darker than Black Sign,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+999,CAMOV04,Westwood显示屏,Movie Screen Westwood,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+1000,CAMOV05,苏维埃欧洲显示屏,Movie Screen Europe,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+1001,CAMOV06,核试验显示屏,Movie Screen Nuclear,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+1002,CAMOV07,警察追捕显示屏,Movie Screen Police,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+1038,CAJTAL,盟军征兵广告牌A,Join the Allies Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+1039,CAJTAL2,盟军征兵广告牌B,Join the Allies Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+1040,CAZOPH,原版游戏广告牌A,Vanilla Game Billboard A,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+1041,CAZOPH2,原版游戏广告牌B,Vanilla Game Billboard B,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+1153,MOMOV,命令与征服广告牌,C&C Sign,passif,建筑物 / Building,广告牌和标志 / Billboard & Sign,,False,False,
+153,CAWASH18,喷泉A,Fountain A,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+154,CAFONT,喷泉B,Fountain B,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+197,CAPICN01,野餐桌A,Picnic Table A,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+198,CAPICN02,野餐桌B,Picnic Table B,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+199,CAPARK01,公园长椅（朝南）,Park Bench South,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+200,CAPARK02,秋千,Swing Set,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+201,CAPARK03,旋转盘,Merry-Go-Round,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+202,CAPARK04,公园长椅（朝北）,Park Bench North,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+203,CAPARK05,公园长椅（朝西）,Park Bench West,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+204,CAPARK06,公园长椅（朝东）,Park Bench East,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+205,CASTRT01,交通灯A,Traffic Light A,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+206,CASTRT02,交通灯B,Traffic Light B,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+207,CASTRT03,交通灯C,Traffic Light C,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+208,CASTRT04,交通灯D,Traffic Light D,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+209,CASTRT05,木制公交车站,Bus Stop Wood,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+210,CABUS01,钢制公交车站A,Bus Stop Steel A,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+211,CABUS02,钢制公交车站B,Bus Stop Steel B,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+225,CAFRMB,移动式厕所,Outhouse,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+230,CAMISC03,子母垃圾车,Dumpster,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+231,CAMISC04,邮筒,Mail Box,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+240,CAMOV02,停车场商店,Concession Stand,garrison_a,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+249,CAPARS07,简易电话亭,Phone Booth,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+250,CAURB01,电话亭,Telephone Booth,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+251,CAURB02,消防栓,Fire Hydrant,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+258,CALIT01E,路灯（朝东）,Light E,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+259,CALIT01N,路灯（朝北）,Light N,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+260,CALIT01S,路灯（朝南）,Light S,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+261,CALIT01W,路灯（朝西）,Light W,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+262,CALIT02L,路灯2（左）,Light 2 L,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+263,CALIT02R,路灯2（右）,Light 2 R,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+264,CALIT03E,路灯3（朝东）,Light 3 E,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+265,CALIT03N,路灯3（朝北）,Light 3 N,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+266,CALIT03S,路灯3（朝南）,Light 3 S,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+267,CALIT03W,路灯3（朝西）,Light 3 W,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+322,CAPLF01,火车站台A,Train Platform A,garrison_a,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+323,CASTN01,火车站A,Train Station A,garrison_a,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+324,CAPLF02,火车站台B,Train Platform B,garrison_a,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+325,CASTN02,火车站B,Train Station B,garrison_a,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+335,CAMSC10,牛肉堡王,McBurger Kong,garrison_a,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+421,CASTL05A,大型体育场A,Stadium Large A,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+422,CASTL05B,大型体育场B,Stadium Large B,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+423,CASTL05C,大型体育场C,Stadium Large C,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+424,CASTL05D,大型体育场D,Stadium Large D,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+425,CASTL05E,大型体育场E,Stadium Large E,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+426,CASTL05F,大型体育场F,Stadium Large F,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+427,CASTL05G,大型体育场G,Stadium Large G,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+428,CASTL05H,大型体育场H,Stadium Large H,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+429,CASWST01,橙色钟楼,Building Clock Orange,garrison_a,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+430,CASYDN02,麦克鲁汉堡,McRoo Burger,garrison_a,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+467,CABSTA,青铜体育场,Bronze Stadium,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+468,CAOSTA,蓝宝石体育场,Sapphire Stadium,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+469,CAWSTA,白金体育场,Platinum Stadium,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+470,BANK,二星级公寓,Two Stars Apartments,garrison_a,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+471,CABIOS,考古学博物馆,Archeology Museum,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+662,CACITY01F,玻璃写字楼A,Glass Office Building A,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+663,CACITY02F,玻璃写字楼B,Glass Office Building B,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+718,CAMRKT01,集市A,Marketplace A,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+719,CAMRKT02,集市B,Marketplace B,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+721,CAMRKT04,集市C,Marketplace C,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+722,CAMRKT05,集市D,Marketplace D,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+723,CAMRKT06,集市E,Marketplace E,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+724,CAMRKT07,集市F,Marketplace F,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+725,CAMRKT08,集市G,Marketplace G,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+726,CAMUSE01,大厦A,Mansion A,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+727,CAMUSE02,大厦B,Mansion B,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+728,CAMUSE03,大厦C,Mansion C,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+733,CARADI,无线电塔A,Radio Tower Big A,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+734,CARATO,无线电塔B,Radio Tower Big B,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+744,CACMNT,小型无线电塔,Radio Tower Small,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+745,CARAD,中型无线电塔,Radio Tower Medium,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+767,CASLUMA,贫民窟A,Slums A,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+768,CASLUMB,贫民窟B,Slums B,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+769,CASLUMC,贫民窟C,Slums C,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+770,CASLUMD,贫民窟D,Slums D,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+771,CASLUME,贫民窟E,Slums E,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+825,CADSTA,椭圆型竞技场,Oval Stadium,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+894,CAMALL,大型商场,Big Mall,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+933,CAJUNK,垃圾场,Junkyard,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+937,CARDIO,大型无线电塔,Radio Tower Large,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+938,CARPUB,邓奇的酒馆,Donkey's Pub,garrison_a,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+939,CAGCUG,邓奇的车库,Donkey's Garages,garrison_a,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+940,CAOFFC,邓奇的办公楼,Donkey's Offices,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+947,CACABL,电缆塔A,Cable Tower A,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+948,CACABLB,电缆塔B,Cable Tower B,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+985,CAGAS01,加油站,Gas Station,garrison_a,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+986,CAGAS02,加油机,Fuel Dispenser,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+987,CAGAS03,加油站标志,Gas Station Sign,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+1029,CAHPIP,U型滑板场,Halfpipe,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+1031,CACNSRV,工业博物馆,Museum of Industry,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+1043,CAPICN03,野餐桌,Picnic Table C,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+1044,CAPICN04,野餐桌,Picnic Table D,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+1093,CABRTB01,吧台A,Bar Table A,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+1094,CABRTB02,吧台B,Bar Table B,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+1095,CABRTB03,吧台C,Bar Table C,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+1096,CABRTB04,吧台D,Bar Table D,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+1097,CABRTB05,吧台E,Bar Table E,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+1098,CABRTB06,吧台F,Bar Table F,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+1099,CABRTB07,吧台G,Bar Table G,misc,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+1152,FEYRIS,摩天轮,Ferris Wheel,passif,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+1154,CAZOO,动物园,Zoo Building,passif_b,建筑物 / Building,其它建筑 / Others Building,城市设施 / City Facility,False,False,
+109,CAEXCV,挖掘设施,Excavation Site,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+138,CASOLR,太阳能电池板A,Solar Panel A,power,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+139,CASOLRB,太阳能电池板B,Solar Panel B,power,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+284,CAMINE01,采矿设施,Mining Facility,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+287,CAMINE04,矿井,Mine Shaft,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+289,CABRID,矿桥,Mine Bridge,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+290,CADRIL,老式挖掘设施,Rusted Drill,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+292,CAINDU01,工厂废墟A,Industrial Ruin A,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+293,CAINDU02,工厂废墟B,Industrial Ruin B,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+294,CAINDU03,工厂废墟C,Industrial Ruin C,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+295,CAINDU04,工厂废墟D,Industrial Ruin D,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+296,CAINDU05,工厂废墟E,Industrial Ruin E,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+297,CAINDU06,工厂废墟F,Industrial Ruin F,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+298,CAINDU07,工厂废墟G,Industrial Ruin G,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+311,CASHSE01,筒仓屋,Silo House,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+312,CASHSE02,砖厂,Brickyard,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+313,CASHSE03,贮藏罐,Silo Facility,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+326,CAIND01,大型工厂,Factory Large,garrison_a,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+462,CASCIE01,研究模块A,Research Module A,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+463,CASCIE02,研究模块B,Research Module B,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+464,CASCIE03,研究模块C,Research Module C,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+465,CASCIE05,研究模块D,Research Module D,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+466,CASCIE04,小型研究模块,Research Module Small,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+501,CAPLAT01,钻油平台废墟,Oil Platform Ruins,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+502,CAOPLT,钻油平台A,Oil Platform A,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+503,CAOPLT2,钻油平台B,Oil Platform B,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+597,CACRYO,大型圆顶研究室,Research Dome Large,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+598,CACRYOB,小型圆顶研究室A,Research Dome Small A,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+599,CACRYOC,中型圆顶研究室,Research Dome Medium,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+600,CACRYOD,小型圆顶研究室B,Research Dome Small B,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+601,CATEKN01,蓝色实验室,Laboratory Blue,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+602,CATEKN02,红色实验室,Laboratory Red,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+659,CACAPP,矿石贮存井（矿石贮存罐）,Ore Silo,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+901,CAOILR,石油精炼厂,Oil Refinery,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+902,CAOPIP,油管,Generic Oil Pipe,wall,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,True,False,
+903,CAOILS,油罐,Oil Silo,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+991,CAFCTR,小型工厂,Factory Small,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+993,CAHANG,大型机库,Hangar Large,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+994,CAFACC,老旧工厂,Factory Old,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+1116,CAOILP,大型油管,Oil Pipe Large,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+1128,CAVENT,排气扇,Ventilator,passif,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+1143,CATRBN01,风力涡轮A,Wind Turbine A,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+1144,CATRBN02,风力涡轮B,Wind Turbine B,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+1145,CATRBN03,风力涡轮C,Wind Turbine C,passif_b,建筑物 / Building,其它建筑 / Others Building,工业设施 / Industrial Building,False,False,
+504,CASHIP,舰船残骸A,Shipwreck A,passif,建筑物 / Building,其它建筑 / Others Building,航运设施 / Shipping Facilities,False,False,
+505,CASHIP01,舰船残骸B,Shipwreck B,passif,建筑物 / Building,其它建筑 / Others Building,航运设施 / Shipping Facilities,False,False,
+506,CASHIP02,舰船残骸C,Shipwreck C,passif,建筑物 / Building,其它建筑 / Others Building,航运设施 / Shipping Facilities,False,False,
+665,CAPIER01,灯塔码头A,Lighthouse Pier A,passif,建筑物 / Building,其它建筑 / Others Building,航运设施 / Shipping Facilities,False,False,
+666,CAPIER02,灯塔码头B,Lighthouse Pier B,passif,建筑物 / Building,其它建筑 / Others Building,航运设施 / Shipping Facilities,False,False,
+949,CACRAN01,港口起重机A,Port Crane A,passif,建筑物 / Building,其它建筑 / Others Building,航运设施 / Shipping Facilities,False,False,
+950,CACRAN02,港口起重机B,Port Crane B,passif,建筑物 / Building,其它建筑 / Others Building,航运设施 / Shipping Facilities,False,False,
+951,CACRAN03,港口起重机C,Port Crane C,passif,建筑物 / Building,其它建筑 / Others Building,航运设施 / Shipping Facilities,False,False,
+952,CACRAN04,港口起重机D,Port Crane D,passif,建筑物 / Building,其它建筑 / Others Building,航运设施 / Shipping Facilities,False,False,
+953,CABCRN01,大型港口起重机A,Port Crane Large A,passif,建筑物 / Building,其它建筑 / Others Building,航运设施 / Shipping Facilities,False,False,
+954,CABCRN02,大型港口起重机B,Port Crane Large B,passif,建筑物 / Building,其它建筑 / Others Building,航运设施 / Shipping Facilities,False,False,
+955,CABCRN03,大型港口起重机C,Port Crane Large C,passif,建筑物 / Building,其它建筑 / Others Building,航运设施 / Shipping Facilities,False,False,
+956,CABCRN04,大型港口起重机D,Port Crane Large D,passif,建筑物 / Building,其它建筑 / Others Building,航运设施 / Shipping Facilities,False,False,
+1109,CAJAIL,监狱,Jail Building,passif_b,建筑物 / Building,其它建筑 / Others Building,监狱设施 / Prison Facilities,False,False,
+759,CAPRSNA,监狱建筑A,Prison Building A,passif_b,建筑物 / Building,其它建筑 / Others Building,监狱设施 / Prison Facilities,False,False,
+760,CAPRSNB,监狱建筑B,Prison Building B,passif_b,建筑物 / Building,其它建筑 / Others Building,监狱设施 / Prison Facilities,False,False,
+761,CAPRSNC,监狱建筑C,Prison Building C,passif_b,建筑物 / Building,其它建筑 / Others Building,监狱设施 / Prison Facilities,False,False,
+762,CAPRSND,监狱建筑D,Prison Building D,passif_b,建筑物 / Building,其它建筑 / Others Building,监狱设施 / Prison Facilities,False,False,
+763,CAPRSNE,监狱建筑E,Prison Building E,passif_b,建筑物 / Building,其它建筑 / Others Building,监狱设施 / Prison Facilities,False,False,
+764,CAPRSNF,监狱建筑F,Prison Building F,passif,建筑物 / Building,其它建筑 / Others Building,监狱设施 / Prison Facilities,False,False,
+765,CAPRSNG,监狱建筑G,Prison Building G,passif_b,建筑物 / Building,其它建筑 / Others Building,监狱设施 / Prison Facilities,False,False,
+177,CAFARM02,农庄贮槽,Farm Silo,misc,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+190,CAMSC07,大型茅草小屋,Hut Large,garrison_a,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+191,CAMSC08,小型茅草小屋（右）,Hut Small Right,garrison_a,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+192,CAMSC09,小型茅草小屋（左）,Hut Small Left,garrison_a,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+226,CAWATR,钢制水塔,Water Tower Steel,misc,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+227,CABUBL,水槽,Water Silo,passif,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+228,CAWT01,橙色水塔,Water Tower Orange,misc,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+229,CATS01,谷仓,Grain Silo,passif,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+304,CAEUR1,欧洲小屋A,Euro Cottage A,garrison_a,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+305,CAEUR2,欧洲小屋B,Euro Cottage B,garrison_a,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+306,CAEUR04,大型欧洲小屋,Euro Cottage Large,garrison_a,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+307,CABARN02,谷仓屋,Barn,garrison_a,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+308,CAFARM01,农庄,Farm,garrison_a,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+309,CAFRMA,农舍,Farm House,garrison_a,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+310,CAFARM06,大型灯塔,Lighthouse Large,garrison_a,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+660,CATRAN01,地窖A（地下墓室A）,Crypt A,garrison_a,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+661,CATRAN02,地窖B（地下墓室B）,Crypt B,garrison_a,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+668,CAWELL01,井A,Well A,misc,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+669,CAWELL02,井B,Well B,misc,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+751,CAJHUT,竹屋A,Bamboo Hut A,passif,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+752,CAJHUTB,竹屋B,Bamboo Hut B,passif,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+753,CAJWAT,老旧水塔,Water Tower Old,misc,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+773,CAWHEE,水车,Water Wheel,misc,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+1003,CAMSC14,火堆,Stone Fire,misc,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+1004,CAMSC15,火炬,Torch Fire,misc,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+1155,CAMPG,高效燃油越野车（农耕机）,Field MPG,misc,建筑物 / Building,其它建筑 / Others Building,农庄建筑 / Farm Building,False,False,
+184,CAMSC01,美又美热狗摊！,Mr. Yummy's Hot Dogs!,misc,建筑物 / Building,其它建筑 / Others Building,沙滩建筑 / Beach Building,False,False,
+185,CAMSC02,沙滩遮阳伞A,Beach Umbrellas A,misc,建筑物 / Building,其它建筑 / Others Building,沙滩建筑 / Beach Building,False,False,
+186,CAMSC03,沙滩遮阳伞B,Beach Umbrellas B,misc,建筑物 / Building,其它建筑 / Others Building,沙滩建筑 / Beach Building,False,False,
+187,CAMSC04,沙滩浴巾A,Beach Towels A,misc,建筑物 / Building,其它建筑 / Others Building,沙滩建筑 / Beach Building,False,False,
+188,CAMSC05,沙滩浴巾B,Beach Towels B,misc,建筑物 / Building,其它建筑 / Others Building,沙滩建筑 / Beach Building,False,False,
+189,CAMSC06,营火,Camp Fire,misc,建筑物 / Building,其它建筑 / Others Building,沙滩建筑 / Beach Building,False,False,
+339,CAMIAM04,救生员休息亭,Lifeguard,garrison_a,建筑物 / Building,其它建筑 / Others Building,沙滩建筑 / Beach Building,False,False,
+755,CAPHUT,大型海滩小屋,Beach House Large,passif_b,建筑物 / Building,其它建筑 / Others Building,沙滩建筑 / Beach Building,False,False,
+756,CAPHUT2,海滩小屋A,Beach House A,passif,建筑物 / Building,其它建筑 / Others Building,沙滩建筑 / Beach Building,False,False,
+757,CAPHUT3,海滩小屋B,Beach House B,passif,建筑物 / Building,其它建筑 / Others Building,沙滩建筑 / Beach Building,False,False,
+758,CAPHUT4,海滩小屋C,Beach House C,passif,建筑物 / Building,其它建筑 / Others Building,沙滩建筑 / Beach Building,False,False,
+441,CACHUR01,教堂A,Church A,passif_b,建筑物 / Building,其它建筑 / Others Building,普通教堂 / Normal Church,False,False,
+442,CACHUR02,教堂B,Church B,passif_b,建筑物 / Building,其它建筑 / Others Building,普通教堂 / Normal Church,False,False,
+444,CACHUR04,教堂废墟A,Church Ruin A,passif_b,建筑物 / Building,其它建筑 / Others Building,普通教堂 / Normal Church,False,False,
+445,CACHUR05,教堂废墟B,Church Ruin B,passif_b,建筑物 / Building,其它建筑 / Others Building,普通教堂 / Normal Church,False,False,
+711,CACHUR06,教堂C,Church C,passif_b,建筑物 / Building,其它建筑 / Others Building,普通教堂 / Normal Church,False,False,
+712,CACHUR07,教堂D,Church D,passif_b,建筑物 / Building,其它建筑 / Others Building,普通教堂 / Normal Church,False,False,
+713,CACHUR08,教堂E,Church E,passif_b,建筑物 / Building,其它建筑 / Others Building,普通教堂 / Normal Church,False,False,
+737,CAONIO,洋葱头圆顶教堂,Onion Dome,passif_b,建筑物 / Building,其它建筑 / Others Building,普通教堂 / Normal Church,False,False,
+738,CAORAN,甜瓜形圆顶教堂,Melon Dome,passif_b,建筑物 / Building,其它建筑 / Others Building,普通教堂 / Normal Church,False,False,
+845,CACOMO,乡村教堂,Country Church,passif,建筑物 / Building,其它建筑 / Others Building,普通教堂 / Normal Church,False,False,
+193,CAEURO05,牧师雕像,Statue of Priest,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+440,CASTAT08,神像,Statue of Deity,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+493,CAFISH,鱼雕塑,Statue of Fish,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+507,CADFLY,蜻蜓雕像,Statue of Dragonfly,misc,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+508,CADRAG01,龙尾雕像,Dragon Statue Tail,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+509,CADRAG02,龙门雕像A,Dragon Statue Gate A,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+510,CADRAG03,龙门雕像B,Dragon Statue Gate B,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+511,CADRAG04,龙头雕像,Dragon Statue Head,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+530,CABUDD,佛像,Statue of Buddha,passif_b,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+531,CASTAT04,建设者雕塑,Statue of Founder,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+532,CASTAT05,骑士雕塑,Statue of Knight,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+533,CASTAT06,士兵雕塑,Statue of Soldier,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+534,CASTAT07,先锋者雕塑,Statue of Pioneer,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+544,CAEAST01,复活节岛摩艾石像,Moai,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+608,CASTON,石碉堡,Stone Bunker,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+609,CASTON01,石像A,Stone Statue A,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+610,CASTON02,石像B,Stone Statue B,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+611,CATIKI08,石像C,Stone Statue C,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+612,CASTAT01,城市雕塑A,Statue City A,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+613,CASTAT02,城市雕塑B,Statue City B,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+614,CASTAT03,城市雕塑C,Statue City C,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+667,SLHYT,龙雕像,Statue of Dragon,passif,建筑物 / Building,其它建筑 / Others Building,雕像 / Statue,False,False,
+157,CASTOR,贮存室,Storage,passif,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+158,CASTOR02,大型贮存室,Storage Large,passif,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+285,CAMINE02,矿区大型仓库A,Hall A,passif_b,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+286,CAMINE03,矿区大型仓库B,Hall B,passif_b,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+366,CANEWY20,仓库A,Warehouse A,garrison_a,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+367,CANEWY21,仓库B,Warehouse B,garrison_a,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+375,CAWARS,蓝色储藏室,Storehouse Blue,passif_b,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+376,CAWARE,蓝色仓库,Warehouse Blue,passif_b,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+377,CAGARG,棕色车库,Garage Brown,passif_b,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+378,CAGARB,灰色车库,Garage Grey,passif_b,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+379,CAWHSE,红色储藏室,Storehouse Red,passif,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+730,CANHSE01,小型储藏室A,Small Storehouse A,passif,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+731,CANHSE02,小型储藏室B,Small Storehouse B,passif,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+735,CAWARE2,高层仓库,Warehouse Tall,passif_b,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+748,CADWAR,长仓库A,Warehouse Long A,passif_b,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+749,CADWARB,长仓库B,Warehouse Long B,passif_b,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+766,CASHUT,贮存室,Storeroom,misc,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+1012,CAHALL02,灰色弹药仓库,Magazine Grey,passif_b,建筑物 / Building,其它建筑 / Others Building,仓库 / Warehouse,False,False,
+212,CATENT02,科研帐篷A,Tent Tech A,passif,建筑物 / Building,其它建筑 / Others Building,帐篷 / Tent,False,False,
+213,CATENT03,科研帐篷B,Tent Tech B,passif,建筑物 / Building,其它建筑 / Others Building,帐篷 / Tent,False,False,
+214,CATENT04,大型科研帐篷A,Tent Tech Large A,passif_b,建筑物 / Building,其它建筑 / Others Building,帐篷 / Tent,False,False,
+215,CATENT05,中型科研帐篷A,Tent Tech Medium A,passif,建筑物 / Building,其它建筑 / Others Building,帐篷 / Tent,False,False,
+216,CATENT06,中型科研帐篷B,Tent Tech Medium B,passif,建筑物 / Building,其它建筑 / Others Building,帐篷 / Tent,False,False,
+217,CATENT07,大型科研帐篷B,Tent Tech Large B,passif_b,建筑物 / Building,其它建筑 / Others Building,帐篷 / Tent,False,False,
+218,CAARMY01,大型军队营帐,Army Tent Large,garrison_a,建筑物 / Building,其它建筑 / Others Building,帐篷 / Tent,False,False,
+219,CAARMY02,军队营帐A,Army Tent A,garrison_a,建筑物 / Building,其它建筑 / Others Building,帐篷 / Tent,False,False,
+220,CAARMY03,军队营帐B,Army Tent B,garrison_a,建筑物 / Building,其它建筑 / Others Building,帐篷 / Tent,False,False,
+221,CAARMY04,军队营帐C,Army Tent C,garrison_a,建筑物 / Building,其它建筑 / Others Building,帐篷 / Tent,False,False,
+245,CACTNT,工人营帐,Worker Tent,wood,建筑物 / Building,其它建筑 / Others Building,帐篷 / Tent,False,False,
+715,CAETNT01,帐篷A,Tents A,passif,建筑物 / Building,其它建筑 / Others Building,帐篷 / Tent,False,False,
+716,CAETNT02,帐篷B,Tents B,passif,建筑物 / Building,其它建筑 / Others Building,帐篷 / Tent,False,False,
+717,CAETNT03,帐篷C,Tents C,passif,建筑物 / Building,其它建筑 / Others Building,帐篷 / Tent,False,False,
+457,CCHINA01,中式建筑A,Chinese Building A,passif_b,建筑物 / Building,其它建筑 / Others Building,中式建筑 / Chinese Building,False,False,
+458,CCHINA02,中式建筑B,Chinese Building B,passif_b,建筑物 / Building,其它建筑 / Others Building,中式建筑 / Chinese Building,False,False,
+459,CACHNA01,中式建筑C,Chinese Building C,passif_b,建筑物 / Building,其它建筑 / Others Building,中式建筑 / Chinese Building,False,False,
+460,CACHNA02,中式建筑D,Chinese Building D,passif_b,建筑物 / Building,其它建筑 / Others Building,中式建筑 / Chinese Building,False,False,
+461,CACHNA03,中式塔,Chinese Tower,passif,建筑物 / Building,其它建筑 / Others Building,中式建筑 / Chinese Building,False,False,
+630,CAHEAV,北京天坛祈年殿,Temple of Heaven (Hall of Prayer for Good Harvest),passif_b,建筑物 / Building,其它建筑 / Others Building,中式建筑 / Chinese Building,False,False,
+182,CABANN01,日本海豚旗帜,Japanese Banner Dolphin,misc,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+183,CABANN02,日本太阳旗帜,Japanese Banner Sun,misc,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+194,CAJARC,日本鸟居,Japanese Torii,misc,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+495,CATOKY,东京塔,Tokyo Tower,passif_b,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+606,CACOLM,日式立柱,Japanese Column,passif,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+619,CAJAPA01,日式寺庙,Japanese Temple,passif_b,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+620,CAJAPA02,日式建筑A,Japanese Building A,passif_b,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+621,CAJAPA03,日式建筑B,Japanese Building B,passif,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+622,CAJAPA04,日式建筑C,Japanese Building C,passif,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+623,CAJAPA05,日式建筑D,Japanese Building D,passif_b,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+624,CAJAPA06,日式围墙,Japanese Wall,passif,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+625,CAJAPA07,日式建筑E,Japanese Building E,passif,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+626,CAJAPA08,日式建筑F,Japanese Building F,passif,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+627,CAJAPA09,日式建筑G,Japanese Building G,passif_b,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+628,CAJAPA10,日式建筑H,Japanese Building H,passif_b,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+629,CAJAPA11,日式建筑I,Japanese Building I,passif_b,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+631,CAJORA,日本神龛,Japanese Shrine,passif_b,建筑物 / Building,其它建筑 / Others Building,日式建筑 / Japanese Building,False,False,
+257,CAKRMW,克里姆林宫围墙,Kremlin Walls,wall,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,True,False,
+395,CARUS02A,克里姆林宫大型墙角,Kremlin Wall Large Tower,passif,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+396,CARUS02B,克里姆林宫小型墙角,Kremlin Wall Small Tower,passif,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+397,CARUS02C,克里姆林宫墙（北）,Kremlin Wall North,passif,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+398,CARUS02D,克里姆林宫墙（东）,Kremlin Wall East,passif,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+399,CARUS02E,克里姆林宫墙（南）,Kremlin Wall South,passif,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+400,CARUS02F,克里姆林宫墙（西）,Kremlin Wall West,passif,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+401,CARUS02G,克里姆林宫钟楼,Kremlin Wall Clock Tower,passif,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+402,CARUS04,莫斯科建筑A,Building Moscow A,garrison_a,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+403,CARUS05,莫斯科建筑B,Building Moscow B,garrison_a,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+404,CARUS06,莫斯科建筑C,Building Moscow C,garrison_a,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+405,CARUS08,GUM楼角,GUM Corner,garrison_a,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+406,CARUS09,GUM中门,GUM Middle,garrison_a,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+407,CARUS10,GUM墙（南北）,GUM Wall NS,garrison_a,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+408,CARUS11,GUM墙（东西）,GUM Wall EW,garrison_a,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+478,CARUS03,克里姆林宫,Grand Kremlin Palace,passif_b,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+483,CARUS07,罗波诺耶梅思托平台,Lobnoye Mesto,garrison_a,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+488,CARUS01,圣巴西尔大教堂,St. Basil's Cathedral,passif_b,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+494,CATSAR,沙皇大钟,Tsar Bell,passif,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+497,CAPALACE01,凯瑟琳宫A,Russian Catherine Palace A,garrison_a,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+498,CAPALACE02,凯瑟琳宫B,Russian Catherine Palace B,garrison_a,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+499,CAPALACE03,凯瑟琳宫C,Russian Catherine Palace C,garrison_a,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+500,CAPALACE04,凯瑟琳宫D,Russian Catherine Palace D,garrison_a,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+513,CADORM,克里姆林宫圣母升天大教堂,Kremlin Dormition Cathedral,passif,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+514,CAANNN,克里姆林宫圣母领报大教堂,Kremlin Annunciation Cathedral,passif,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+826,CARUSHT,莫斯科国家历史博物馆,Moscow State Historical Museum,passif_b,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+881,CAMAUS,列宁墓,Lenin's Mausoleum,passif_b,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+922,CABLSH,莫斯科大剧院,Moscow Bolshoi Theatre,passif_b,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+923,CAKRSN,克里姆林宫参议院,Kremlin Senate,passif_b,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+924,CAKRAR,克里姆林宫军械库,Kremlin Arsenal,passif_b,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+957,CARUS02H,克里姆林宫墙角,Kremlin Wall Corner,passif,建筑物 / Building,其它建筑 / Others Building,苏俄建筑 / Russian Building,False,False,
+149,CACITY05,巴特西发电站,Battersea Power Plant,nuclear,建筑物 / Building,其它建筑 / Others Building,伦敦建筑 / London Building,False,False,
+333,CALOND01,伦敦居民楼,Home London,garrison_a,建筑物 / Building,其它建筑 / Others Building,伦敦建筑 / London Building,False,False,
+334,CALOND03,伦敦酒吧,Pub London,garrison_a,建筑物 / Building,其它建筑 / Others Building,伦敦建筑 / London Building,False,False,
+539,CALOND04,英国国会,London Parliament,garrison_a,建筑物 / Building,其它建筑 / Others Building,伦敦建筑 / London Building,False,False,
+540,CALOND05,大本钟,Big Ben,garrison_a,建筑物 / Building,其它建筑 / Others Building,伦敦建筑 / London Building,False,False,
+541,CALOND06,伦敦塔,Tower of London,garrison_a,建筑物 / Building,其它建筑 / Others Building,伦敦建筑 / London Building,False,False,
+386,CAPARS02,巴黎黑色教堂,Cathedral Paris Black,garrison_a,建筑物 / Building,其它建筑 / Others Building,巴黎建筑 / Paris Building,False,False,
+387,CAPARS04,巴黎建筑A,Building Paris A,garrison_a,建筑物 / Building,其它建筑 / Others Building,巴黎建筑 / Paris Building,False,False,
+388,CAPARS05,巴黎建筑B,Building Paris B,garrison_a,建筑物 / Building,其它建筑 / Others Building,巴黎建筑 / Paris Building,False,False,
+389,CAPARS06,巴黎建筑C,Building Paris C,garrison_a,建筑物 / Building,其它建筑 / Others Building,巴黎建筑 / Paris Building,False,False,
+390,CAPARS08,巴黎红色教堂,Cathedral Paris Red,garrison_a,建筑物 / Building,其它建筑 / Others Building,巴黎建筑 / Paris Building,False,False,
+391,CAPARS09,大型巴黎建筑,Building Paris Large,garrison_a,建筑物 / Building,其它建筑 / Others Building,巴黎建筑 / Paris Building,False,False,
+392,CAPARS10,巴黎小酒馆A,Bistro Paris A,garrison_a,建筑物 / Building,其它建筑 / Others Building,巴黎建筑 / Paris Building,False,False,
+393,CAPARS13,巴黎小酒馆B,Bistro Paris B,garrison_a,建筑物 / Building,其它建筑 / Others Building,巴黎建筑 / Paris Building,False,False,
+394,CAPARS14,巴黎小酒馆C,Bistro Paris C,garrison_a,建筑物 / Building,其它建筑 / Others Building,巴黎建筑 / Paris Building,False,False,
+477,CAPRS03,卢浮宫,Paris Louvre Museum,garrison_a,建筑物 / Building,其它建筑 / Others Building,巴黎建筑 / Paris Building,False,False,
+480,CAPARS11,巴黎凯旋门,Arc de Triomphe,passif_b,建筑物 / Building,其它建筑 / Others Building,巴黎建筑 / Paris Building,False,False,
+481,CAPARS12,巴黎圣母院,Notre-Dame Cathedral,garrison_a,建筑物 / Building,其它建筑 / Others Building,巴黎建筑 / Paris Building,False,False,
+569,CAPARS01,埃菲尔铁塔,Eiffel Tower,passif_b,建筑物 / Building,其它建筑 / Others Building,巴黎建筑 / Paris Building,False,False,
+343,CAMORR01,摩洛哥建筑A,Building Morocco A,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+344,CAMORR02,摩洛哥建筑B,Building Morocco B,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+345,CAMORR03,摩洛哥建筑C,Building Morocco C,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+346,CAMORR04,摩洛哥建筑D,Building Morocco D,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+347,CAMORR05,摩洛哥酒吧,Bar Morocco,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+348,CAMORR07,摩洛哥建筑E,Building Morocco E,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+349,CAMORR08,摩洛哥建筑F,Building Morocco F,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+350,CAMORR09,摩洛哥建筑G,Building Morocco G,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+351,CAMORR10,摩洛哥建筑H,Building Morocco H,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+352,CAMORR11,摩洛哥建筑I,Building Morocco I,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+353,CAMORR12,摩洛哥建筑J,Building Morocco J,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+354,CAMORR13,摩洛哥建筑K,Building Morocco K,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+355,CAMORR14,摩洛哥建筑L,Building Morocco L,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+356,CAMORR15,摩洛哥建筑M,Building Morocco M,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+357,CAMORR16,摩洛哥建筑N,Building Morocco N,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+358,CAMORR17,摩洛哥建筑O,Building Morocco O,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+371,CAMORR06,里克酒馆,Rik's Place,garrison_a,建筑物 / Building,其它建筑 / Others Building,摩洛哥建筑 / Morocco Building,False,False,
+515,CATIKI01,提基人面像A,Tiki Face A,passif,建筑物 / Building,其它建筑 / Others Building,波利尼西亚建筑 / Polynesia Building,False,False,
+516,CATIKI02,提基人面像B,Tiki Face B,passif,建筑物 / Building,其它建筑 / Others Building,波利尼西亚建筑 / Polynesia Building,False,False,
+517,CATIKI03,提基雕塑A,Tiki Statue A,passif,建筑物 / Building,其它建筑 / Others Building,波利尼西亚建筑 / Polynesia Building,False,False,
+518,CATIKI04,提基雕塑B,Tiki Statue B,passif,建筑物 / Building,其它建筑 / Others Building,波利尼西亚建筑 / Polynesia Building,False,False,
+519,CATIKI05,提基雕塑C,Tiki Statue C,passif,建筑物 / Building,其它建筑 / Others Building,波利尼西亚建筑 / Polynesia Building,False,False,
+520,CATIKI06,提基雕塑D,Tiki Statue D,passif,建筑物 / Building,其它建筑 / Others Building,波利尼西亚建筑 / Polynesia Building,False,False,
+521,CATIKI07,提基雕塑E,Tiki Statue E,passif,建筑物 / Building,其它建筑 / Others Building,波利尼西亚建筑 / Polynesia Building,False,False,
+522,CATOTE01,图腾A,Totem A,passif,建筑物 / Building,其它建筑 / Others Building,波利尼西亚建筑 / Polynesia Building,False,False,
+523,CATOTE02,图腾B,Totem B,passif,建筑物 / Building,其它建筑 / Others Building,波利尼西亚建筑 / Polynesia Building,False,False,
+526,CAMEX02,玛雅主寺庙,Mayan Temple Main,garrison_a,建筑物 / Building,其它建筑 / Others Building,玛雅建筑 / Maya Building,False,False,
+527,CAMEX03,玛雅小型寺庙,Mayan Temple Small,passif_b,建筑物 / Building,其它建筑 / Others Building,玛雅建筑 / Maya Building,False,False,
+528,CAMEX04,玛雅大型寺庙,Mayan Temple Large,passif_b,建筑物 / Building,其它建筑 / Others Building,玛雅建筑 / Maya Building,False,False,
+529,CAMEX05,玛雅地台,Mayan Platform,passif,建筑物 / Building,其它建筑 / Others Building,玛雅建筑 / Maya Building,False,False,
+925,NAAZT1,阿兹特克主神庙,Aztec Temple Main,passif_b,建筑物 / Building,其它建筑 / Others Building,玛雅建筑 / Maya Building,False,False,
+926,NAAZT2,阿兹特克小型神庙,Aztec Temple Small,passif_b,建筑物 / Building,其它建筑 / Others Building,玛雅建筑 / Maya Building,False,False,
+545,CAEGYP01,金字塔A,Pyramid A,passif_b,建筑物 / Building,其它建筑 / Others Building,古埃及建筑 / Ancient Egyptian Building,False,False,
+546,CAEGYP02,小型金字塔,Pyramid Small,garrison_a,建筑物 / Building,其它建筑 / Others Building,古埃及建筑 / Ancient Egyptian Building,False,False,
+547,CAEGYP03,狮身人面像,Sphinx,passif,建筑物 / Building,其它建筑 / Others Building,古埃及建筑 / Ancient Egyptian Building,False,False,
+548,CAEGYP04,金字塔B,Pyramid B,passif_b,建筑物 / Building,其它建筑 / Others Building,古埃及建筑 / Ancient Egyptian Building,False,False,
+549,CAEGYP05,金字塔C,Pyramid C,passif_b,建筑物 / Building,其它建筑 / Others Building,古埃及建筑 / Ancient Egyptian Building,False,False,
+550,CAEGYP06,金字塔背面,Pyramid Back,passif_b,建筑物 / Building,其它建筑 / Others Building,古埃及建筑 / Ancient Egyptian Building,False,False,
+446,CAWASH02,华盛顿建筑A,Building Washington A,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+447,CAWASH03,华盛顿建筑E,Building Washington E,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+448,CAWASH04,华盛顿建筑D,Building Washington D,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+449,CAWASH05,华盛顿建筑B,Building Washington B,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+450,CAWASH06,华盛顿建筑C,Building Washington C,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+451,CAWASH07,华盛顿建筑F,Building Washington F,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+452,CAWASH08,华盛顿建筑H,Building Washington H,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+453,CAWASH09,华盛顿建筑I,Building Washington I,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+454,CAWASH10,华盛顿建筑J,Building Washington J,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+455,CAWASH11,华盛顿建筑G,Building Washington G,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+456,CAWASH13,华盛顿建筑K,Building Washington K,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+474,CAWASH01,白宫,White House,passif_b,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+475,CAWSH12,华盛顿纪念碑,Washington Monument,passif_b,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+476,CAWASH14,杰弗逊纪念馆,Jefferson Memorial,passif_b,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+479,CAWASH15,林肯纪念馆,Washington Lincoln Memorial,passif_b,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+484,CAWASH16,史密索尼安城堡（史密森尼学会城堡）,Smithsonian Castle,passif_b,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+485,CAWASH17,自然历史博物馆（史密森尼自然历史博物馆）,Smithsonian Natural History Museum,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+489,CAWA2A,五角大楼A,Pentagon A,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+490,CAWA2B,五角大楼B,Pentagon B,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+491,CAWA2C,五角大楼C,Pentagon C,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+492,CAWA2D,五角大楼D,Pentagon D,garrison_a,建筑物 / Building,其它建筑 / Others Building,华盛顿建筑 / Washington DC Building,False,False,
+359,CANEWY12,纽约建筑D,Building NY D,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+360,CANEWY13,纽约建筑E,Building NY E,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+361,CANEWY14,纽约建筑F,Building NY F,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+362,CANEWY15,纽约建筑G,Building NY G,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+363,CANEWY16,纽约建筑H,Building NY H,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+364,CANEWY17,纽约建筑I,Building NY I,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+365,CANEWY18,纽约建筑J,Building NY J,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+368,CANEWY06,华尔街办公楼A,Wall Street Office A,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+369,CANEWY07,华尔街办公楼B,Wall Street Office B,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+370,CANEWY08,华尔街办公楼C,Wall Street Office C,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+372,CANEWY01,纽约建筑A,Building NY A,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+373,CANEWY10,纽约建筑B,Building NY B,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+374,CANEWY11,纽约建筑C,Building NY C,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+380,CANWY09,纽约建筑K,Building NY K,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+381,CANWY22,纽约建筑L,Building NY L,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+382,CANWY23,纽约建筑M,Building NY M,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+383,CANWY24,纽约建筑N,Building NY N,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+384,CANWY25,纽约建筑O,Building NY O,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+385,CANWY26,纽约建筑P,Building NY P,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+570,CANEWY04,自由女神像,Statue of Liberty,passif_b,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+571,CANWY05,世界贸易中心,World Trade Center,garrison_a,建筑物 / Building,其它建筑 / Others Building,纽约建筑 / New York Building,False,False,
+327,CALA01,科冈的精品店,Keegan's Fine Produce,garrison_a,建筑物 / Building,其它建筑 / Others Building,洛杉矶建筑 / Los Angeles Building,False,False,
+328,CALA07,电影院,Movie Theater,garrison_a,建筑物 / Building,其它建筑 / Others Building,洛杉矶建筑 / Los Angeles Building,False,False,
+329,CALA08,汽车代理商,Car Dealership,garrison_a,建筑物 / Building,其它建筑 / Others Building,洛杉矶建筑 / Los Angeles Building,False,False,
+330,CALA09,便利商店,Convenience Store,garrison_a,建筑物 / Building,其它建筑 / Others Building,洛杉矶建筑 / Los Angeles Building,False,False,
+331,CALA14,迷你购物中心A,Mini Mall A,garrison_a,建筑物 / Building,其它建筑 / Others Building,洛杉矶建筑 / Los Angeles Building,False,False,
+332,CALA15,迷你购物中心B,Mini Mall B,garrison_a,建筑物 / Building,其它建筑 / Others Building,洛杉矶建筑 / Los Angeles Building,False,False,
+551,CALA03,好莱坞标志A,Holywood Sign A,passif,建筑物 / Building,其它建筑 / Others Building,洛杉矶建筑 / Los Angeles Building,False,False,
+552,CALA04,好莱坞露天剧场,Hollywood Bowl,garrison_a,建筑物 / Building,其它建筑 / Others Building,洛杉矶建筑 / Los Angeles Building,False,False,
+553,CALA11,好莱坞露天剧场座位A,Hollywood Bowl Seats A,passif_b,建筑物 / Building,其它建筑 / Others Building,洛杉矶建筑 / Los Angeles Building,False,False,
+554,CALA12,好莱坞露天剧场座位B,Hollywood Bowl Seats B,passif_b,建筑物 / Building,其它建筑 / Others Building,洛杉矶建筑 / Los Angeles Building,False,False,
+555,CALA13,好莱坞标志B,Hollywood Sign B,passif,建筑物 / Building,其它建筑 / Others Building,洛杉矶建筑 / Los Angeles Building,False,False,
+556,CALA05,洛杉矶机场主题楼,LAX,garrison_a,建筑物 / Building,其它建筑 / Others Building,洛杉矶建筑 / Los Angeles Building,False,False,
+557,CALA06,洛杉矶机场塔台,LAX Control Tower,garrison_a,建筑物 / Building,其它建筑 / Others Building,洛杉矶建筑 / Los Angeles Building,False,False,
+300,CACHIG01,砖楼A,Building Brick A,garrison_a,建筑物 / Building,其它建筑 / Others Building,芝加哥建筑 / Chicago Building,False,False,
+301,CACHIG02,砖楼B,Building Brick B,garrison_a,建筑物 / Building,其它建筑 / Others Building,芝加哥建筑 / Chicago Building,False,False,
+302,CACHIG03,芝加哥办公楼,Office Chicago,garrison_a,建筑物 / Building,其它建筑 / Others Building,芝加哥建筑 / Chicago Building,False,False,
+303,CACHIG06,芝加哥水塔,Chicago Water Tower,passif,建筑物 / Building,其它建筑 / Others Building,芝加哥建筑 / Chicago Building,False,False,
+486,CACHIG05,西尔斯大厦,Chicago Sears Tower,garrison_a,建筑物 / Building,其它建筑 / Others Building,芝加哥建筑 / Chicago Building,False,False,
+572,CACHIG04,芝加哥协会大楼,Chicago Associates Center,garrison_a,建筑物 / Building,其它建筑 / Others Building,芝加哥建筑 / Chicago Building,False,False,
+431,CATEXS01,得克萨斯高层建筑,Building Texas High,garrison_a,建筑物 / Building,其它建筑 / Others Building,得克萨斯建筑 / Texas Building,False,False,
+432,CATEXS03,得克萨斯建筑A,Building Texas A,garrison_a,建筑物 / Building,其它建筑 / Others Building,得克萨斯建筑 / Texas Building,False,False,
+433,CATEXS04,得克萨斯建筑B,Building Texas B,garrison_a,建筑物 / Building,其它建筑 / Others Building,得克萨斯建筑 / Texas Building,False,False,
+434,CATEXS05,得克萨斯建筑C,Building Texas C,garrison_a,建筑物 / Building,其它建筑 / Others Building,得克萨斯建筑 / Texas Building,False,False,
+435,CATEXS06,得克萨斯办公楼A,Office Texas A,garrison_a,建筑物 / Building,其它建筑 / Others Building,得克萨斯建筑 / Texas Building,False,False,
+436,CATEXS07,得克萨斯办公楼B,Office Texas B,garrison_a,建筑物 / Building,其它建筑 / Others Building,得克萨斯建筑 / Texas Building,False,False,
+437,CATEXS08,得克萨斯办公楼C,Office Texas C,garrison_a,建筑物 / Building,其它建筑 / Others Building,得克萨斯建筑 / Texas Building,False,False,
+438,CATEXS08B,得克萨斯办公楼D,Office Texas D,garrison_a,建筑物 / Building,其它建筑 / Others Building,得克萨斯建筑 / Texas Building,False,False,
+439,CATEXS09,得克萨斯办公楼E,Office Texas E,garrison_a,建筑物 / Building,其它建筑 / Others Building,得克萨斯建筑 / Texas Building,False,False,
+473,CATEXS02,阿拉莫要塞,The Alamo,garrison_a,建筑物 / Building,其它建筑 / Others Building,得克萨斯建筑 / Texas Building,False,False,
+170,CASANF15,恶魔岛水塔,Alcatraz Water Tower,passif,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+409,CASANF01,维多利亚式居民楼A,Home Victorian A,garrison_a,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+410,CASANF02,维多利亚式居民楼B,Home Victorian B,garrison_a,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+411,CASANF03,维多利亚式居民楼C,Home Victorian C,garrison_a,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+412,CASANF06,维多利亚式居民楼D,Home Victorian D,garrison_a,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+413,CASANF07,维多利亚式居民楼E,Home Victorian E,garrison_a,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+414,CASANF08,维多利亚式居民楼F,Home Victorian F,garrison_a,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+415,CASANF16,恶魔岛灯塔,Alcatraz Lighthouse,passif,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+416,CASANF17,恶魔岛模范工厂,Alcatraz Building A (Model Industries Building),garrison_a,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+417,CASANF18,恶魔岛新工厂,Alcatraz Building B (New Industries Building),garrison_a,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+558,CASANF04,金门大桥桥墩,Golden Gate Bridge Main,passif_b,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+559,CASANF09,金门大桥A,Golden Gate Bridge A,passif_b,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+560,CASANF10,金门大桥B,Golden Gate Bridge B,passif_b,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+561,CASANF11,金门大桥C,Golden Gate Bridge C,passif_b,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+562,CASANF12,金门大桥D,Golden Gate Bridge D,passif_b,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+563,CASANF13,金门大桥E,Golden Gate Bridge E,passif_b,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+564,CASANF14,金门大桥F,Golden Gate Bridge F,passif_b,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+565,CASANF05,恶魔岛监狱,Alcatraz,garrison_a,建筑物 / Building,其它建筑 / Others Building,旧金山建筑 / San Francisco Building,False,False,
+566,CASEAT01,西雅图太空针塔,Seattle Space Needle,garrison_a,建筑物 / Building,其它建筑 / Others Building,西雅图建筑 / Seattle Building,False,False,
+567,CASEAT02,巨软园区,MassiveSoft Campus,garrison_a,建筑物 / Building,其它建筑 / Others Building,西雅图建筑 / Seattle Building,False,False,
+418,CASTL01,圣路易斯建筑A,Building St Louis A,garrison_a,建筑物 / Building,其它建筑 / Others Building,圣路易斯建筑 / Saint Louis Building,False,False,
+419,CASTL02,圣路易斯建筑B,Building St Louis B,garrison_a,建筑物 / Building,其它建筑 / Others Building,圣路易斯建筑 / Saint Louis Building,False,False,
+420,CASTL03,圣路易斯建筑C,Building St Louis C,garrison_a,建筑物 / Building,其它建筑 / Others Building,圣路易斯建筑 / Saint Louis Building,False,False,
+487,CASTL04,圣路易斯拱门,Gateway Arch,garrison_a,建筑物 / Building,其它建筑 / Others Building,圣路易斯建筑 / Saint Louis Building,False,False,
+336,CAMIAM01,迈阿密高层酒店A,Hotel Miami High A,garrison_a,建筑物 / Building,其它建筑 / Others Building,迈阿密建筑 / Miami Building,False,False,
+337,CAMIAM02,迈阿密高层酒店B,Hotel Miami High B,garrison_a,建筑物 / Building,其它建筑 / Others Building,迈阿密建筑 / Miami Building,False,False,
+338,CAMIAM03,迈阿密高层酒店C,Hotel Miami High C,garrison_a,建筑物 / Building,其它建筑 / Others Building,迈阿密建筑 / Miami Building,False,False,
+340,CAMIAM05,迈阿密低层酒店A,Hotel Miami Low A,garrison_a,建筑物 / Building,其它建筑 / Others Building,迈阿密建筑 / Miami Building,False,False,
+341,CAMIAM06,迈阿密低层酒店B,Hotel Miami Low B,garrison_a,建筑物 / Building,其它建筑 / Others Building,迈阿密建筑 / Miami Building,False,False,
+342,CAMIAM07,迈阿密低层酒店C,Hotel Miami Low C,garrison_a,建筑物 / Building,其它建筑 / Others Building,迈阿密建筑 / Miami Building,False,False,
+315,CAHSE01,美国房屋A,House American A,garrison_a,建筑物 / Building,其它建筑 / Others Building,美国普通建筑 / US Normal Building,False,False,
+316,CAHSE02,美国房屋B,House American B,garrison_a,建筑物 / Building,其它建筑 / Others Building,美国普通建筑 / US Normal Building,False,False,
+317,CAHSE03,美国房屋C,House American C,garrison_a,建筑物 / Building,其它建筑 / Others Building,美国普通建筑 / US Normal Building,False,False,
+318,CAHSE04,美国房屋D,House American D,garrison_a,建筑物 / Building,其它建筑 / Others Building,美国普通建筑 / US Normal Building,False,False,
+319,CAHSE05,活动住房A,Mobile Home A,garrison_a,建筑物 / Building,其它建筑 / Others Building,美国普通建筑 / US Normal Building,False,False,
+320,CAHSE06,活动住房B,Mobile Home B,garrison_a,建筑物 / Building,其它建筑 / Others Building,美国普通建筑 / US Normal Building,False,False,
+321,CAHSE07,美国房屋E,House American E,garrison_a,建筑物 / Building,其它建筑 / Others Building,美国普通建筑 / US Normal Building,False,False,
+121,CATPIP,传输管道,Transmitter Pipe,passif,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+147,CUTARGET,人形练习靶,Bullseye,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+150,CABUBB,水箱A,Water Barrels A,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+151,CABUBB02,水箱B,Water Barrels B,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+155,CAHTCH,舱门,Hatch,passif_b,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+171,CARODS01,钢管A,Rods A,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+172,CARODS02,钢管B,Rods B,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+232,CAMISC05,管道A,Pipes A,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+233,CAMISC05B,管道B,Pipes B,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+235,CAMSC11,轮胎,Tires,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+236,CAMSC12,训练靶,Practice Target A,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+237,CAMSC12A,训练靶,Practice Target B,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+248,CAWIND,风车,Steel Windmill,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+299,CACAST,老旧堡垒,Old Bastion,passif_b,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+603,CACANN01,炮台（右）,Cannon Right,passif,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+604,CACANN02,炮台（左）,Cannon Left,passif,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+618,CABALL,炮弹,Cannon Balls,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+664,CAHELI,直升机坪,Helipad A,passif,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+720,CAMRKT03,大型补给,Supplies Large,passif_b,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+736,CACHUR09,城堡遗迹,Citadel Ruins,passif_b,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+741,CAABOX,钢制箱子,Steel Box,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+742,CABRLS,供水补给,Water Supplies,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+746,CACNONA,小型火炮（右）,Small Cannon Right,passif,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+747,CACNONB,小型火炮（左）,Small Cannon Left,passif,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+772,CASUPLA,小型补给,Supplies Small,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+943,CAHBNK,直升机碉堡,Helibunker,passif_b,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+944,CAPROP01,铁桶A,Steel Barrels A,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+945,CAPROP02,铁桶B,Steel Barrels B,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+946,CAPROP03,铁桶C,Steel Barrels C,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+995,CAHALL,掩体,Cover Building,passif_b,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+996,CABRKK,钢架棚,Steel Building,passif,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+997,CAURB03,聚光灯A,Spotlight A,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+998,CAURB03B,聚光灯B,Spotlight B,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1030,CAHELP,直升机坪B,Helipad B,passif,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1115,CAPIPE,混凝土管道,Concrete Pipes,passif,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1121,CASTAIR01,楼梯间（东）,Staircase East,passif,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1122,CASTAIR02,楼梯间（西）,Staircase West,passif,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1123,CASTAIR03,楼梯间（北）,Staircase North,passif,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1124,CASTAIR04,楼梯间（南）,Staircase South,passif,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1125,CALGHT01,工作灯,Worklight,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1126,CACHUT,检查点,Checkpoint,passif,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1129,CAFMSC01,霓虹灯柱A,Neon Torch A,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1130,CAFMSC03,霓虹灯柱B,Neon Torch B,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1131,CAFMSC06,霓虹灯柱C,Neon Torch C,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1132,CAFMSC07,霓虹灯柱D,Neon Torch D,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1133,CAFMSC02,霓虹光带,Neon Pillar,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1134,CAFMSC04,霓虹星尘,Neon Dust,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1135,CAFMSC05,霓虹立方,Neon Cube,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1139,CANTOW,霓虹灯塔,Neon Tower,passif,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1140,CAREDL,红色信号灯,Red Signal,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1141,CAGRNL,绿色信号灯,Green Signal,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1142,CABLUL,蓝色信号灯,Blue Signal,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1147,CAWOODS,木板A,Wooden Boards A,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1148,CAWOODB,木板B,Wooden Boards B,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1149,CAWOODC,木板C,Wooden Boards C,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1150,CAWOODD,木板D,Wooden Boards D,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,
+1151,CACASK,啤酒桶,Beer Cask,misc,建筑物 / Building,其它建筑 / Others Building,其它杂项 / Miscellaneous,False,False,

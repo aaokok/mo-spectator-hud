@@ -1,0 +1,136 @@
+﻿seq,id,name_cn,name_en,category,in_hud_super_catalog
+0,NukeSpecial,战术核弹攻击,Tactical Nuke,Soviet 苏联,True
+1,IronCurtainSpecial,无敌,Invulnerability,Soviet 苏联,True
+2,LightningStormSpecial,闪电风暴,Lightning Storm,Allied 盟军,True
+3,ChronoSphereSpecial,超时空传送,Chronoshift Pre,Allied 盟军,True
+4,ChronoWarpSpecial,超时空传送 II型（超时空传送发动）,Chronoshift Post,Allied 盟军,False
+5,ParaDropSpecial,伞兵,Paradrop,Neutral 中立,True
+6,AmericanParaDropSpecial,空降部队,Airborne,Allied 盟军,True
+7,PsychicDominatorSpecial,心灵支配,Domination,Epsilon 厄普西隆,True
+8,SpyPlaneSpecial,侦察机,Spy Plane,Soviet 苏联,True
+9,IonStormSpecial,终极武器,Ion Storm,Neutral 中立,False
+10,ForceShieldSpecial,力场护盾,Force Shield,Allied 盟军,True
+11,TargetPainterSpecial,目标锁定,Target Painter,Allied 盟军,True
+12,SonarPulseSpecial,声呐脉冲,Sonar Pulse,Allied 盟军,True
+13,RepairDroneSpecial,维修无人机,Repair Drone,Soviet 苏联,True
+14,SmokebombsSpecial,烟雾弹空袭,Smoke Bombs,Soviet 苏联,True
+15,RisenMonolithSpecial,速成方尖碑,Risen Monolith,Epsilon 厄普西隆,True
+16,TankDropSpecial,空降坦克,Tank Drop,Soviet 苏联,True
+17,BackwarpSpecial,回溯,Backwarp,Allied 盟军,True
+18,RavenSpecial,侦察乌鸦,Scout Raven,Epsilon 厄普西隆,True
+19,EMPulsSpecial,电磁脉冲,EM Pulse,Soviet 苏联,True
+20,PsychicBeaconSpecial,心灵信标启动,Psychic Beacon,Epsilon 厄普西隆,False
+21,VisionSpecial,心灵视界,Vision,Epsilon 厄普西隆,True
+22,MercurySpecial,墨丘利激光打击,Mercury Strike,Allied 盟军,True
+23,TechMissileSpecial,导弹攻击,Missile Strike,Neutral 中立,True
+24,SpySatSpecial,侦察卫星,Satellite Scan,Allied 盟军,True
+25,IrradiateSpecial,放射性装甲伽马,Irradiation Gamma,Soviet 苏联,True
+26,BloodhoundsSpecial,空降猎犬小队,Bloodhounds,Allied 盟军,True
+27,FakeDominatorSpecial,假心灵支配,Fake Domination,Epsilon 厄普西隆,True
+28,RageInductorSpecial,狂暴,Rage,Epsilon 厄普西隆,True
+29,InstantShelterSpecial,应急战斗碉堡,Instant Shelter,Soviet 苏联,True
+30,MagnetShiftSpecial,磁力射线,Magnetic Beam,Epsilon 厄普西隆,True
+31,IllusionSpecial,暗影环绕,Shadow Ring,Epsilon 厄普西隆,True
+32,MotorAmbushSpecial,火炮机车突袭,Motor Ambush,Soviet 苏联,True
+33,LibraCloneSpecial,天秤复制人,Libra Clones,Epsilon 厄普西隆,True
+34,ZephyrBeaconSpecial,西风定位机器人,Zephyrobot,Allied 盟军,True
+35,NukeCloneSpecial,对地战术核弹攻击,Mission Special (MultiMissile Type),Special 特殊,False
+36,TickTrapSpecial,毒爆虱陷阱,Bloatick Trap,Epsilon 厄普西隆,True
+37,KineticBarrierSpecial,动能屏障,Kinetic Barrier,Epsilon 厄普西隆,True
+38,MutationSpecial,基因震爆,Geneburst,Epsilon 厄普西隆,True
+39,SpinbladeSpecial,加速旋塔,Spinblade,Foehn 焚风,True
+40,NanofiberSyncSpecial,纳米纤维同步,Nanofiber Sync,Foehn 焚风,True
+41,BlackWidowAlphaSpecial,黑寡妇干扰机阿尔法,Black Widow Alpha,Allied 盟军,True
+42,OverchargeSpecial,磁能过载,Overcharge,Soviet 苏联,True
+43,MaintenanceSpecial,建筑维护,Maintenance,Neutral 中立,True
+44,ToxicStrikeSpecial,剧毒空袭,Toxic Strike,Epsilon 厄普西隆,True
+45,KnightfallSpawn,天降神兵生成,Knightfall Spawn,Foehn 焚风,False
+46,BoidBlitzSpecial,造物惩击,Boid Blitz,Foehn 焚风,True
+47,BlasticadeSpecial,爆裂屏障,Blasticade,Foehn 焚风,True
+48,GreatTempestSpecial,顶点暴风,Great Tempest,Foehn 焚风,True
+49,ReconSortieSpecial,侦察扫描,Recon Sortie,Foehn 焚风,True
+50,BlackWidowSpecial,黑寡妇干扰机,Black Widow,Allied 盟军,True
+51,LightningRodSpecial,引雷针,Lightning Rod,Allied 盟军,True
+52,MegaarenaSpecial,巨齿鲨竞技场,Megaarena,Foehn 焚风,True
+53,HunterSeekerSpecial,猎杀机器人,Hunter-Seeker,Allied 盟军,True
+54,LSCloneSpecial,闪电风暴（克隆）,Mission Special (LightningStorm Type),Special 特殊,False
+55,BlackoutMissileSpecial,断路导弹,Blackout Missile,Foehn 焚风,True
+56,NanochargeSpecial,纳米回复场,Nanocharge,Foehn 焚风,True
+57,ConfusionGridSpawn,迷幻网格生成,Confsion Grid Spawn,Foehn 焚风,False
+58,TickTrapSpawn,毒爆虱巢穴生成,Bloatick Tunnel Spawn,Epsilon 厄普西隆,False
+59,EMPMineSpawn,EMP地雷生成,EMP Mine Spawn,Soviet 苏联,True
+60,NavalMineSpecial,水雷,Naval Mine,Soviet 苏联,True
+61,WarpMinersSpecial,极限采矿车,Ultra Miner,Allied 盟军,True
+62,TerrorDropSpecial,恐怖机器人降临,Terror Drop,Soviet 苏联,True
+63,StasisGridSpawn,静滞网格生成,Stasis Grid Spawn,Foehn 焚风,True
+64,ChronoliftSpecial,超时空起重机,Chronolift,Allied 盟军,True
+65,PostliftSpecial,超时空起重机 II型（超时空起重机发动）,Chronolift Post,Allied 盟军,False
+66,CraneSpecial,维修起重机效果,Repair Crane Effect,Soviet 苏联,False
+67,TimeFreezeSpecial,时间静止,The World (Time Freeze),Allied 盟军,True
+68,FlameTowerSpecial,烈焰炮塔,Flame Tower,Soviet 苏联,True
+69,WallbusterSpecial,壁垒杀手导弹,Wallbuster,Soviet 苏联,True
+70,DrakuvSpecial,德拉库夫机动监狱,Drakuv Prison Vehicle,Soviet 苏联,True
+71,IronGuardSpecial,钢铁守卫效果,Iron Guard Effect,Soviet 苏联,False
+72,KnightfallSpecial,天降神兵,Knightfall,Foehn 焚风,True
+73,GearChangeSpecial,工厂停产维护,Gear Change,Soviet 苏联,True
+74,DevourerSpecial,吞并,Devourer,Foehn 焚风,True
+75,HarbingerSpecial,先锋炮艇机,Harbinger,Foehn 焚风,True
+76,SweeperDropSpecial,空降扫荡者无人机,Sweeper Drop,Foehn 焚风,True
+77,SignalJammerSpecial,信号干扰,Signal Jammer,Foehn 焚风,True
+78,ChronoboostSpecial,超时空加速,Chronoboost,Allied 盟军,True
+79,CrateDropSpecial,工具箱投放,Crate Drop,Special 特殊,False
+80,Team1Special,自定义超时空小队1,(UnitDelivery type),Special 特殊,False
+81,Team2Special,自定义超时空小队2,(UnitDelivery type),Special 特殊,False
+82,Team3Special,自定义超时空小队3,(UnitDelivery type),Special 特殊,False
+83,Team4Special,自定义超时空小队4,(UnitDelivery type),Special 特殊,False
+84,GenomineSpawn,基因地雷生成,Genomine Spawn,Epsilon 厄普西隆,True
+85,ReinfoPadSpecial,增援空降,Reinforcement,Neutral 中立,True
+86,QuickFortSpecial,速成坦克碉堡,Quick Fort,Epsilon 厄普西隆,True
+87,FauxDominatorSpecial,虚拟心灵支配,Faux Domination,Special 特殊,True
+88,DropPodSpawn1,自定义空降舱1,(DropPod type),Special 特殊,False
+89,DropPodSpawn2,自定义空降舱2,(DropPod type),Special 特殊,False
+90,DropPodSpawn3,自定义空降舱3,(DropPod type),Special 特殊,False
+91,DropPodSpawn4,自定义空降舱4,(DropPod type),Special 特殊,False
+92,CryomineSpawn,冷冻地雷生成,Cryomine Spawn,Allied 盟军,True
+93,RuinerSpecial,压制飞碟,Ruiner,Epsilon 厄普西隆,True
+94,JudgementSpecial,审判,Judgement,Special 特殊,False
+95,Deploy1Special,自定义猎杀机器人1,(HunterSeeker type),Special 特殊,False
+96,Deploy2Special,自定义猎杀机器人2,(HunterSeeker type),Special 特殊,False
+97,Deploy3Special,自定义猎杀机器人3,(HunterSeeker type),Special 特殊,False
+98,Deploy4Special,自定义猎杀机器人4,(HunterSeeker type),Special 特殊,False
+99,OldIronCurtainSpecial,老式无敌,Old Invulnerability,Soviet 苏联,True
+100,EliteReservesSpecial,精英预备队,Elite Reserves,Soviet 苏联,True
+101,EliteReservesMessage,精英预备队部署信号,Elite Reserves Text,Soviet 苏联,False
+102,PsychicFlashSpecial,心灵之火,Psychic Flash,Epsilon 厄普西隆,True
+103,CryoshotSpecial,冰锥,Cryoshot,Allied 盟军,True
+104,CryospearSpecial,冰枪,Cryospear,Allied 盟军,True
+105,RegenDrugsSpecial,恢复剂,Regen Drugs,Epsilon 厄普西隆,True
+106,ChaosTouchSpecial,迷幻之触,Chaos Touch,Foehn 焚风,True
+107,GoldenWindSpecial,黄金之风,Golden Wind,Foehn 焚风,True
+108,HijackersSpecial,空降劫持者,Hijackers,Epsilon 厄普西隆,True
+109,WonderDrugsSpecial,治疗剂,Wonder Drugs,Epsilon 厄普西隆,True
+110,CeasefireSpawn,停火生成,(UnitDelivery type),Special 特殊,False
+111,CeasefireSpecial,停火,(GenericWarhead type),Special 特殊,False
+112,ArsenalMedicSpawn,军医生成,Arsenal Medic Spawn,Allied 盟军,False
+113,SuperFlashSpawn,超级蓝闪,Super Flash,Special 特殊,False
+114,WarheadSpecial1,自定义弹头1,(GenericWarhead type),Special 特殊,False
+115,WarheadSpecial2,自定义弹头2,(GenericWarhead type),Special 特殊,False
+116,WarheadSpecial3,自定义弹头3,(GenericWarhead type),Special 特殊,False
+117,WarheadSpecial4,自定义弹头4,(GenericWarhead type),Special 特殊,False
+118,DecoyTeamSpecial,诱饵小队,Decoy Team,Foehn 焚风,True
+119,DecoySquadronSpecial,诱饵中队,Decoy Squadron,Foehn 焚风,True
+120,IrradiateBetaSpecial,放射性装甲贝塔,Irradiation Beta,Soviet 苏联,True
+121,RadAttackSpecial,辐射空袭,Rad Attack,Soviet 苏联,True
+122,PackAttackSpecial,辐射四联空袭,Pack Attack,Soviet 苏联,True
+123,NuclearPathSpecial,核能奔涌,Nuclear Path,Soviet 苏联,True
+124,RepairDronesSpecial,双子维修机,Repair Drones,Soviet 苏联,True
+125,DisruptorSpecial,裂解防空塔,Disruptor,Soviet 苏联,True
+126,KingsnakesSpecial,王蛇战机,Kingsnakes,Allied 盟军,True
+127,GlacialScreenSpecial,寒冰屏障,Glacial Screen,Allied 盟军,True
+128,PaladinAidSpecial,圣骑士增援,Paladin Aid,Allied 盟军,True
+129,FakeChemplugSpawn,假化学组件生成,Fake Chemplug Spawn,Epsilon 厄普西隆,False
+130,CSphereCloneSpecial,超时空传送（克隆）,Mission Special (ChronoSphere Type),Special 特殊,False
+131,CWarpCloneSpecial,超时空传送发动（克隆）,Mission Special (ChronoWarp Type),Special 特殊,False
+132,StratoSpecial,堡垒轰炸机,Stratofortress,Allied 盟军,False
+133,MADMineSpecial,M.A.D.地雷,M.A.D. Mine,Foehn 焚风,True
+134,ReproCashFix,资源再生室AI恢复,Reprocessor AI Fix,Foehn 焚风,False
