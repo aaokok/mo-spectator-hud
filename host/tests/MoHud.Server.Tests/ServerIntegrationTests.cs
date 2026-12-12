@@ -51,20 +51,20 @@ public sealed class ServerIntegrationTests
             Assert.NotNull(authorization);
             http.DefaultRequestHeaders.Add("X-MoHud-Write-Token", authorization.Token);
 
-            // 1. 合法本机 POST 更新比分与提前单位队列并持久化
+            // 1. 合法本机 POST 更新比分与单位优先队列并持久化
             var patchRes = await http.PostAsJsonAsync("/api/control/state", new
             {
                 score_l = 2,
                 score_r = 1,
                 match_name = "冬季总决赛",
-                pinned_units = new[] { "APOC", "KINGS" }
+                pinned_units = new[] { "APOC", "ARCHW", "KINGS", "ARCH2" }
             });
             Assert.Equal(HttpStatusCode.OK, patchRes.StatusCode);
             var updated = await patchRes.Content.ReadFromJsonAsync<ControlState>();
             Assert.NotNull(updated);
             Assert.Equal(2, updated!.ScoreLeft);
             Assert.Equal("冬季总决赛", updated.MatchName);
-            Assert.Equal(["APOC", "KINGS"], updated.PinnedUnits);
+            Assert.Equal(["APOC", "ARCH", "KINGS"], updated.PinnedUnits);
             Assert.True(File.Exists(Path.Combine(tempDir, "control.json")));
 
             // 2. 跨站 Origin 写请求必须被 403 拦截
@@ -97,7 +97,7 @@ public sealed class ServerIntegrationTests
                 else if (evLine == "event: control")
                 {
                     string? data = await reader.ReadLineAsync(cts.Token);
-                    if (data is not null && data.Contains("\"score_l\":2") && data.Contains("\"APOC\""))
+                    if (data is not null && data.Contains("\"score_l\":2") && data.Contains("\"APOC\",\"ARCH\",\"KINGS\""))
                         gotControl = true;
                 }
             }

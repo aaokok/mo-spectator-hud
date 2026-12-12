@@ -1,3 +1,5 @@
+using System.Text.Json;
+using MoHud.Contracts;
 using MoHud.Memory.Rules;
 using Xunit;
 
@@ -49,6 +51,42 @@ public sealed class UnitFilterRulesTests
         Assert.Equal("APOC", rules.NormalizeMorphId("APOC"));
     }
 
+    [Fact]
+    public void EmbeddedIdentityTable_MatchesCanonicalRulesForEveryAlias()
+    {
+        using var stream = typeof(UnitIdentity).Assembly.GetManifestResourceStream("MoHud.UnitAliases.json");
+        Assert.NotNull(stream);
+        using var doc = JsonDocument.Parse(stream);
+        var aliases = doc.RootElement.GetProperty("aliases");
+        Assert.Equal(24, aliases.GetArrayLength());
+        var rules = new UnitFilterRules();
+        foreach (var alias in aliases.EnumerateArray())
+        {
+            string id = alias.GetProperty("id").GetString()!;
+            string canonical = alias.GetProperty("canonical").GetString()!;
+            Assert.Equal(canonical, rules.NormalizeMorphId(id));
+            Assert.Equal(canonical, rules.NormalizeMorphId(canonical));
+        }
+        Assert.Equal("LIBRC", rules.NormalizeMorphId("LIBRC"));
+        Assert.Equal("UNKNOWNW", rules.NormalizeMorphId("UNKNOWNW"));
+    }
+
+    [Theory]
+    [InlineData("A", "A", "B", "C")] // 自引用
+    [InlineData("A", "B", "B", "A")] // 循环
+    [InlineData("A", "B", "B", "C")] // 多级映射
+    [InlineData("A", "B", "A", "C")] // 重复 ID
+    [InlineData("A", "B", "C", "")]  // 空目标
+    public void Identity_RejectsAmbiguousOrInvalidAliases(string a, string b, string c, string d)
+    {
+        using var source = new MemoryStream(JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            version = 1,
+            aliases = new[] { new { id = a, canonical = b }, new { id = c, canonical = d } }
+        }));
+        Assert.Throws<InvalidDataException>(() => new UnitIdentity(source));
+    }
+
     [Theory]
     [InlineData("BOREKW", "BOREK")]
     [InlineData("borekw", "BOREK")]
@@ -66,5 +104,74 @@ public sealed class UnitFilterRulesTests
         var rules = new UnitFilterRules();
         Assert.Equal(expectedCanonicalId, rules.NormalizeMorphId(variantId));
         Assert.Equal(expectedCanonicalId, rules.NormalizeMorphId(expectedCanonicalId));
+    }
+
+    [Fact]
+    public void Policy_UsesExplicitFormBeforeCanonicalFallback()
+    {
+        string path = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(path, "[meta]\nversion=1\n[units]\nBOREK=exclude_all\nARCH=exclude_loaded\nARCHW=normal\nREAPL=exclude_all");
+            var rules = new UnitFilterRules(path);
+            Assert.True(rules.ShouldExclude("borekw", false, false));
+            Assert.True(rules.ShouldExclude("ARCH2", true, true));
+            Assert.False(rules.ShouldExclude("ARCHW", true, true));
+            Assert.False(rules.ShouldExclude("REAP", false, false));
+            Assert.True(rules.ShouldExclude("REAPL", false, false));
+            Assert.Equal(UnitCountPolicy.Normal, rules.GetPolicy("SALA_1"));
+        }
+        finally { File.Delete(path); }
+    }
+
+    [Fact]
+    public void UserRules_HotReloadAndFallBackWithoutCombiningFiles()
+    {
+        var dir = Directory.CreateTempSubdirectory("mohud-rules-");
+        try
+        {
+            string user = Path.Combine(dir.FullName, "unit_count_rules.ini");
+            string template = Path.Combine(dir.FullName, "unit_count_rules.default.ini");
+            const string header = "[meta]\nversion=1\n[units]\n";
+            File.WriteAllText(template, header + "ARCH=exclude_all");
+            var warnings = new List<string>();
+            var rules = new UnitFilterRules(user, warnings.Add, template);
+            Assert.False(File.Exists(user));
+            Assert.Equal(UnitCountPolicy.ExcludeAll, rules.GetPolicy("ARCHW"));
+
+            File.WriteAllText(user, header + "ROBO=exclude_all");
+            File.SetLastWriteTimeUtc(user, File.GetLastWriteTimeUtc(template));
+            rules.ReloadIfChanged();
+            Assert.Equal(UnitCountPolicy.Normal, rules.GetPolicy("ARCHW"));
+            Assert.Equal(UnitCountPolicy.ExcludeAll, rules.GetPolicy("ROBOW"));
+            File.WriteAllText(user, "invalid");
+            rules.ReloadIfChanged();
+            rules.ReloadIfChanged();
+            Assert.Single(warnings);
+            Assert.Equal(UnitCountPolicy.ExcludeAll, rules.GetPolicy("ROBOW"));
+            var coldStart = new UnitFilterRules(user, defaultIniPath: template);
+            Assert.Equal(UnitCountPolicy.ExcludeAll, coldStart.GetPolicy("ARCHW"));
+
+            File.WriteAllText(user, header + "ROBOW=exclude_loaded");
+            rules.ReloadIfChanged();
+            Assert.Equal(UnitCountPolicy.ExcludeLoaded, rules.GetPolicy("ROBOW"));
+            File.Delete(user);
+            rules.ReloadIfChanged();
+            Assert.Equal(UnitCountPolicy.ExcludeAll, rules.GetPolicy("ARCHW"));
+            Assert.Equal(UnitCountPolicy.Normal, rules.GetPolicy("ROBOW"));
+            File.Delete(template);
+            rules.ReloadIfChanged();
+            Assert.Equal(UnitCountPolicy.Normal, rules.GetPolicy("ARCHW"));
+            Assert.Equal(UnitCountPolicy.ExcludeLoaded, rules.GetPolicy("DRACOD"));
+
+            warnings.Clear();
+            File.WriteAllText(user, "invalid");
+            File.WriteAllText(template, "invalid");
+            rules.ReloadIfChanged();
+            rules.ReloadIfChanged();
+            Assert.Equal(2, warnings.Count); // 两份文件各警告一次，不在每次轮询重复刷屏。
+            Assert.Equal(UnitCountPolicy.ExcludeLoaded, rules.GetPolicy("DRACOD"));
+        }
+        finally { dir.Delete(recursive: true); }
     }
 }

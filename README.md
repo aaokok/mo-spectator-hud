@@ -78,6 +78,11 @@
 
 ## 常见问题
 
+- **为什么搜索 `ARCHW` 会显示 `ARCH`？**
+  同一单位的部署、水陆形态共用一套隐藏、优先和换图设置。搜索任一形态 ID 即可找到主形态。换图时仍可选用 `ARCHW` 等已有图标。首次迁移旧配置时会备份至 `data/control.json.pre-unit-identity.bak`，已有备份会保留。原来仅对次形态设置的隐藏会应用于整个单位。
+- **如何修改实机单位计数规则？**
+  将 `assets/config/unit_count_rules.default.ini` 复制到 `data/unit_count_rules.ini` 后编辑。用户文件整表生效，删除后恢复模板。设置 `BOREK=exclude_all` 会同时排除 `BOREKW`。若想保留水上形态，可再写一行 `BOREKW=normal`。详见[计数规则与配置迁移](docs/01-架构与接口契约.md#单位形态身份与计数规则)。
+
 - **进入游戏后浮层没有显示？**
   1. 确认游戏已开启**窗口化 / 无边框窗口化**；
   2. 打开控制台「环境与日志」查看 `gamemd.exe` 是否已附加；若游戏以管理员权限启动，请同样以管理员权限运行 `MoHud.Desktop.exe`。

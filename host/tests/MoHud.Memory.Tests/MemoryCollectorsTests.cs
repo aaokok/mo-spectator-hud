@@ -547,4 +547,48 @@ public sealed class MemoryCollectorsTests
         Assert.Equal(420, reap.Hp);
         Assert.Equal(1, reap.Veterancy);
     }
+
+    [Theory]
+    [InlineData("ROBO", "ROBOW", "ROBO")]
+    [InlineData("ARCH", "ARCHW", "ARCH2")]
+    public void UnitCollector_FormTransitionsKeepOneStableBucket(string primary, string water, string deployed)
+    {
+        using var mem = new FakeMemoryReader();
+        mem.Alloc(0x00A80220u, 0x10000);
+        const uint owner = 0x10000000, items = 0x14000000;
+        mem.Alloc(items, 32);
+        mem.WriteUInt32(YrOffsets.UnitArray + YrOffsets.VecItems, items);
+        mem.WriteInt32(YrOffsets.UnitArray + YrOffsets.VecCount, 8);
+        mem.WriteInt32(YrOffsets.UnitArray + YrOffsets.VecCapacity, 8);
+        uint[] types = [0x16000000, 0x16100000, 0x16200000];
+        string[] ids = [primary, water, deployed];
+        for (int i = 0; i < types.Length; i++)
+        {
+            mem.Alloc(types[i], 0x1000);
+            mem.WriteAscii(types[i] + YrOffsets.TypeId, ids[i]);
+            mem.WriteInt32(types[i] + YrOffsets.TypeStrength, 500);
+        }
+        var collector = new UnitCollector(new MoHud.Memory.Rules.UnitFilterRules());
+        var owners = new HashSet<uint> { owner };
+        foreach (int afloat in new[] { 0, 2, 5, 8, 2, 0 })
+        {
+            for (uint i = 0; i < 8; i++)
+            {
+                uint obj = 0x15000000 + i * 0x1000;
+                mem.Alloc(obj, 0x800);
+                mem.WriteUInt32(items + i * 4, obj);
+                mem.WriteByte(obj + YrOffsets.ObjIsAlive, 1);
+                mem.WriteUInt32(obj + YrOffsets.TechnoOwner, owner);
+                mem.WriteInt32(obj + YrOffsets.ObjHealth, 300 + (int)i);
+                mem.WriteSingle(obj + YrOffsets.TechnoVeterancy, i == 0 ? 2 : 0);
+                mem.WriteUInt32(obj + YrOffsets.UnitTypePtr, types[i < afloat ? 1 : i % 2 == 0 ? 0 : 2]);
+            }
+            var bucket = Assert.Single(collector.Collect(mem, owners).ByOwner[owner]);
+            Assert.Equal(primary, bucket.Id);
+            Assert.Equal(8, bucket.Count);
+            Assert.Equal(2428, bucket.Hp);
+            Assert.Equal(4000, bucket.MaxHp);
+            Assert.Equal(2, bucket.Veterancy);
+        }
+    }
 }
