@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "aliases": [
+    {"id": "DEVOD", "canonical": "DEVO", "form": "deploy"},
+    {"id": "ETNK2", "canonical": "ETNK", "form": "deploy"},
+    {"id": "BASS2", "canonical": "BASS", "form": "deploy"},
+    {"id": "AERO2", "canonical": "AERO", "form": "deploy"},
+    {"id": "CHRTNK2", "canonical": "CHRTNK", "form": "deploy"},
+    {"id": "DRON2", "canonical": "DRON", "form": "deploy"},
+    {"id": "BURA2", "canonical": "BURA", "form": "deploy"},
+    {"id": "SUB2", "canonical": "SUB", "form": "deploy"},
+    {"id": "TRIKE2", "canonical": "TRIKE", "form": "deploy"},
+    {"id": "SHADOWF", "canonical": "SHADOW", "form": "deploy"},
+    {"id": "ROADR2", "canonical": "ROADR", "form": "deploy"},
+    {"id": "ARCH2", "canonical": "ARCH", "form": "deploy"},
+    {"id": "AHVYBOT2B", "canonical": "AHVYBOT2", "form": "deploy"},
+    {"id": "SIREN2", "canonical": "SIREN", "form": "deploy"},
+    {"id": "BOREKW", "canonical": "BOREK", "form": "water"},
+    {"id": "ARMAW", "canonical": "ARMA", "form": "water"},
+    {"id": "GHTNKW", "canonical": "GHTNK", "form": "water"},
+    {"id": "ROBOW", "canonical": "ROBO", "form": "water"},
+    {"id": "REAPL", "canonical": "REAP", "form": "land"},
+    {"id": "UMINW", "canonical": "UMIN", "form": "water"},
+    {"id": "MARAW", "canonical": "MARA", "form": "water"},
+    {"id": "COYOW", "canonical": "COYO", "form": "water"},
+    {"id": "MSAW", "canonical": "MSA", "form": "water"},
+    {"id": "ARCHW", "canonical": "ARCH", "form": "water"}
+  ]
+}

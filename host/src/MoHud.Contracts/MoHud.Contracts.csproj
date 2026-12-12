@@ -4,4 +4,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../../assets/data/unit_aliases.json" LogicalName="MoHud.UnitAliases.json" />
+  </ItemGroup>
 </Project>
