@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   getStolenTechPairState,
-  parseUnitCat,
+  isUnitHidden,
   resolveUnitIconUrl,
   STOLEN_TECH_SIDES,
   type ControlState,
@@ -65,17 +65,6 @@ function calcQueueGeometry(qW: number, perTeam: number) {
     tagFs: Math.max(7, Math.round(10 * k)),
     idleFs: Math.max(8, Math.round(11 * k))
   };
-}
-
-function isUnitHidden(id: string, control: ControlState, catalog: UnitCatalog | null): boolean {
-  if (control.hidden_units.includes(id)) return true;
-  if (control.hidden_tags.length === 0) return false;
-  const cat = parseUnitCat(catalog?.cats[id]);
-  return (
-    control.hidden_tags.includes(cat.cls) ||
-    control.hidden_tags.includes(cat.side) ||
-    cat.tags.some(t => control.hidden_tags.includes(t))
-  );
 }
 
 const StolenTechBox: React.FC<{ player: PlayerView; enabled: boolean; compactText: boolean }> = ({

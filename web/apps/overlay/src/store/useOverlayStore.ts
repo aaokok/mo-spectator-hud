@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import {
   buildMatchViewModel,
+  canonicalUnitId,
   MatchRoster,
   parseUnitCat,
   type MatchViewModel,
@@ -92,8 +93,9 @@ const DELTA_RETRIGGER_MS = 350;
 const HERO_KO_MS = 750;
 const FINISH_FLASH_MS = 680;
 
-function isHeroUnit(id: string, catalog: UnitCatalog | null): boolean {
+function isHeroUnit(rawId: string, catalog: UnitCatalog | null): boolean {
   if (!catalog) return false;
+  const id = canonicalUnitId(rawId);
   if (catalog.heroes.includes(id)) return true;
   return parseUnitCat(catalog.cats[id]).tags.includes('hero');
 }

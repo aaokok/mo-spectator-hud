@@ -1,4 +1,5 @@
-import type { SuperCatalog, UnitCatalog } from './types';
+import { canonicalUnitId } from './unitIdentity';
+import type { ControlState, SuperCatalog, UnitCatalog } from './types';
 
 export interface FactionInfo {
   id: string;
@@ -99,12 +100,31 @@ export function parseUnitCat(cat?: string): { cls: string; side: string; tags: s
   };
 }
 
+export function isUnitTagHidden(id: string, catalog: UnitCatalog | null, tags: readonly string[]): boolean {
+  if (!tags.length) return false;
+  const cat = parseUnitCat(catalog?.cats[canonicalUnitId(id)]);
+  return tags.includes(cat.cls) || tags.includes(cat.side) || cat.tags.some(t => tags.includes(t));
+}
+
+export function isUnitHidden(
+  id: string,
+  control: Pick<ControlState, 'hidden_units' | 'hidden_tags'>,
+  catalog: UnitCatalog | null,
+  hiddenSet?: ReadonlySet<string>
+): boolean {
+  const key = canonicalUnitId(id);
+  const hidden = hiddenSet ? hiddenSet.has(key) : control.hidden_units.includes(key);
+  return hidden || isUnitTagHidden(key, catalog, control.hidden_tags);
+}
+
 export function resolveUnitIconUrl(
   unitId: string,
   catalog: UnitCatalog | null,
   options?: { useAlt?: boolean; overrides?: Record<string, string> }
 ): string {
-  const ovr = options?.overrides?.[unitId];
+  // 队列和历史快照可能携带原始形态。配置跟随主形态，资源 ID 不做归并。
+  const canonical = canonicalUnitId(unitId);
+  const ovr = options?.overrides?.[canonical];
   if (ovr) {
     const clean = ovr.replace(/^custom\//i, '');
     return /\.png$/i.test(clean)
@@ -115,10 +135,8 @@ export function resolveUnitIconUrl(
   if (options?.useAlt && catalog.alt[unitId]) {
     return `/icons/${catalog.alt[unitId]}`;
   }
-  if (catalog.base[unitId]) {
-    return `/icons/${catalog.base[unitId]}`;
-  }
-  return '';
+  const icon = catalog.base[unitId] ?? catalog.base[canonical];
+  return icon ? `/icons/${icon}` : '';
 }
 
 export function resolveSuperIconUrl(superId: string): string {
