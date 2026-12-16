@@ -75,12 +75,10 @@ public sealed class UnitFilterRules
         if (string.IsNullOrEmpty(path)) return false;
         try
         {
+            // 不用 File.Exists：权限/IO 错误不等同于用户删除了文件。
             var file = new FileInfo(path);
-            if (!file.Exists)
-            {
-                _warnings.Remove(path);
-                return false;
-            }
+            if ((File.GetAttributes(path) & FileAttributes.Directory) != 0)
+                throw new InvalidDataException("计数规则路径不是文件");
             var stamp = (path, file.LastWriteTimeUtc, file.Length);
             if (!force && _loaded == stamp) return true;
             var parsed = ParseIni(File.ReadAllText(path)) ?? throw new InvalidDataException("计数规则格式无效");
@@ -88,6 +86,11 @@ public sealed class UnitFilterRules
             _loaded = stamp;
             _warnings.Remove(path);
             return true;
+        }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+        {
+            _warnings.Remove(path);
+            return false;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
         {
@@ -104,6 +107,7 @@ public sealed class UnitFilterRules
         var result = new Dictionary<string, UnitCountPolicy>(StringComparer.OrdinalIgnoreCase);
         string section = "";
         bool versionSeen = false;
+        bool unitsSeen = false;
 
         foreach (string rawLine in content.Split('\n'))
         {
@@ -112,6 +116,8 @@ public sealed class UnitFilterRules
             if (line.StartsWith('[') && line.EndsWith(']'))
             {
                 section = line[1..^1].Trim().ToLowerInvariant();
+                if (section is not ("meta" or "units")) return null;
+                if (section == "units") unitsSeen = true;
                 continue;
             }
             int eq = line.IndexOf('=');
@@ -137,8 +143,9 @@ public sealed class UnitFilterRules
                 if (policy is null) return null;
                 result[key] = policy.Value;
             }
+            else return null;
         }
-        return versionSeen ? result : null;
+        return versionSeen && unitsSeen ? result : null;
     }
 
     private static bool IsValidUnitId(string id)

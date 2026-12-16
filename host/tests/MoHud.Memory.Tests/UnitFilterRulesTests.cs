@@ -124,6 +124,47 @@ public sealed class UnitFilterRulesTests
         finally { File.Delete(path); }
     }
 
+    [Theory]
+    [InlineData("[meta]\nversion=1\n[unit]\nARCH=exclude_all")]
+    [InlineData("[meta]\nversion=1\n[extra]\n[units]\nARCH=normal")]
+    [InlineData("[meta]\nversion=1\n")]
+    [InlineData("[meta]\nversion=1\n[units")]
+    public void UserRules_InvalidEditsRetainThePreviousRules_ThenRecover(string badEdit)
+    {
+        using var dir = new TempDirectory();
+        string user = Path.Combine(dir.Path, "user.ini");
+        string template = Path.Combine(dir.Path, "template.ini");
+        const string header = "[meta]\nversion=1\n[units]\n";
+        File.WriteAllText(template, header + "ROBO=exclude_all");
+        File.WriteAllText(user, header + "ARCH=exclude_all");
+        var warnings = new List<string>();
+        var rules = new UnitFilterRules(user, warnings.Add, template);
+        File.WriteAllText(user, badEdit);
+        rules.ReloadIfChanged();
+        rules.ReloadIfChanged();
+        Assert.Equal(UnitCountPolicy.ExcludeAll, rules.GetPolicy("ARCHW"));
+        Assert.Single(warnings);
+        File.WriteAllText(user, header); // Intentionally empty, not a missing section.
+        rules.ReloadIfChanged();
+        Assert.Equal(UnitCountPolicy.Normal, rules.GetPolicy("ARCHW"));
+        Assert.Equal(UnitCountPolicy.Normal, rules.GetPolicy("ROBOW"));
+        File.WriteAllText(user, header + "ARCH=exclude_loaded");
+        rules.ReloadIfChanged();
+        Assert.Equal(UnitCountPolicy.ExcludeLoaded, rules.GetPolicy("ARCHW"));
+        File.Delete(user);
+        rules.ReloadIfChanged();
+        Assert.Equal(UnitCountPolicy.ExcludeAll, rules.GetPolicy("ROBOW"));
+        Assert.Equal(UnitCountPolicy.Normal, rules.GetPolicy("ARCHW"));
+        Assert.Single(warnings);
+    }
+
+    private sealed class TempDirectory : IDisposable
+    {
+        private readonly DirectoryInfo _dir = Directory.CreateTempSubdirectory("mohud-rules-invalid-");
+        public string Path => _dir.FullName;
+        public void Dispose() => _dir.Delete(recursive: true);
+    }
+
     [Fact]
     public void UserRules_HotReloadAndFallBackWithoutCombiningFiles()
     {

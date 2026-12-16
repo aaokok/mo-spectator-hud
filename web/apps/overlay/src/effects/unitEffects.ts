@@ -91,7 +91,7 @@ export function resolveUnitEffects(
 
   for (const rule of rules) {
     if (rule.tag && !tags.has(rule.tag)) continue;
-    if (rule.unitIds && !rule.unitIds.includes(id)) continue;
+    if (rule.unitIds && !rule.unitIds.some(ruleId => canonicalUnitId(ruleId) === id)) continue;
     if (rule.onSpawnPulse && !options.isSpawnPulsing) continue;
     if (rule.lowHpBelow !== undefined && hpRatio >= rule.lowHpBelow) continue;
 
