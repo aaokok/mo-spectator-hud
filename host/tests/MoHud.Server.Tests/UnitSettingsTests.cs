@@ -85,6 +85,20 @@ public sealed class UnitSettingsTests : IDisposable
     }
 
     [Fact]
+    public void Patch_LeavesUntouchedKnownValuesInOriginalDocument()
+    {
+        File.WriteAllText(Settings, """{"score_l":123,"other_setting":{"keep":true}}""");
+        var store = new ControlStore(_dir.FullName);
+        store.Patch(JsonSerializer.SerializeToElement(new { score_r = 17 }));
+        using var doc = JsonDocument.Parse(File.ReadAllText(Settings));
+        Assert.Equal(123, doc.RootElement.GetProperty("score_l").GetInt32());
+        Assert.Equal(17, doc.RootElement.GetProperty("score_r").GetInt32());
+        Assert.False(doc.RootElement.TryGetProperty("pinned_units", out _));
+        Assert.True(doc.RootElement.GetProperty("other_setting").GetProperty("keep").GetBoolean());
+        Assert.Equal(99, new ControlStore(_dir.FullName).Get().ScoreLeft);
+    }
+
+    [Fact]
     public void Patch_WontOverwriteAFileChangedAfterLoad()
     {
         const string changed = """{"score_l":17,"note":"external edit"}""";

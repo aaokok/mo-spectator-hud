@@ -60,9 +60,14 @@ public sealed class ControlStore
                 document[prop.Name] = JsonNode.Parse(prop.Value.GetRawText());
             }
             var next = Sanitize(document.Deserialize<ControlState>() ?? throw new JsonException("配置为空"));
-            // 把校验后的已知字段更新到同一棵文档，其余字段不丢弃。
-            foreach (var (key, value) in JsonSerializer.SerializeToNode(next)!.AsObject())
-                document[key] = value?.DeepClone();
+            // 只将本次涉及的已知字段写回规范值。其他字段（包括未知字段、
+            // 尚未配置的字段与旧值）继续沿用上次成功解析的文档。
+            var sanitized = JsonSerializer.SerializeToNode(next)!.AsObject();
+            foreach (var prop in patchObj.EnumerateObject())
+            {
+                if (sanitized.TryGetPropertyValue(prop.Name, out var value))
+                    document[prop.Name] = value?.DeepClone();
+            }
             return Commit(next, document);
         }
     }
