@@ -15,7 +15,10 @@ public sealed class ControlStore
     private readonly ConcurrentDictionary<Guid, Channel<string>> _subs = new();
     private readonly string _filePath;
     private readonly AppLogStore? _logs;
-    private bool _migrationPending;
+    private bool _backupPending;
+    private bool _readFailed;
+    private byte[]? _diskBytes;
+    private JsonObject _document = new();
     private readonly object _lock = new();
 
     private ControlState _current;
@@ -35,19 +38,40 @@ public sealed class ControlStore
 
     public ControlState Replace(ControlState next)
     {
-        lock (_lock) return Commit(Sanitize(next));
+        lock (_lock)
+        {
+            var sanitized = Sanitize(next);
+            return Commit(sanitized, JsonSerializer.SerializeToNode(sanitized)!.AsObject());
+        }
     }
 
     public ControlState Patch(JsonElement patchObj)
     {
         if (patchObj.ValueKind != JsonValueKind.Object) throw new JsonException("配置补丁必须是 JSON 对象");
-        lock (_lock) return Commit(Sanitize(MergePatch(_current, patchObj)));
+        lock (_lock)
+        {
+            EnsureWritable();
+            var document = (JsonObject)_document.DeepClone();
+            var known = JsonSerializer.SerializeToNode(_current)!.AsObject();
+            foreach (var prop in patchObj.EnumerateObject())
+            {
+                if (known.ContainsKey(prop.Name) && prop.Value.ValueKind == JsonValueKind.Null)
+                    throw new JsonException($"{prop.Name} 不接受 null");
+                document[prop.Name] = JsonNode.Parse(prop.Value.GetRawText());
+            }
+            var next = Sanitize(document.Deserialize<ControlState>() ?? throw new JsonException("配置为空"));
+            // 把校验后的已知字段更新到同一棵文档，其余字段不丢弃。
+            foreach (var (key, value) in JsonSerializer.SerializeToNode(next)!.AsObject())
+                document[key] = value?.DeepClone();
+            return Commit(next, document);
+        }
     }
 
-    private ControlState Commit(ControlState next)
+    private ControlState Commit(ControlState next, JsonObject document)
     {
         string compact = JsonSerializer.Serialize(next);
-        SaveAtomically(JsonSerializer.Serialize(next, JsonOpts));
+        SaveAtomically(document);
+        _document = document;
         _current = next;
         foreach (var ch in _subs.Values) ch.Writer.TryWrite(compact);
         return next;
@@ -72,18 +96,6 @@ public sealed class ControlStore
     public void Unsubscribe(Guid id)
     {
         if (_subs.TryRemove(id, out var ch)) ch.Writer.TryComplete();
-    }
-
-    private static ControlState MergePatch(ControlState baseState, JsonElement patch)
-    {
-        var baseNode = JsonSerializer.SerializeToNode(baseState)!.AsObject();
-        foreach (var prop in patch.EnumerateObject())
-        {
-            if (baseNode.ContainsKey(prop.Name) && prop.Value.ValueKind == JsonValueKind.Null)
-                throw new JsonException($"{prop.Name} 不接受 null");
-            baseNode[prop.Name] = JsonNode.Parse(prop.Value.GetRawText());
-        }
-        return baseNode.Deserialize<ControlState>() ?? baseState;
     }
 
     private ControlState Sanitize(ControlState s)
@@ -145,26 +157,41 @@ public sealed class ControlStore
 
     private ControlState LoadFromDisk()
     {
-        if (!File.Exists(_filePath)) return new ControlState();
-        JsonObject root;
         ControlState parsed;
         try
         {
-            root = JsonNode.Parse(File.ReadAllText(_filePath)) as JsonObject ?? throw new JsonException("配置应为对象");
-            parsed = root.Deserialize<ControlState>() ?? throw new JsonException("配置为空");
+            _diskBytes = File.ReadAllBytes(_filePath);
+            var input = _diskBytes.AsMemory();
+            if (input.Span.StartsWith(new byte[] { 0xEF, 0xBB, 0xBF })) input = input[3..];
+            using var json = JsonDocument.Parse(input);
+            if (json.RootElement.ValueKind != JsonValueKind.Object) throw new JsonException("配置应为对象");
+            // 与 v1.0.0 强类型读取一致：同名顶层属性保留最后一次出现的值。
+            // 不能先构建包含重键的 JsonObject，否则第一次修改会抛 ArgumentException。
+            foreach (var prop in json.RootElement.EnumerateObject())
+            {
+                if (_document.ContainsKey(prop.Name)) _backupPending = true;
+                _document[prop.Name] = JsonNode.Parse(prop.Value.GetRawText());
+            }
+            parsed = _document.Deserialize<ControlState>() ?? throw new JsonException("配置为空");
+        }
+        catch (FileNotFoundException)
+        {
+            return new ControlState();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            _logs?.Add($"读取 control.json 失败：{ex.Message}", "WARN");
+            _readFailed = true;
+            _logs?.Add($"读取 control.json 失败，保留原文件并暂停写入，修正后请重启：{ex.Message}", "WARN");
             return new ControlState();
         }
 
         var state = Sanitize(parsed);
-        // 迁移只触及发生变化的单位字段，不能用完整默认模型覆盖未识别的字段。
+        bool migrated = false;
+        // 迁移仅更新实际变化的单位字段，不把模型默认值写回其他字段。
         void Migrate(string key, object value)
         {
-            root[key] = JsonSerializer.SerializeToNode(value);
-            _migrationPending = true;
+            _document[key] = JsonSerializer.SerializeToNode(value);
+            _backupPending = migrated = true;
         }
         if (!state.PinnedUnits.SequenceEqual(parsed.PinnedUnits ?? []))
             Migrate("pinned_units", state.PinnedUnits);
@@ -175,29 +202,65 @@ public sealed class ControlStore
             icons.Any(p => !state.UnitIconOverrides.TryGetValue(p.Key, out var value) || value != p.Value)))
             Migrate("unit_icon_overrides", state.UnitIconOverrides);
 
-        if (_migrationPending)
+        if (migrated)
         {
-            try { SaveAtomically(root.ToJsonString(JsonOpts)); }
+            try { SaveAtomically(_document); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                _logs?.Add($"单位配置迁移未写入，保留原文件并在下次保存时重试：{ex.Message}", "WARN");
+                _logs?.Add($"单位配置迁移未写入，保留原文件：{ex.Message}", "WARN");
             }
         }
         return state;
     }
 
-    private void SaveAtomically(string content)
+    private void EnsureWritable()
     {
+        if (_readFailed)
+            throw new IOException("control.json 未能读取，已禁止覆盖。请修正原文件后重启。");
+    }
+
+    private void CheckDiskUnchanged()
+    {
+        byte[]? current;
+        try { current = File.ReadAllBytes(_filePath); }
+        catch (FileNotFoundException) { current = null; }
+        if (_diskBytes is null ? current is not null : current is null || !_diskBytes.AsSpan().SequenceEqual(current))
+            throw new IOException("control.json 已在外部更改，已保留磁盘内容。请重启后重试。");
+    }
+
+    private void SaveAtomically(JsonObject document)
+    {
+        EnsureWritable();
+        CheckDiskUnchanged();
+        byte[] nextBytes = JsonSerializer.SerializeToUtf8Bytes(document, JsonOpts);
         string tmp = _filePath + ".tmp";
-        File.WriteAllText(tmp, content);
-        if (_migrationPending)
+        File.WriteAllBytes(tmp, nextBytes);
+        // 备份先于文档替换发布。备份/替换失败均不提交内存状态，下一次保存仍从旧版本重试。
+        string? backup = null;
+        if (_backupPending && _diskBytes is not null)
         {
-            string backup = _filePath + ".pre-unit-identity.bak";
+            backup = _filePath + ".pre-unit-identity.bak";
             if (File.Exists(backup)) backup = _filePath + $".pre-unit-identity.{Guid.NewGuid():N}.bak";
-            File.Replace(tmp, _filePath, backup);
-            _migrationPending = false;
-            _logs?.Add($"已合并单位形态配置，原配置备份：{Path.GetFileName(backup)}");
+            string backupTemp = backup + $".{Guid.NewGuid():N}.tmp";
+            try
+            {
+                using (var stream = new FileStream(backupTemp, FileMode.CreateNew, FileAccess.Write))
+                {
+                    stream.Write(_diskBytes);
+                    stream.Flush(flushToDisk: true);
+                }
+                File.Move(backupTemp, backup);
+            }
+            finally
+            {
+                if (File.Exists(backupTemp)) File.Delete(backupTemp);
+            }
         }
-        else File.Move(tmp, _filePath, overwrite: true);
+        CheckDiskUnchanged();
+        File.Move(tmp, _filePath, overwrite: _diskBytes is not null);
+        _diskBytes = nextBytes;
+        _backupPending = false;
+        if (backup is not null)
+            _logs?.Add($"已备份并规范化控制台配置：{Path.GetFileName(backup)}");
     }
 }

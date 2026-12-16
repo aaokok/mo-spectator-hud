@@ -12,6 +12,89 @@ public sealed class UnitSettingsTests : IDisposable
     private string Backup => Settings + ".pre-unit-identity.bak";
     public void Dispose() => _dir.Delete(recursive: true);
 
+    [Theory]
+    [InlineData("ARCHW", true)]
+    [InlineData("ARCH", false)]
+    public void RepeatedTopLevelKeys_LastValueWins_WithOrWithoutMigration(string id, bool migrated)
+    {
+        string original = """{"score_l":1,"score_l":2,"hidden_units":["ARCH2"],"hidden_units":["ID_HERE"]}"""
+            .Replace("ID_HERE", id);
+        byte[] bytes = new byte[] { 0xEF, 0xBB, 0xBF }.Concat(System.Text.Encoding.UTF8.GetBytes(original)).ToArray();
+        File.WriteAllBytes(Settings, bytes);
+
+        var store = new ControlStore(_dir.FullName);
+        Assert.Equal(2, store.Get().ScoreLeft);
+        Assert.Equal(["ARCH"], store.Get().HiddenUnits);
+        if (!migrated)
+        {
+            Assert.False(File.Exists(Backup));
+            Assert.Equal(bytes, File.ReadAllBytes(Settings));
+            store.Patch(JsonSerializer.SerializeToElement(new { score_r = 3 }));
+        }
+
+        Assert.Equal(bytes, File.ReadAllBytes(Backup));
+        Assert.Single(_dir.GetFiles("*.bak"));
+        var saved = File.ReadAllBytes(Settings);
+        File.SetLastWriteTimeUtc(Settings, new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc));
+        var writeTime = File.GetLastWriteTimeUtc(Settings);
+        var reloaded = new ControlStore(_dir.FullName);
+        Assert.Equal(2, reloaded.Get().ScoreLeft);
+        Assert.Equal(writeTime, File.GetLastWriteTimeUtc(Settings));
+        Assert.Equal(saved, File.ReadAllBytes(Settings));
+        Assert.Single(_dir.GetFiles("*.bak"));
+    }
+
+    [Fact]
+    public void BackupFailure_LeavesOriginal_AndNextPatchRetriesWithoutLosingUnknownFields()
+    {
+        const string original = """{"hidden_units":["ARCHW"],"score_l":1,"score_l":2,"legacy":{"keep":[1,2]}}""";
+        File.WriteAllText(Settings, original);
+        var blocker = Directory.CreateDirectory(Backup);
+        var logs = new AppLogStore();
+        var store = new ControlStore(_dir.FullName, logs);
+        Assert.Equal(2, store.Get().ScoreLeft);
+        Assert.Equal(["ARCH"], store.Get().HiddenUnits);
+        Assert.Equal(original, File.ReadAllText(Settings));
+        Assert.Contains(logs.GetAll(), log => log.Level == "WARN");
+        Assert.ThrowsAny<IOException>(() => store.Patch(JsonSerializer.SerializeToElement(new { score_l = 8 })));
+        Assert.Equal(2, store.Get().ScoreLeft);
+        Assert.Equal(original, File.ReadAllText(Settings));
+
+        blocker.Delete();
+        store.Patch(JsonSerializer.SerializeToElement(new { score_l = 7 }));
+        Assert.Equal(original, File.ReadAllText(Backup));
+        using var doc = JsonDocument.Parse(File.ReadAllText(Settings));
+        Assert.Equal("ARCH", doc.RootElement.GetProperty("hidden_units")[0].GetString());
+        Assert.Equal(2, doc.RootElement.GetProperty("legacy").GetProperty("keep")[1].GetInt32());
+        Assert.Equal(7, new ControlStore(_dir.FullName).Get().ScoreLeft);
+    }
+
+    [Theory]
+    [InlineData("{ not json")]
+    [InlineData("{\"score_l\":\"invalid\"}")]
+    public void FailedRead_BlocksPatchAndReplace_WithoutOverwritingSource(string original)
+    {
+        File.WriteAllText(Settings, original);
+        var logs = new AppLogStore();
+        var store = new ControlStore(_dir.FullName, logs);
+        Assert.Equal(0, store.Get().ScoreLeft);
+        Assert.Throws<IOException>(() => store.Patch(JsonSerializer.SerializeToElement(new { score_l = 7 })));
+        Assert.Throws<IOException>(() => store.Replace(new ControlState { ScoreLeft = 7 }));
+        Assert.Equal(original, File.ReadAllText(Settings));
+        Assert.Contains(logs.GetAll(), log => log.Level == "WARN");
+    }
+
+    [Fact]
+    public void Patch_WontOverwriteAFileChangedAfterLoad()
+    {
+        const string changed = """{"score_l":17,"note":"external edit"}""";
+        var store = new ControlStore(_dir.FullName);
+        File.WriteAllText(Settings, changed);
+        Assert.Throws<IOException>(() => store.Patch(JsonSerializer.SerializeToElement(new { score_l = 7 })));
+        Assert.Equal(changed, File.ReadAllText(Settings));
+        Assert.Equal(0, store.Get().ScoreLeft);
+    }
+
     [Fact]
     public void Load_MigratesOnce_PreservingOriginalAndUnrelatedFields()
     {
@@ -43,6 +126,13 @@ public sealed class UnitSettingsTests : IDisposable
         Assert.Equal(state.PinnedUnits, reloaded.PinnedUnits);
         Assert.Equal(stamp, File.GetLastWriteTimeUtc(Settings));
         Assert.Equal(original, File.ReadAllText(Backup));
+
+        var store = new ControlStore(_dir.FullName);
+        store.Patch(JsonSerializer.SerializeToElement(new { score_l = 9 }));
+        Assert.Equal(9, new ControlStore(_dir.FullName).Get().ScoreLeft);
+        using var patched = JsonDocument.Parse(File.ReadAllText(Settings));
+        Assert.True(patched.RootElement.GetProperty("other_setting").GetProperty("keep").GetBoolean());
+        Assert.Single(_dir.GetFiles("*.bak"));
     }
 
     [Fact]
