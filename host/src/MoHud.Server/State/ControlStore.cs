@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Threading.Channels;
 using MoHud.Contracts;
 
@@ -13,15 +14,21 @@ public sealed class ControlStore
     private static readonly JsonSerializerOptions JsonOpts = new() { WriteIndented = true };
     private readonly ConcurrentDictionary<Guid, Channel<string>> _subs = new();
     private readonly string _filePath;
+    private readonly AppLogStore? _logs;
+    private bool _backupPending;
+    private bool _readFailed;
+    private byte[]? _diskBytes;
+    private JsonObject _document = new();
     private readonly object _lock = new();
 
     private ControlState _current;
 
-    public ControlStore(string dataDir)
+    public ControlStore(string dataDir, AppLogStore? logs = null)
     {
         Directory.CreateDirectory(dataDir);
         _filePath = Path.Combine(dataDir, "control.json");
-        _current = LoadFromDisk(_filePath);
+        _logs = logs;
+        _current = LoadFromDisk();
     }
 
     public ControlState Get()
@@ -31,19 +38,45 @@ public sealed class ControlStore
 
     public ControlState Replace(ControlState next)
     {
-        lock (_lock) return Commit(Sanitize(next));
+        lock (_lock)
+        {
+            var sanitized = Sanitize(next);
+            return Commit(sanitized, JsonSerializer.SerializeToNode(sanitized)!.AsObject());
+        }
     }
 
     public ControlState Patch(JsonElement patchObj)
     {
         if (patchObj.ValueKind != JsonValueKind.Object) throw new JsonException("配置补丁必须是 JSON 对象");
-        lock (_lock) return Commit(Sanitize(MergePatch(_current, patchObj)));
+        lock (_lock)
+        {
+            EnsureWritable();
+            var document = (JsonObject)_document.DeepClone();
+            var known = JsonSerializer.SerializeToNode(_current)!.AsObject();
+            foreach (var prop in patchObj.EnumerateObject())
+            {
+                if (known.ContainsKey(prop.Name) && prop.Value.ValueKind == JsonValueKind.Null)
+                    throw new JsonException($"{prop.Name} 不接受 null");
+                document[prop.Name] = JsonNode.Parse(prop.Value.GetRawText());
+            }
+            var next = Sanitize(document.Deserialize<ControlState>() ?? throw new JsonException("配置为空"));
+            // 只将本次涉及的已知字段写回规范值。其他字段（包括未知字段、
+            // 尚未配置的字段与旧值）继续沿用上次成功解析的文档。
+            var sanitized = JsonSerializer.SerializeToNode(next)!.AsObject();
+            foreach (var prop in patchObj.EnumerateObject())
+            {
+                if (sanitized.TryGetPropertyValue(prop.Name, out var value))
+                    document[prop.Name] = value?.DeepClone();
+            }
+            return Commit(next, document);
+        }
     }
 
-    private ControlState Commit(ControlState next)
+    private ControlState Commit(ControlState next, JsonObject document)
     {
         string compact = JsonSerializer.Serialize(next);
-        SaveAtomically(_filePath, JsonSerializer.Serialize(next, JsonOpts));
+        SaveAtomically(document);
+        _document = document;
         _current = next;
         foreach (var ch in _subs.Values) ch.Writer.TryWrite(compact);
         return next;
@@ -70,19 +103,7 @@ public sealed class ControlStore
         if (_subs.TryRemove(id, out var ch)) ch.Writer.TryComplete();
     }
 
-    private static ControlState MergePatch(ControlState baseState, JsonElement patch)
-    {
-        var baseNode = JsonSerializer.SerializeToNode(baseState)!.AsObject();
-        foreach (var prop in patch.EnumerateObject())
-        {
-            if (baseNode.ContainsKey(prop.Name) && prop.Value.ValueKind == JsonValueKind.Null)
-                throw new JsonException($"{prop.Name} 不接受 null");
-            baseNode[prop.Name] = System.Text.Json.Nodes.JsonNode.Parse(prop.Value.GetRawText());
-        }
-        return baseNode.Deserialize<ControlState>() ?? baseState;
-    }
-
-    private static ControlState Sanitize(ControlState s)
+    private ControlState Sanitize(ControlState s)
     {
         string countMode = s.HiddenCountMode is "keep" or "drop" ? s.HiddenCountMode : "keep";
         var validPrio = (s.UnitPriority ?? [])
@@ -92,28 +113,20 @@ public sealed class ControlStore
         if (validPrio.Count == 0) validPrio = ["hero", "one", "cnt"];
         else if (!validPrio.Contains("cnt")) validPrio.Add("cnt");
 
-        var pinned = (s.PinnedUnits ?? [])
-            .Where(x => !string.IsNullOrWhiteSpace(x))
-            .Select(x => x.Trim())
-            .Distinct(StringComparer.Ordinal)
-            .ToList();
-
         return s with
         {
             ScoreLeft = Math.Clamp(s.ScoreLeft, 0, 99),
             ScoreRight = Math.Clamp(s.ScoreRight, 0, 99),
             HiddenCountMode = countMode,
             UnitPriority = validPrio,
-            PinnedUnits = pinned,
+            PinnedUnits = CleanUnits(s.PinnedUnits),
             MatchName = s.MatchName ?? new ControlState().MatchName,
             ModeLabel = s.ModeLabel ?? "",
-            HiddenUnits = CleanList(s.HiddenUnits),
+            HiddenUnits = CleanUnits(s.HiddenUnits),
             HiddenTags = CleanList(s.HiddenTags),
             HiddenSupers = CleanList(s.HiddenSupers),
             SuperPriority = CleanList(s.SuperPriority),
-            UnitIconOverrides = (s.UnitIconOverrides ?? new Dictionary<string, string>())
-                .Where(pair => !string.IsNullOrWhiteSpace(pair.Key) && !string.IsNullOrWhiteSpace(pair.Value))
-                .ToDictionary(pair => pair.Key, pair => pair.Value),
+            UnitIconOverrides = CleanUnitIcons(s.UnitIconOverrides),
             LayoutId = s.LayoutId?.Trim() switch
             {
                 null or "" or "esports-default" or "custom-reserved" => new ControlState().LayoutId,
@@ -125,24 +138,134 @@ public sealed class ControlStore
     private static IReadOnlyList<string> CleanList(IReadOnlyList<string>? items) =>
         (items ?? []).Where(x => !string.IsNullOrWhiteSpace(x)).ToArray();
 
-    private static ControlState LoadFromDisk(string path)
+    private static IReadOnlyList<string> CleanUnits(IReadOnlyList<string>? items) =>
+        (items ?? []).Where(id => !string.IsNullOrWhiteSpace(id))
+            .Select(id => UnitIdentity.Default.Canonicalize(id.Trim()))
+            .Distinct(StringComparer.Ordinal).ToArray();
+
+    private IReadOnlyDictionary<string, string> CleanUnitIcons(IReadOnlyDictionary<string, string>? icons)
     {
-        try
+        var result = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (icons is null) return result;
+        var identity = UnitIdentity.Default;
+        foreach (var (key, value) in icons
+            .Where(p => !string.IsNullOrWhiteSpace(p.Key) && !string.IsNullOrWhiteSpace(p.Value))
+            .OrderBy(p => identity.Priority(p.Key.Trim())).ThenBy(p => p.Key, StringComparer.Ordinal))
         {
-            if (File.Exists(path))
-            {
-                var parsed = JsonSerializer.Deserialize<ControlState>(File.ReadAllText(path));
-                if (parsed is not null) return Sanitize(parsed);
-            }
+            // 只转换配置键。值可以是次形态图标 ID，也可以是区分大小写的自定义文件名。
+            string id = identity.Canonicalize(key.Trim());
+            if (!result.TryAdd(id, value) && result[id] != value)
+                _logs?.Add($"单位 {id} 的图标配置冲突，已按主形态和形态表顺序忽略 {key} 的配置", "WARN");
         }
-        catch { }
-        return new ControlState();
+        return result;
     }
 
-    private static void SaveAtomically(string path, string content)
+    private ControlState LoadFromDisk()
     {
-        string tmp = path + ".tmp";
-        File.WriteAllText(tmp, content);
-        File.Move(tmp, path, overwrite: true);
+        ControlState parsed;
+        try
+        {
+            _diskBytes = File.ReadAllBytes(_filePath);
+            var input = _diskBytes.AsMemory();
+            if (input.Span.StartsWith(new byte[] { 0xEF, 0xBB, 0xBF })) input = input[3..];
+            using var json = JsonDocument.Parse(input);
+            if (json.RootElement.ValueKind != JsonValueKind.Object) throw new JsonException("配置应为对象");
+            // 与 v1.0.0 强类型读取一致：同名顶层属性保留最后一次出现的值。
+            // 不能先构建包含重键的 JsonObject，否则第一次修改会抛 ArgumentException。
+            foreach (var prop in json.RootElement.EnumerateObject())
+            {
+                if (_document.ContainsKey(prop.Name)) _backupPending = true;
+                _document[prop.Name] = JsonNode.Parse(prop.Value.GetRawText());
+            }
+            parsed = _document.Deserialize<ControlState>() ?? throw new JsonException("配置为空");
+        }
+        catch (FileNotFoundException)
+        {
+            return new ControlState();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        {
+            _readFailed = true;
+            _logs?.Add($"读取 control.json 失败，保留原文件并暂停写入，修正后请重启：{ex.Message}", "WARN");
+            return new ControlState();
+        }
+
+        var state = Sanitize(parsed);
+        bool migrated = false;
+        // 迁移仅更新实际变化的单位字段，不把模型默认值写回其他字段。
+        void Migrate(string key, object value)
+        {
+            _document[key] = JsonSerializer.SerializeToNode(value);
+            _backupPending = migrated = true;
+        }
+        if (!state.PinnedUnits.SequenceEqual(parsed.PinnedUnits ?? []))
+            Migrate("pinned_units", state.PinnedUnits);
+        if (!state.HiddenUnits.SequenceEqual(parsed.HiddenUnits ?? []))
+            Migrate("hidden_units", state.HiddenUnits);
+        var icons = parsed.UnitIconOverrides;
+        if (icons is not null && (icons.Count != state.UnitIconOverrides.Count ||
+            icons.Any(p => !state.UnitIconOverrides.TryGetValue(p.Key, out var value) || value != p.Value)))
+            Migrate("unit_icon_overrides", state.UnitIconOverrides);
+
+        if (migrated)
+        {
+            try { SaveAtomically(_document); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                _logs?.Add($"单位配置迁移未写入，保留原文件：{ex.Message}", "WARN");
+            }
+        }
+        return state;
+    }
+
+    private void EnsureWritable()
+    {
+        if (_readFailed)
+            throw new IOException("control.json 未能读取，已禁止覆盖。请修正原文件后重启。");
+    }
+
+    private void CheckDiskUnchanged()
+    {
+        byte[]? current;
+        try { current = File.ReadAllBytes(_filePath); }
+        catch (FileNotFoundException) { current = null; }
+        if (_diskBytes is null ? current is not null : current is null || !_diskBytes.AsSpan().SequenceEqual(current))
+            throw new IOException("control.json 已在外部更改，已保留磁盘内容。请重启后重试。");
+    }
+
+    private void SaveAtomically(JsonObject document)
+    {
+        EnsureWritable();
+        CheckDiskUnchanged();
+        byte[] nextBytes = JsonSerializer.SerializeToUtf8Bytes(document, JsonOpts);
+        string tmp = _filePath + ".tmp";
+        File.WriteAllBytes(tmp, nextBytes);
+        // 备份先于文档替换发布。备份/替换失败均不提交内存状态，下一次保存仍从旧版本重试。
+        string? backup = null;
+        if (_backupPending && _diskBytes is not null)
+        {
+            backup = _filePath + ".pre-unit-identity.bak";
+            if (File.Exists(backup)) backup = _filePath + $".pre-unit-identity.{Guid.NewGuid():N}.bak";
+            string backupTemp = backup + $".{Guid.NewGuid():N}.tmp";
+            try
+            {
+                using (var stream = new FileStream(backupTemp, FileMode.CreateNew, FileAccess.Write))
+                {
+                    stream.Write(_diskBytes);
+                    stream.Flush(flushToDisk: true);
+                }
+                File.Move(backupTemp, backup);
+            }
+            finally
+            {
+                if (File.Exists(backupTemp)) File.Delete(backupTemp);
+            }
+        }
+        CheckDiskUnchanged();
+        File.Move(tmp, _filePath, overwrite: _diskBytes is not null);
+        _diskBytes = nextBytes;
+        _backupPending = false;
+        if (backup is not null)
+            _logs?.Add($"已备份并规范化控制台配置：{Path.GetFileName(backup)}");
     }
 }

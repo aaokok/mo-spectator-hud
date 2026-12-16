@@ -1,5 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
+  canonicalUnitId,
+  isUnitHidden,
   parseUnitCat,
   resolveUnitIconUrl,
   type ControlState,
@@ -43,20 +45,13 @@ export function sortAndFilterUnits(
   catalog: UnitCatalog | null
 ): { visible: UnitCountItem[]; hiddenCount: number; tierById: ReadonlyMap<string, number> } {
   const hiddenSet = new Set(control.hidden_units);
-  const hiddenTags = new Set(control.hidden_tags);
   const heroSet = new Set(catalog?.heroes ?? []);
   const pinnedList = control.pinned_units ?? [];
   const pinnedRank = new Map(pinnedList.map((id, i) => [id, i]));
 
   let hiddenCount = 0;
   const kept = units.filter(u => {
-    const cat = parseUnitCat(catalog?.cats[u.id]);
-    const isHidden =
-      hiddenSet.has(u.id) ||
-      hiddenTags.has(cat.cls) ||
-      hiddenTags.has(cat.side) ||
-      cat.tags.some(t => hiddenTags.has(t));
-    if (isHidden) {
+    if (isUnitHidden(u.id, control, catalog, hiddenSet)) {
       hiddenCount++;
       return false;
     }
@@ -70,7 +65,10 @@ export function sortAndFilterUnits(
   });
   const cntPos = pos.cnt ?? prio.length;
 
-  const tierOf = (id: string): number => {
+  const tierOf = (rawId: string): number => {
+    const id = canonicalUnitId(rawId);
+    const rank = pinnedRank.get(id);
+    if (rank !== undefined) return rank - pinnedList.length;
     let t = cntPos;
     const cat = parseUnitCat(catalog?.cats[id]);
     const isHero = heroSet.has(id) || cat.tags.includes('hero');
@@ -80,23 +78,9 @@ export function sortAndFilterUnits(
     return t;
   };
 
-  kept.sort((a, b) => {
-    const pa = pinnedRank.get(a.id);
-    const pb = pinnedRank.get(b.id);
-    if (pa !== undefined || pb !== undefined) {
-      if (pa === undefined) return 1;
-      if (pb === undefined) return -1;
-      return pa - pb;
-    }
-    const ta = tierOf(a.id);
-    const tb = tierOf(b.id);
-    if (ta !== tb) return ta - tb;
-    return b.count - a.count || a.id.localeCompare(b.id);
-  });
-
-  const tierById = new Map(kept.map(unit => [unit.id, pinnedRank.has(unit.id)
-    ? pinnedRank.get(unit.id)! - pinnedList.length
-    : tierOf(unit.id)]));
+  // 仅按主形态查询配置；保留原始快照的条目和键，不合并历史回放数据。
+  const tierById = new Map(kept.map(unit => [unit.id, tierOf(unit.id)]));
+  kept.sort((a, b) => tierById.get(a.id)! - tierById.get(b.id)! || b.count - a.count || a.id.localeCompare(b.id));
   return { visible: kept, hiddenCount, tierById };
 }
 
@@ -348,9 +332,9 @@ export const UnitRail: React.FC<UnitRailProps> = ({
         // 合并该玩家当前仍在 0.75s 快速阵亡残影期内的英雄
         const dyingList: Array<{ unit: UnitCountItem; isDying: boolean }> = [];
         for (const entry of Object.values(dyingHeroes)) {
-          if (entry.playerIndex === player.index && entry.until > now && !visible.some(u => u.id === entry.unit.id)) {
-            dyingList.push({ unit: entry.unit, isDying: true });
-          }
+          if (entry.playerIndex !== player.index || entry.until <= now) continue;
+          if (isUnitHidden(entry.unit.id, control, catalog)) continue;
+          if (!visible.some(u => u.id === entry.unit.id)) dyingList.push({ unit: entry.unit, isDying: true });
         }
 
         const combined: Array<{ unit: UnitCountItem; isDying?: boolean }> = [

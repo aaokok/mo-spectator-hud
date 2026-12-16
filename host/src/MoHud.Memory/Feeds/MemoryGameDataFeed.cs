@@ -33,9 +33,10 @@ public sealed class MemoryGameDataFeed : IGameDataFeed
     public int AttachedPid { get; private set; }
     public event Action<HudSnapshot>? SnapshotProduced;
 
-    public MemoryGameDataFeed(string? unitRulesIniPath = null, string? morphJsonPath = null, Action<string>? log = null)
+    public MemoryGameDataFeed(string? unitRulesIniPath = null, Action<string>? log = null,
+        string? defaultRulesIniPath = null, Action<string>? ruleWarning = null)
     {
-        _unitRules = new UnitFilterRules(unitRulesIniPath, morphJsonPath);
+        _unitRules = new UnitFilterRules(unitRulesIniPath, ruleWarning ?? log, defaultRulesIniPath);
         _unitCollector = new UnitCollector(_unitRules);
         _log = log;
     }

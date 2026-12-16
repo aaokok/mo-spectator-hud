@@ -58,7 +58,7 @@ public partial class App : System.Windows.Application
         _snapshotHub = snapshotHub;
         _diagnostics = new SnapshotRecorderService(paths.DataDir, logStore);
         _diagnosticsObserverId = snapshotHub.RegisterObserver(_diagnostics);
-        var controlStore = new ControlStore(paths.DataDir);
+        var controlStore = new ControlStore(paths.DataDir, logStore);
         var webViewHost = new SharedWebViewHost(paths.DataDir);
 
         _server = new HudWebServer();

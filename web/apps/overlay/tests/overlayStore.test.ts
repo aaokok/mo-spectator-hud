@@ -1,3 +1,8 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import catalog from '../../../../assets/data/unit_catalog.json';
+import { BuildQueueColumn } from '../src/widgets/BuildQueueColumn';
+import { sortAndFilterUnits, UnitRail } from '../src/widgets/UnitRail';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { HudSnapshot, PlayerSnapshot } from '@mo-hud/shared';
 import { useOverlayStore } from '../src/store/useOverlayStore';
@@ -126,5 +131,54 @@ describe('overlay snapshot transitions', () => {
     // 实机单位或 Mock (% 100) 完工直接切回低进度或清空队列
     publish(player(4, false), { frame: 201 });
     expect(state().finishedQueues['0:vehicle']).toBeGreaterThan(0);
+  });
+
+  it('keeps a single stable slot without delta animations across canonicalized transition frames', () => {
+    for (let frame = 1; frame <= 6; frame++) {
+      publish(makePlayer({ unit_types: [{ id: 'ROBO', count: 8, hp: 2428, maxhp: 4000, veterancy: 2 }] }), { frame });
+      expect(state().prevUnitCounts).toEqual({ '0:ROBO': 8 });
+      expect(state().unitDeltas).toEqual({});
+    }
+  });
+
+  it('uses canonical controls without rewriting or merging raw replay items', () => {
+    const units = ['VOLKOV', 'ROBOW', 'ROBO'].map(id => ({ ...hero, id }));
+    const control = { ...state().control, pinned_units: ['ROBO'] };
+    const { visible, tierById } = sortAndFilterUnits(units, control, catalog);
+    expect(visible.map(u => u.id)).toEqual(['ROBO', 'ROBOW', 'VOLKOV']);
+    expect(tierById.get('ROBOW')).toBe(tierById.get('ROBO'));
+    for (const filter of [{ hidden_units: ['ROBO'] }, { hidden_tags: ['veh'] }]) {
+      const result = sortAndFilterUnits(units, { ...control, ...filter }, catalog);
+      expect(result.visible.map(u => u.id)).toEqual(['VOLKOV']);
+      expect(result.hiddenCount).toBe(2);
+    }
+    expect(units.map(u => u.id)).toEqual(['VOLKOV', 'ROBOW', 'ROBO']);
+  });
+
+  it('does not reintroduce a hidden hero through its defeat effect', () => {
+    publish(player(70, true));
+    publish(player(70, false), { frame: 101 });
+    const render = (hidden_units: string[], hidden_tags: string[]) => renderToStaticMarkup(createElement(UnitRail, {
+      players: state().model!.teams[0].players, side: 'left', perTeam: 1, variant: 'wing', catalog,
+      control: { ...state().control, hidden_units, hidden_tags, show_supers: false },
+      superCatalog: null, dyingHeroes: state().dyingHeroes, unitDeltas: {},
+      leftPx: 0, topPx: 0, widthPx: 180, heightPx: 500
+    }));
+    expect(render([], [])).toContain('fx-hero-ko');
+    expect(render(['VOLKOV'], [])).not.toContain('fx-hero-ko');
+    expect(render([], ['inf'])).not.toContain('fx-hero-ko');
+  });
+
+  it('applies the same settings to queue heads, following items and chosen icons', () => {
+    publish(makePlayer({ queues: { vehicle: { id: 'ROBOW', pct: 50, suspended: false, next: ['ARCHW', 'APOC'] } } }));
+    const render = (hidden_units: string[]) => renderToStaticMarkup(createElement(BuildQueueColumn, {
+      players: state().model!.teams[0].players, perTeam: 1, variant: 'wing', catalog,
+      control: { ...state().control, hidden_units, unit_icon_overrides: { ROBO: 'ARCH2' } },
+      menuOpen: false, stolenTechEnabled: false, finishedQueues: {}, leftPx: 0, topPx: 0, widthPx: 180, heightPx: 500
+    }));
+    const visible = render(['ARCH']);
+    expect(visible).toContain('/icons/byid/ARCH2.png');
+    expect(visible).toContain('后续 1 项');
+    expect(render(['ROBO'])).toContain('已隐藏单位');
   });
 });

@@ -1,4 +1,4 @@
-import { CLONE_UNITS, parseUnitCat, type UnitCatalog, type UnitCountItem } from '@mo-hud/shared';
+import { canonicalUnitId, CLONE_UNITS, parseUnitCat, type UnitCatalog, type UnitCountItem } from '@mo-hud/shared';
 
 export interface UnitEffectBadge {
   text?: string;
@@ -59,10 +59,11 @@ export function resolveUnitEffects(
   catalog: UnitCatalog | null,
   options: { enabled: boolean; isSpawnPulsing?: boolean; extraRules?: readonly UnitEffectRule[] }
 ): UnitEffectMatch {
-  const cat = parseUnitCat(catalog?.cats[unit.id]);
-  const isHero = cat.tags.includes('hero') || Boolean(catalog?.heroes.includes(unit.id));
-  const isSync = Boolean(catalog?.sync && catalog.sync[unit.id]) || cat.tags.includes('sync');
-  const isClone = Boolean(CLONE_UNITS[unit.id]) || cat.tags.includes('clone');
+  const id = canonicalUnitId(unit.id);
+  const cat = parseUnitCat(catalog?.cats[id]);
+  const isHero = cat.tags.includes('hero') || Boolean(catalog?.heroes.includes(id));
+  const isSync = Boolean(catalog?.sync && catalog.sync[id]) || cat.tags.includes('sync');
+  const isClone = Boolean(CLONE_UNITS[id]) || cat.tags.includes('clone');
 
   // 即使关闭华丽特效，纳米同步与复制体的语义标识仍保留（避免观战误判兵种）
   if (!options.enabled) {
@@ -90,7 +91,7 @@ export function resolveUnitEffects(
 
   for (const rule of rules) {
     if (rule.tag && !tags.has(rule.tag)) continue;
-    if (rule.unitIds && !rule.unitIds.includes(unit.id)) continue;
+    if (rule.unitIds && !rule.unitIds.some(ruleId => canonicalUnitId(ruleId) === id)) continue;
     if (rule.onSpawnPulse && !options.isSpawnPulsing) continue;
     if (rule.lowHpBelow !== undefined && hpRatio >= rule.lowHpBelow) continue;
 

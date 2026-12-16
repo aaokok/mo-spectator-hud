@@ -54,6 +54,20 @@ const baseControl: ControlState = {
 };
 
 describe('unitEffects plugin registry', () => {
+  it.each([['ARCH', 'ARCHW'], ['ARCHW', 'ARCH'], ['ARCH2', 'archw']])(
+    'matches a unit effect for %s when the extension rule names %s', (unit, rule) => {
+      const fx = resolveUnitEffects({ id: unit, count: 1, hp: 100, maxhp: 100, veterancy: 0 }, mockCatalog, {
+        enabled: true,
+        extraRules: [
+          { id: 'forms', unitIds: [rule], wrapperClass: 'fx-form' },
+          { id: 'other', unitIds: ['ROBO'], wrapperClass: 'fx-other-unit' },
+        ],
+      });
+      expect(fx.wrapperClasses).toContain('fx-form');
+      expect(fx.wrapperClasses).not.toContain('fx-other-unit');
+    }
+  );
+
   it('applies hero gold aura (no star text overlay), nano sync badge & clone tag', () => {
     const heroRes = resolveUnitEffects(
       { id: 'VOLKOV', count: 1, hp: 500, maxhp: 500, veterancy: 2 },

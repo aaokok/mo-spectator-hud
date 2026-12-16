@@ -57,6 +57,11 @@ public static class ControlAndAppEndpoints
                 return Results.Json(updated);
             }
             catch (JsonException ex) { return Results.BadRequest(new { error = ex.Message }); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                logs.Add($"控制台配置未保存：{ex.Message}", "WARN");
+                return Results.Conflict(new { error = "控制台配置未保存，原文件未被覆盖。请检查日志。" });
+            }
         });
 
         app.MapGet("/api/control/sse", async (HttpContext ctx, ControlStore store, Microsoft.Extensions.Hosting.IHostApplicationLifetime lifetime, CancellationToken reqCt) =>

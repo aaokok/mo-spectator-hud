@@ -76,7 +76,9 @@ public sealed class ShellIntegrationService : IOverlayHostController, IAsyncDisp
             IGameDataFeed next = normalized switch
             {
                 "real" => new MemoryGameDataFeed(
-                    Path.Combine(_paths.AssetsDir, "config", "unit_count_rules.default.ini"),
+                    unitRulesIniPath: Path.Combine(_paths.DataDir, "unit_count_rules.ini"),
+                    defaultRulesIniPath: Path.Combine(_paths.AssetsDir, "config", "unit_count_rules.default.ini"),
+                    ruleWarning: m => _logs.Add(m, "WARN"),
                     log: m => _logs.Add(m)) { SampleIntervalMs = _sampleIntervalMs },
                 "file" => await JsonFileDataFeed.OpenReplayAsync(
                     Path.Combine(_paths.DataDir, "replays"),

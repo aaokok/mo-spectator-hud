@@ -1,4 +1,4 @@
-using System.Text.Json;
+using MoHud.Contracts;
 
 namespace MoHud.Memory.Rules;
 
@@ -26,38 +26,30 @@ public sealed class UnitFilterRules
         ["F_KSNAK"] = UnitCountPolicy.ExcludeAll
     };
 
-    private static readonly Dictionary<string, string> DefaultMorphToCanonical = new(StringComparer.OrdinalIgnoreCase)
-    {
-        ["DEVOD"] = "DEVO",
-        ["ETNK2"] = "ETNK",
-        ["BASS2"] = "BASS",
-        ["AERO2"] = "AERO",
-        ["CHRTNK2"] = "CHRTNK",
-        ["DRON2"] = "DRON",
-        ["BURA2"] = "BURA",
-        ["SUB2"] = "SUB",
-        ["TRIKE2"] = "TRIKE",
-        ["SHADOWF"] = "SHADOW",
-        ["ROADR2"] = "ROADR",
-        ["ARCH2"] = "ARCH",
-        ["AHVYBOT2B"] = "AHVYBOT2",
-        ["SIREN2"] = "SIREN"
-    };
-
     private readonly string? _iniPath;
-    private DateTime _lastWriteUtc;
-    private Dictionary<string, UnitCountPolicy> _policies = new(BuiltinDefaults, StringComparer.OrdinalIgnoreCase);
-    private Dictionary<string, string> _morphMap = new(DefaultMorphToCanonical, StringComparer.OrdinalIgnoreCase);
+    private readonly string? _defaultIniPath;
+    private readonly Action<string>? _log;
+    private (string Path, DateTime Modified, long Size)? _loaded;
+    private readonly Dictionary<string, string> _warnings = [];
+    private Dictionary<string, UnitCountPolicy> _policies = BuiltinDefaults;
 
-    public UnitFilterRules(string? iniPath = null, string? morphJsonPath = null)
+    public UnitFilterRules(string? iniPath = null, Action<string>? log = null, string? defaultIniPath = null)
     {
         _iniPath = iniPath;
-        ReloadIfChanged(force: true);
-        LoadMorphMap(morphJsonPath);
+        _defaultIniPath = defaultIniPath;
+        _log = log;
+        ReloadIfChanged();
     }
 
+    public string NormalizeMorphId(string unitId) => UnitIdentity.Default.Canonicalize(unitId);
+
     public UnitCountPolicy GetPolicy(string unitId)
-        => _policies.TryGetValue(unitId, out var p) ? p : UnitCountPolicy.Normal;
+    {
+        // 即使显式指定 normal 也要优先于主形态，不能把“未配置”和 normal 混为一谈。
+        if (_policies.TryGetValue(unitId, out var policy)) return policy;
+        string canonical = NormalizeMorphId(unitId);
+        return canonical != unitId && _policies.TryGetValue(canonical, out policy) ? policy : UnitCountPolicy.Normal;
+    }
 
     public bool ShouldExclude(string unitId, bool inLimbo, bool hasTransporter)
     {
@@ -70,30 +62,43 @@ public sealed class UnitFilterRules
         };
     }
 
-    public string NormalizeMorphId(string unitId)
-        => _morphMap.TryGetValue(unitId, out var canonical) ? canonical : unitId;
-
     public void ReloadIfChanged(bool force = false)
     {
-        if (string.IsNullOrEmpty(_iniPath) || !File.Exists(_iniPath))
-        {
-            if (force) _policies = new(BuiltinDefaults, StringComparer.OrdinalIgnoreCase);
-            return;
-        }
+        // 有效文件整表替换。已生效的文件暂时损坏时继续使用旧内容，删除才切换来源。
+        if (TryLoad(_iniPath, force) || TryLoad(_defaultIniPath, force)) return;
+        _loaded = null;
+        _policies = BuiltinDefaults;
+    }
+
+    private bool TryLoad(string? path, bool force)
+    {
+        if (string.IsNullOrEmpty(path)) return false;
         try
         {
-            DateTime writeUtc = File.GetLastWriteTimeUtc(_iniPath);
-            if (!force && writeUtc == _lastWriteUtc) return;
-            var parsed = ParseIni(File.ReadAllText(_iniPath));
-            if (parsed is not null)
-            {
-                _policies = parsed;
-                _lastWriteUtc = writeUtc;
-            }
+            // 不用 File.Exists：权限/IO 错误不等同于用户删除了文件。
+            var file = new FileInfo(path);
+            if ((File.GetAttributes(path) & FileAttributes.Directory) != 0)
+                throw new InvalidDataException("计数规则路径不是文件");
+            var stamp = (path, file.LastWriteTimeUtc, file.Length);
+            if (!force && _loaded == stamp) return true;
+            var parsed = ParseIni(File.ReadAllText(path)) ?? throw new InvalidDataException("计数规则格式无效");
+            _policies = parsed;
+            _loaded = stamp;
+            _warnings.Remove(path);
+            return true;
         }
-        catch
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
         {
-            // 文件读写冲突或损坏时保留上一份有效规则
+            _warnings.Remove(path);
+            return false;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            bool retain = _loaded?.Path == path;
+            string message = $"{Path.GetFileName(path)}: {ex.Message}，{(retain ? "保留上次有效规则" : "使用后备规则")}";
+            if (_warnings.GetValueOrDefault(path) != message) _log?.Invoke(message);
+            _warnings[path] = message;
+            return retain;
         }
     }
 
@@ -102,6 +107,7 @@ public sealed class UnitFilterRules
         var result = new Dictionary<string, UnitCountPolicy>(StringComparer.OrdinalIgnoreCase);
         string section = "";
         bool versionSeen = false;
+        bool unitsSeen = false;
 
         foreach (string rawLine in content.Split('\n'))
         {
@@ -110,6 +116,8 @@ public sealed class UnitFilterRules
             if (line.StartsWith('[') && line.EndsWith(']'))
             {
                 section = line[1..^1].Trim().ToLowerInvariant();
+                if (section is not ("meta" or "units")) return null;
+                if (section == "units") unitsSeen = true;
                 continue;
             }
             int eq = line.IndexOf('=');
@@ -135,8 +143,9 @@ public sealed class UnitFilterRules
                 if (policy is null) return null;
                 result[key] = policy.Value;
             }
+            else return null;
         }
-        return versionSeen ? result : null;
+        return versionSeen && unitsSeen ? result : null;
     }
 
     private static bool IsValidUnitId(string id)
@@ -147,26 +156,5 @@ public sealed class UnitFilterRules
             if (!(char.IsAsciiLetterOrDigit(c) || c == '_')) return false;
         }
         return true;
-    }
-
-    private void LoadMorphMap(string? jsonPath)
-    {
-        if (string.IsNullOrEmpty(jsonPath) || !File.Exists(jsonPath)) return;
-        try
-        {
-            using var doc = JsonDocument.Parse(File.ReadAllText(jsonPath));
-            var map = new Dictionary<string, string>(DefaultMorphToCanonical, StringComparer.OrdinalIgnoreCase);
-            foreach (var prop in doc.RootElement.EnumerateObject())
-            {
-                if (prop.Value.TryGetProperty("to", out var toEl) && toEl.GetString() is { Length: > 0 } target)
-                {
-                    // 只把次形态（通常带 2/D/F/B 后缀且字典序较大）归并到较短主形态
-                    if (prop.Name.Length > target.Length)
-                        map[prop.Name] = target;
-                }
-            }
-            _morphMap = map;
-        }
-        catch { }
     }
 }
