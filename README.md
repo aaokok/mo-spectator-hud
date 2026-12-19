@@ -23,9 +23,9 @@
 > [!IMPORTANT]
 > **双引擎开发分支** · 下方的 v1.0.1 发布包仅支持原版。请按[源码构建](#源码构建)编译本分支。
 >
-> 实机模式自动识别原版 `gamemd.exe` 和 Rust `vera20k.exe`。退出当前游戏和启动器后，打开另一个入口即可，HUD 可常驻托盘。模拟和回放模式需手动切回实机。
+> 运行一次 `MoHud.Desktop.exe` 即可。实机模式自动识别原版 `gamemd.exe` 和 Rust `vera20k.exe`，切换游戏引擎时无需重启 HUD。模拟和回放模式需手动切回实机。
 >
-> Rust 入口用于本地遭遇战和观战，需要启用 `telemetry-dashboard` 并提供 HUD 扩展的 VERA20K 构建。HUD 通过本机 WebSocket 读取遥测协议 v32，使用 `houses[].hud`、`session.menu_open` 和 `session.hud_layout` 显示单位、支援技能、菜单状态和生产队列。此仓库不包含修改后的 Rust 引擎或游戏文件。
+> Rust 数据源支持本地遭遇战和观战。请使用启用 `telemetry-dashboard` 并提供 HUD 扩展的 VERA20K 构建，在启动游戏时开启本机遥测（`VERA_TELEMETRY_ADDR=127.0.0.1:0`）。HUD 通过本机 WebSocket 读取遥测协议 v32，使用 `houses[].hud`、`session.menu_open` 和 `session.hud_layout` 显示单位、支援技能、菜单状态和生产队列。编译 HUD 无需 Rust 源码。
 
 > [!WARNING]
 > **前言与合规风险提示**
@@ -117,16 +117,6 @@ cd web && npm install && cd ..
 .\scripts\pack_release.ps1                  # 同时构建 standalone（推荐）+ framework
 .\scripts\pack_release.ps1 -Mode standalone # 仅构建免 .NET 独立版
 ```
-
-### 可选：构建双引擎安装包
-
-单独编译 HUD 无需 Rust 源码。制作完整安装包时，将配套的 `vera20k-MO` 源码目录放在本仓库旁边，供脚本读取遥测前端和许可文件。准备好支持上述 HUD 扩展和 `MOHUD_DISPLAY_MODE` 的引擎后，在仓库根目录用 PowerShell 7 运行以下命令，将示例路径换成实际路径。
-
-```powershell
-.\tools\dual\build.ps1 -Engine "C:\build\vera20k.exe"
-```
-
-产物为 `release\dual\MO336-Dual-Setup.exe`。安装时从本机的心灵终结 3.3.6 复制资源，在游戏目录新增 `MODual` 和两个快捷方式。详见[安装、切换与卸载说明](tools/dual/使用说明.txt)。
 
 <details>
 <summary>📂 项目结构与技术文档</summary>
