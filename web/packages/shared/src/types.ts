@@ -26,6 +26,7 @@ export interface ScreenLayout {
   sidebar_side: number;
   view_rect: [number, number, number, number];
   sidebar_rect: [number, number, number, number];
+  queue_rect?: [number, number, number, number];
   window_rect: [number, number, number, number];
   sidebar_surface: [number, number];
   radar_rect: [number, number, number, number];

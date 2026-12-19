@@ -7,6 +7,7 @@ using MoHud.Contracts;
 using MoHud.Desktop.WebView;
 using MoHud.Desktop.Windows;
 using MoHud.Memory.Feeds;
+using MoHud.Memory.Rules;
 using MoHud.Server;
 using MoHud.Server.State;
 
@@ -38,7 +39,7 @@ public sealed class ShellIntegrationService : IOverlayHostController, IAsyncDisp
     private long _sourceGeneration;
     private volatile bool _disposed;
     private HotkeyConfig _hotkeyConfig = new();
-    private volatile string _feedMode = "mock";
+    private string FeedMode => _activeFeed?.Mode ?? "mock";
     private int _mockPerTeam = 1;
     private int _sampleIntervalMs = 50;
 
@@ -75,11 +76,15 @@ public sealed class ShellIntegrationService : IOverlayHostController, IAsyncDisp
             int perTeam = Math.Clamp(mockPerTeam ?? _mockPerTeam, 1, 3);
             IGameDataFeed next = normalized switch
             {
-                "real" => new MemoryGameDataFeed(
-                    unitRulesIniPath: Path.Combine(_paths.DataDir, "unit_count_rules.ini"),
-                    defaultRulesIniPath: Path.Combine(_paths.AssetsDir, "config", "unit_count_rules.default.ini"),
-                    ruleWarning: m => _logs.Add(m, "WARN"),
-                    log: m => _logs.Add(m)) { SampleIntervalMs = _sampleIntervalMs },
+                "real" => new AutoGameDataFeed(
+                    () => new MemoryGameDataFeed(
+                        unitRulesIniPath: Path.Combine(_paths.DataDir, "unit_count_rules.ini"),
+                        defaultRulesIniPath: Path.Combine(_paths.AssetsDir, "config", "unit_count_rules.default.ini"),
+                        ruleWarning: m => _logs.Add(m, "WARN"), log: m => _logs.Add(m)),
+                    dir => new VeraTelemetryFeed(dir, m => _logs.Add(m),
+                        new UnitFilterRules(Path.Combine(_paths.DataDir, "unit_count_rules.ini"),
+                            m => _logs.Add(m, "WARN"), Path.Combine(_paths.AssetsDir, "config", "unit_count_rules.default.ini"))),
+                    m => _logs.Add(m)) { SampleIntervalMs = _sampleIntervalMs },
                 "file" => await JsonFileDataFeed.OpenReplayAsync(
                     Path.Combine(_paths.DataDir, "replays"),
                     jsonPath,
@@ -118,13 +123,12 @@ public sealed class ShellIntegrationService : IOverlayHostController, IAsyncDisp
                 _activeFeed = next;
                 _activeHandler = Publish;
                 _mockPerTeam = perTeam;
-                _feedMode = next.Mode;
                 _sourceGeneration = generation;
                 PublishSourceSnapshot(pending ?? new HudSnapshot { Phase = "loading" }, generation);
                 pending = null;
             }
             await DisposeFeedAsync(previous, previousHandler).ConfigureAwait(false);
-            _logs.Add($"数据源已切换为: {_feedMode}" + (_feedMode == "mock" ? $" ({_mockPerTeam}v{_mockPerTeam})" : ""));
+            _logs.Add($"数据源已切换为: {FeedMode}" + (FeedMode == "mock" ? $" ({_mockPerTeam}v{_mockPerTeam})" : ""));
         }
         finally { _feedGate.Release(); }
     }
@@ -142,7 +146,11 @@ public sealed class ShellIntegrationService : IOverlayHostController, IAsyncDisp
         catch (Exception ex) { _logs.Add($"采集源 {feed.Mode} 停止超时或失败: {ex.Message}", "WARN"); }
     }
 
-    public int? PreferredGamePid => _activeFeed is MemoryGameDataFeed real ? real.AttachedPid : null;
+    public int? PreferredGamePid => _activeFeed switch
+    {
+        AutoGameDataFeed auto => auto.AttachedPid,
+        _ => null
+    };
 
     public AppStatus GetStatus()
     {
@@ -150,7 +158,7 @@ public sealed class ShellIntegrationService : IOverlayHostController, IAsyncDisp
         return new AppStatus
         {
             Port = port,
-            FeedMode = _feedMode,
+            FeedMode = this.FeedMode,
             MockPerTeam = _mockPerTeam,
             SampleIntervalMs = _sampleIntervalMs,
             OverlayVisible = _tracker?.UserVisible ?? true,
@@ -201,13 +209,14 @@ public sealed class ShellIntegrationService : IOverlayHostController, IAsyncDisp
         items.Add(new EnvCheckItem("icons", "单位图标资源库", iconCount >= 400 ? "ok" : "warn",
             $"检测到 {iconCount} 张 Cameo 图标", iconCount < 400 ? "请检查 assets/icons/byid 目录完整性" : ""));
 
-        string unitJson = Path.Combine(_paths.AssetsDir, "data", "unit_catalog.json");
-        items.Add(new EnvCheckItem("catalog", "元数据词典 (JSON)", File.Exists(unitJson) ? "ok" : "error",
-            File.Exists(unitJson) ? "unit_catalog.json / super_catalog.json 就绪" : "缺少静态词典",
-            File.Exists(unitJson) ? "" : "请运行 tools/sync_metadata.py"));
+        string[] catalogs = ["unit_catalog.json", "super_catalog.json"];
+        var missing = catalogs.Where(file => !File.Exists(Path.Combine(_paths.AssetsDir, "data", file))).ToArray();
+        items.Add(new EnvCheckItem("catalog", "元数据词典 (JSON)", missing.Length == 0 ? "ok" : "error",
+            missing.Length == 0 ? "unit_catalog.json / super_catalog.json 就绪" : $"缺少 {string.Join("、", missing)}",
+            missing.Length == 0 ? "" : "请补齐 assets/data 中的词典并重启 HUD"));
 
         bool attached = _tracker?.GameAttached ?? false;
-        items.Add(new EnvCheckItem("game", "游戏进程 (gamemd.exe)", attached ? "ok" : "info",
+        items.Add(new EnvCheckItem("game", FeedMode == "vera" ? "游戏进程 (vera20k.exe)" : "游戏进程 (gamemd.exe / vera20k.exe)", attached ? "ok" : "info",
             attached ? $"已定位游戏窗口 (PID={_tracker!.GamePid})" : "当前未检测到运行中的游戏（可使用 Mock 模式预览）",
             "游戏需设置为窗口化或无边框窗口化（推荐 CnC-DDraw）"));
 
@@ -299,7 +308,7 @@ public sealed class ShellIntegrationService : IOverlayHostController, IAsyncDisp
         });
         menu.Items.Add("切换实机 / Mock 数据源", null, async (_, _) =>
         {
-            try { await SwitchFeedModeAsync(_feedMode == "real" ? "mock" : "real"); }
+            try { await SwitchFeedModeAsync(FeedMode is "real" or "vera" ? "mock" : "real"); }
             catch (Exception ex) { _logs.Add($"切换数据源失败: {ex.Message}", "WARN"); }
         });
         menu.Items.Add(new ToolStripSeparator());

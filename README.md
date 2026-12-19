@@ -10,7 +10,7 @@
 [![License](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
 
 **专为《红色警戒2：尤里的复仇》大型 Mod《心灵终结 3.3.6》(Mental Omega 3.3.6) 打造的高性能观战 HUD 与直播浮层系统。**  
-单一原生宿主整合只读内存采集、实时 SSE 网关与统一渲染核，同时支持 **桌面透明穿透浮层** 与 **OBS 浏览器源推流**。
+同一个 HUD 支持原版引擎和 VERA20K Rust 引擎，提供 **桌面透明穿透浮层** 与 **OBS 浏览器源推流**。
 
 [核心亮点](#核心亮点) • [快速上手](#快速上手) • [OBS 推流接入](#obs-推流接入) • [常见问题](#常见问题) • [源码构建](#源码构建) • [免责声明](#免责声明)
 
@@ -20,10 +20,17 @@
 
 </div>
 
+> [!IMPORTANT]
+> **双引擎开发分支** · 下方的 v1.0.1 发布包仅支持原版。请按[源码构建](#源码构建)编译本分支。
+>
+> 实机模式自动识别原版 `gamemd.exe` 和 Rust `vera20k.exe`。退出当前游戏和启动器后，打开另一个入口即可，HUD 可常驻托盘。模拟和回放模式需手动切回实机。
+>
+> Rust 入口用于本地遭遇战和观战，需要启用 `telemetry-dashboard` 并提供 HUD 扩展的 VERA20K 构建。HUD 通过本机 WebSocket 读取遥测协议 v32，使用 `houses[].hud`、`session.menu_open` 和 `session.hud_layout` 显示单位、支援技能、菜单状态和生产队列。此仓库不包含修改后的 Rust 引擎或游戏文件。
+
 > [!WARNING]
 > **前言与合规风险提示**
 > - 本项目为业余爱好者开源作品，开发中大量借助 AI 协助完成。
-> - 底层采集严格采用 **Win32 只读内存读取（`ReadProcessMemory`）**，**不修改游戏内存、不注入 DLL、不挂 Hook**；但跨进程读取行为仍可能被部分杀毒软件或对战平台误判。**请在使用前自行了解并遵守相关赛事与平台规定**，使用风险由使用者自行承担。
+> - 原版通过 Win32 只读接口（`ReadProcessMemory`）采集，Rust 通过本机遥测采集。HUD **不修改游戏内存、不注入 DLL、不挂 Hook**。原版的跨进程读取行为仍可能被部分杀毒软件或对战平台误判。**请在使用前自行了解并遵守相关赛事与平台规定**，使用风险由使用者自行承担。
 
 ---
 
@@ -47,7 +54,7 @@
 
 ![游戏窗口化设置示例](docs/images/windowed-mode.png)
 
-### 2. 下载便携版
+### 2. 下载原版引擎便携版
 前往 [GitHub Releases](https://github.com/aaokok/mo-spectator-hud/releases) 下载 `v1.0.1` 压缩包（已采用单文件打包，解压后根目录仅有唯一主程序 `MoHud.Desktop.exe`）：
 
 | 版本 | 压缩包名称 | 约计体积 | 说明 |
@@ -106,10 +113,20 @@ cd web && npm install && cd ..
 # 2. 一键运行前后端类型检查、单元测试、编译并同步运行资产
 .\scripts\build_all.ps1
 
-# 3. 一键产出双版本单文件便携压缩包（输出至 release/）
+# 3. 可选，按运行时依赖打包两种 HUD 便携版（输出至 release/）
 .\scripts\pack_release.ps1                  # 同时构建 standalone（推荐）+ framework
 .\scripts\pack_release.ps1 -Mode standalone # 仅构建免 .NET 独立版
 ```
+
+### 可选：构建双引擎安装包
+
+单独编译 HUD 无需 Rust 源码。制作完整安装包时，将配套的 `vera20k-MO` 源码目录放在本仓库旁边，供脚本读取遥测前端和许可文件。准备好支持上述 HUD 扩展和 `MOHUD_DISPLAY_MODE` 的引擎后，在仓库根目录用 PowerShell 7 运行以下命令，将示例路径换成实际路径。
+
+```powershell
+.\tools\dual\build.ps1 -Engine "C:\build\vera20k.exe"
+```
+
+产物为 `release\dual\MO336-Dual-Setup.exe`。安装时从本机的心灵终结 3.3.6 复制资源，在游戏目录新增 `MODual` 和两个快捷方式。详见[安装、切换与卸载说明](tools/dual/使用说明.txt)。
 
 <details>
 <summary>📂 项目结构与技术文档</summary>

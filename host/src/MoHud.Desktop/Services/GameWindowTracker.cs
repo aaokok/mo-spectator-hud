@@ -90,6 +90,12 @@ public sealed class GameWindowTracker : IAsyncDisposable
 
     public void UpdateCursorRegions(IReadOnlyList<UiRect> regions)
     {
+        if (Environment.GetEnvironmentVariable("MOHUD_VERIFY_BOUNDS") == "1" && regions.Count > 0)
+        {
+            var handle = _overlay.Hwnd;
+            var area = WindowInterop.TryGetClientScreenRect(handle, Environment.ProcessId);
+            _log("HUD_BOUNDS " + System.Text.Json.JsonSerializer.Serialize(new { box = regions[^1], area }));
+        }
         lock (_regionLock)
         {
             _regions = regions;
@@ -112,7 +118,11 @@ public sealed class GameWindowTracker : IAsyncDisposable
         finally { source.Dispose(); }
     }
 
-    private void ApplyVisibilityOnUi() => _overlay.ApplyVisibility(_userVisible && !_autoHidden, _topmost);
+    private void ApplyVisibilityOnUi()
+    {
+        _overlay.ApplyVisibility(_userVisible && !_autoHidden, _topmost);
+        _lastRect = null;
+    }
 
     private async Task FollowLoopAsync(CancellationToken ct)
     {
@@ -161,7 +171,9 @@ public sealed class GameWindowTracker : IAsyncDisposable
             _autoHidden = hidden;
             ApplyVisibilityOnUi();
         }
-        if (!minimized && rect is { } bounds && bounds != _lastRect && _overlay.ApplyPhysicalBounds(bounds))
+        if (!minimized && rect is { } bounds && (bounds != _lastRect ||
+            (_overlay.IsVisible && WindowInterop.TryGetClientScreenRect(_overlay.Hwnd, Environment.ProcessId) != bounds))
+            && _overlay.ApplyPhysicalBounds(bounds))
             _lastRect = bounds;
     }
 

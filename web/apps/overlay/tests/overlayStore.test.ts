@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import catalog from '../../../../assets/data/unit_catalog.json';
 import { BuildQueueColumn } from '../src/widgets/BuildQueueColumn';
+import { WingEsportsLayout } from '../src/layouts/DefaultEsportsLayout';
 import { sortAndFilterUnits, UnitRail } from '../src/widgets/UnitRail';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { HudSnapshot, PlayerSnapshot } from '@mo-hud/shared';
@@ -167,6 +168,85 @@ describe('overlay snapshot transitions', () => {
     expect(render([], [])).toContain('fx-hero-ko');
     expect(render(['VOLKOV'], [])).not.toContain('fx-hero-ko');
     expect(render([], ['inf'])).not.toContain('fx-hero-ko');
+  });
+
+  it('anchors both rails to the viewport and leaves the native sidebar clear without geometry', () => {
+    const first = player(50, true);
+    publish(first, { players: [first, makePlayer({ index: 1, slot: 1, name: 'P2', allies_mask: 2 })] });
+    for (const designW of [1920, 2054]) {
+      const html = renderToStaticMarkup(createElement(WingEsportsLayout, {
+        snapshot: state().snapshot!, model: state().model!, control: { ...state().control, show_supers: true },
+        unitCatalog: catalog, superCatalog: null, dyingHeroes: {}, unitDeltas: {}, finishedQueues: {},
+        designW, designH: 1080
+      }));
+      const rails = Array.from(html.matchAll(/<aside [^>]*style="left:([0-9.]+)px/g), match => Number(match[1]));
+      const sidebar = designW - Math.round(designW * 0.0875);
+      expect(rails).toEqual([6, sidebar - 152 - 6]);
+      expect(html).toContain('left:' + sidebar + 'px');
+    }
+  });
+
+  it.each([
+    [1024, 768], [1280, 720], [1280, 800], [1366, 768], [1440, 900], [1600, 900],
+    [1680, 1050], [1920, 1080], [1920, 1200], [2560, 1080], [2560, 1440],
+    [2560, 1600], [3440, 1440], [3840, 2160], [2560, 1440, 1.5], [3840, 2160, 2],
+    [960, 600, 1, 2], [1280, 720, 1, 2], [1720, 720, 1, 2], [1280, 720, 1, 3]
+  ])('aligns queue and rails in frame %ix%i (case %#)', (width, height, scale = 1, zoom = 1) => {
+    const w = 168 * scale;
+    const x = width - w;
+    const top = Math.round(166 * scale);
+    const bottom = Math.round((227 + Math.floor((height / scale - 227 - 33) / 50) * 50) * scale);
+    const first = player(50, true);
+    publish(first, {
+      players: [first, makePlayer({ index: 1, slot: 1, name: 'P2', allies_mask: 2 })],
+      screen: {
+        ...snapshot(first).screen!, valid: true, canvas_verified: true, width, height,
+        view_rect: [0, 0, x, height - 32 * scale], sidebar_rect: [x, 0, w, height],
+        radar_rect: [x + 16 * scale, 49 * scale, 140 * scale, 108 * scale],
+        queue_rect: [x, top, w, bottom - top]
+      }
+    });
+    for (const dpi of [1, 1.25, 1.5]) {
+      const vw = width * zoom / dpi;
+      const vh = height * zoom / dpi;
+      const u = Math.min(vw / 1920, vh / 1080);
+      const html = renderToStaticMarkup(createElement(WingEsportsLayout, {
+        snapshot: state().snapshot!, model: state().model!, control: { ...state().control, show_supers: true },
+        unitCatalog: catalog, superCatalog: null, dyingHeroes: {}, unitDeltas: {}, finishedQueues: {},
+        designW: vw / u, designH: vh / u, localWindow: true
+      }));
+      const match = html.match(/<section [^>]*style="left:([\d.]+)px;top:([\d.]+)px;width:([\d.]+)px;height:([\d.]+)px/);
+      expect(match).toBeTruthy();
+      const [l, t, qw, qh] = match!.slice(1).map(n => Number(n) * u * dpi);
+      for (const diff of [l - x * zoom, t - top * zoom, l + qw - width * zoom, t + qh - bottom * zoom]) {
+        expect(Math.abs(diff)).toBeLessThan(1);
+      }
+      const rails = Array.from(html.matchAll(/<aside [^>]*style="left:([0-9.]+)px/g), m => Number(m[1]));
+      expect(rails[0]).toBe(6);
+      expect(rails[1] + 152 + 6).toBeCloseTo(l / (u * dpi));
+    }
+  });
+
+  it('hides just the queue on Esc and restores it even on the same tick', () => {
+    function render(menu_open: boolean, hide_queue_on_menu = true) {
+      publish(player(50, true), { menu_open, paused: true });
+      const model = state().model!;
+      const common = {
+        players: model.teams[0].players, perTeam: 1, variant: 'wing' as const, catalog,
+        control: { ...state().control, hide_queue_on_menu }, leftPx: 0, topPx: 0, widthPx: 180, heightPx: 500
+      };
+      const rail = renderToStaticMarkup(createElement(UnitRail, {
+        ...common, side: 'left', superCatalog: null, dyingHeroes: {}, unitDeltas: {}
+      }));
+      expect(rail).toContain('VOLKOV');
+      return renderToStaticMarkup(createElement(BuildQueueColumn, {
+        ...common, menuOpen: model.menuOpen, stolenTechEnabled: false, finishedQueues: {}
+      }));
+    }
+    expect(render(false)).toContain('APOC');
+    expect(render(true)).toBe('');
+    expect(render(true, false)).toContain('APOC');
+    expect(render(false)).toContain('APOC');
   });
 
   it('applies the same settings to queue heads, following items and chosen icons', () => {

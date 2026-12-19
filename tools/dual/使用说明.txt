@@ -1,0 +1,18 @@
+心灵终结 3.3.6 双引擎 HUD  ·  Windows x64 测试版
+
+退出游戏、启动器和托盘里的旧 HUD。双击安装包，选择游戏目录里的 MentalOmegaClient.exe。
+安装包若已放在该目录，会直接安装。预留 3 GB 空间。需要系统已装 Edge WebView2 和 .NET Framework 4.8。
+不包含原版游戏，安装时从本机复制。安装只新增 MODual 文件夹和两个快捷方式。
+
+心灵终结（原版）    使用原来的启动器和游戏设置。联机、战役请选择此入口。
+心灵终结（Rust）    使用独立的官方启动器副本，仅支持本地遭遇战和观战。不要在此副本执行官方更新。
+切换引擎时先退出当前游戏和启动器。双击另一个快捷方式即可，HUD 自动切换，双击托盘图标打开控制台。
+若已有旧版 HUD 在运行，请先从托盘退出。使用模拟或回放时，先切回实机模式。
+直接使用原有 MentalOmegaClient.exe 仍可正常启动，不会自动拉起 HUD。
+
+两个启动器分别保存设置。Rust 首次默认无边框窗口。选项中调整游戏分辨率，勿混淆客户端分辨率。
+建议窗口化或无边框窗口。全屏使用显示器桌面分辨率。Rust 自定义地图放在 MODual\Rust\Maps\Custom。
+查看启动记录请打开 MODual\Rust\MOBridge.log。如遇异常可查看 MODual\Rust\logs\ra2.log。
+移动游戏目录、更新或卸载前，请先退出游戏、客户端及 HUD。移走两个快捷方式和 MODual 文件夹即可还原。
+重装前可备份 MODual\HUD\data、MODual\Rust\Maps\Custom、MODual\Rust\RA2MO.ini 和 ddraw.ini。
+这是本机测试构建，未做联机、战役或公开发行验证。

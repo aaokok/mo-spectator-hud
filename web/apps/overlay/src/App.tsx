@@ -25,6 +25,7 @@ export const App: React.FC = () => {
   const setCatalogs = useOverlayStore(s => s.setCatalogs);
 
   const [viewport, setViewport] = useState({ w: window.innerWidth, h: window.innerHeight });
+  const [client, setClient] = useState<{ w: number; h: number }>();
   const [stale, setStale] = useState(false);
 
   const params = useMemo(() => new URLSearchParams(window.location.search), []);
@@ -33,6 +34,21 @@ export const App: React.FC = () => {
   const reportCursorRegions = params.get('cursorregions') === '1';
   const noCursor = params.get('nocursor') === '1';
   const darkBg = params.get('bg') === 'dark';
+
+  useEffect(() => {
+    if (!isLocalWindow) return;
+    const webview = (window as Window & { chrome?: { webview?: EventTarget } }).chrome?.webview;
+    if (!webview) return;
+    // WebView2 rounds innerWidth to CSS pixels, losing up to two physical
+    // pixels at fractional DPI. The desktop tracker knows the exact client.
+    const onSize = (event: Event) => {
+      const msg = (event as MessageEvent).data;
+      if (msg?.type === 'hud-client-size' && msg.width > 0 && msg.height > 0)
+        setClient({ w: msg.width, h: msg.height });
+    };
+    webview.addEventListener('message', onSize);
+    return () => webview.removeEventListener('message', onSize);
+  }, [isLocalWindow]);
 
   useEffect(() => {
     const onResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
@@ -108,9 +124,12 @@ export const App: React.FC = () => {
   const showHud = Boolean(snapshot?.ok && model && !observerBlocked);
 
   // 对齐原项目 overlay 缩放：设计容器直接铺满窗口（W/u × H/u），避免非 16:9 双重留边错位
-  const u = Math.min(Math.max(320, viewport.w) / 1920, Math.max(240, viewport.h) / 1080);
-  const designW = Math.max(320, viewport.w) / u;
-  const designH = Math.max(240, viewport.h) / u;
+  const size = client && snapshot?.screen?.queue_rect
+    ? { w: client.w / window.devicePixelRatio, h: client.h / window.devicePixelRatio }
+    : viewport;
+  const u = Math.min(Math.max(320, size.w) / 1920, Math.max(240, size.h) / 1080);
+  const designW = Math.max(320, size.w) / u;
+  const designH = Math.max(240, size.h) / u;
   const LayoutComponent = resolveLayout(control.layout_id).Component;
 
   return (
@@ -143,6 +162,7 @@ export const App: React.FC = () => {
             finishedQueues={finishedQueues}
             designW={designW}
             designH={designH}
+            localWindow={isLocalWindow}
           />
         </div>
       )}

@@ -64,6 +64,8 @@ public sealed record ScreenLayout
     [JsonPropertyName("sidebar_side")] public int SidebarSide { get; init; } = 1;
     [JsonPropertyName("view_rect")] public int[] ViewRect { get; init; } = [0, 0, 0, 0];
     [JsonPropertyName("sidebar_rect")] public int[] SidebarRect { get; init; } = [0, 0, 0, 0];
+    [JsonPropertyName("queue_rect"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int[]? QueueRect { get; init; }
     [JsonPropertyName("window_rect")] public int[] WindowRect { get; init; } = [0, 0, 0, 0];
     [JsonPropertyName("sidebar_surface")] public int[] SidebarSurface { get; init; } = [0, 0];
     [JsonPropertyName("radar_rect")] public int[] RadarRect { get; init; } = [0, 0, 0, 0];

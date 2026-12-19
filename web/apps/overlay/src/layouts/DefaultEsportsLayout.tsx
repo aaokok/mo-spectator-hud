@@ -16,6 +16,7 @@ export interface HudLayoutProps {
   finishedQueues: Record<string, number>;
   designW: number;
   designH: number;
+  localWindow?: boolean;
 }
 
 export interface HudLayoutDefinition {
@@ -109,13 +110,18 @@ function createThemedLayout(variant: HudThemeVariant): React.FC<HudLayoutProps> 
     dyingHeroes,
     finishedQueues,
     designW,
-    designH
+    designH,
+    localWindow
   }) => {
     const screen = snapshot.screen;
     const canvas = resolveEffectiveCanvasSize(screen);
     const hasGeom = canvas.valid;
-    const aspect = hasGeom ? canvas.width / canvas.height : 16 / 9;
-    const game = fitRect(designW, designH, aspect);
+    const queue = hasGeom ? screen?.queue_rect : undefined;
+    // The desktop window follows the client directly. Fit the game only for
+    // separate broadcast/preview canvases or legacy memory layouts.
+    const game = hasGeom && !(localWindow && queue)
+      ? fitRect(designW, designH, canvas.width / canvas.height)
+      : { x: 0, y: 0, w: designW, h: designH };
 
     let viewLeft = game.x;
     let viewTop = game.y;
@@ -137,16 +143,25 @@ function createThemedLayout(variant: HudThemeVariant): React.FC<HudLayoutProps> 
       viewW = vr && vr[2] > 0 ? vr[2] * k : game.w - 168 * k;
       viewH = vr && vr[3] > 0 ? vr[3] * k : game.h - 32 * k;
 
-      const rawSideX = sr && sr[2] > 0 ? sr[0] : canvas.width - 168;
-      const rawSideW = sr && sr[2] > 0 ? sr[2] : 168;
-      const rawSideY = sr && sr[1] > 0 ? sr[1] : 158;
-      const radarBottom = rr && rr[3] > 0 ? rr[1] + rr[3] : 0;
-      const safeTopGamePx = Math.max(rawSideY, radarBottom, 158);
+      if (queue) {
+        // VERA reports the complete usable rectangle between radar and footer.
+        // Keep the same pixel scale on both axes even if WebView rounds its height.
+        qLeft = game.x + queue[0] * k;
+        qTop = game.y + queue[1] * k;
+        qW = queue[2] * k;
+        qH = queue[3] * k;
+      } else {
+        const rawSideX = sr && sr[2] > 0 ? sr[0] : canvas.width - 168;
+        const rawSideW = sr && sr[2] > 0 ? sr[2] : 168;
+        const rawSideY = sr && sr[1] > 0 ? sr[1] : 158;
+        const radarBottom = rr && rr[3] > 0 ? rr[1] + rr[3] : 0;
+        const safeTopGamePx = Math.max(rawSideY, radarBottom, 158);
 
-      qLeft = game.x + rawSideX * k;
-      qW = rawSideW * k;
-      qTop = game.y + safeTopGamePx * k + 6;
-      qH = Math.max(100, game.y + game.h - qTop - 16);
+        qLeft = game.x + rawSideX * k;
+        qW = rawSideW * k;
+        qTop = game.y + safeTopGamePx * k + 6;
+        qH = Math.max(100, game.y + game.h - qTop - 16);
+      }
     }
 
     const msgW = control.yield_top_left
@@ -156,8 +171,8 @@ function createThemedLayout(variant: HudThemeVariant): React.FC<HudLayoutProps> 
     const barTop = game.y;
     const barW = Math.max(220, viewW - msgW);
 
-    const railGap = 14;
-    const railTop = barTop + barH + railGap;
+    const railGap = hasGeom && !queue ? 14 : 6;
+    const railTop = barTop + barH + 14;
     const railAvail = Math.max(120, viewTop + viewH - railTop - 18);
     const railCap = Math.round(game.h * RAIL_MAX_FRAC);
     const railH = Math.max(120, Math.min(Math.round(railAvail * RAIL_FILL), railCap));

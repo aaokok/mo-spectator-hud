@@ -110,7 +110,7 @@ export const ConsoleShell: React.FC<ConsoleShellProps> = ({
                   : 'border-transparent bg-slate-200/70 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
-              实机内存
+              {status?.feed_mode === 'vera' ? 'Rust 遥测' : '实机'}
             </button>
             <button
               type="button"
@@ -159,7 +159,7 @@ export const ConsoleShell: React.FC<ConsoleShellProps> = ({
                   status.feed_mode === 'mock'
                     ? `Mock ${status.mock_per_team}v${status.mock_per_team}`
                     : status.game_attached
-                      ? `gamemd.exe (PID ${status.game_pid})`
+                      ? `${status.feed_mode === 'vera' ? 'vera20k' : 'gamemd'}.exe (PID ${status.game_pid})`
                       : '等待游戏启动'
                 }
               />

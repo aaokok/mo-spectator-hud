@@ -82,7 +82,7 @@ public partial class App : System.Windows.Application
 
         _overlayWindow.Show();
         _tracker.Start();
-        _controlWindow.ShowAndFocus();
+        if (!args.Contains("--tray", StringComparer.OrdinalIgnoreCase)) _controlWindow.ShowAndFocus();
         logStore.Add($"MO Spectator HUD v{MoHud.Contracts.AppVersion.Current} 启动完成 (端口 {port})");
     }
 

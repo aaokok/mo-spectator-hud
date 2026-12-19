@@ -20,6 +20,8 @@ public sealed class ProductionCollector
         "TickTrapSpawn"
     };
 
+    internal static bool IsHiddenCameo(string id) => HiddenCameoSupers.Contains(id);
+
     private readonly Dictionary<uint, string> _typeIdCache = [];
     private readonly Dictionary<uint, SwTypeMeta> _swTypeCache = [];
     private readonly Dictionary<uint, (uint Owner, uint Type, int Start, int Total)> _drainDurationCache = [];
@@ -239,7 +241,7 @@ public sealed class ProductionCollector
             !reader.TryReadByte(typePtr + YrOffsets.SwTypeUseChargeDrain, out byte useCd) ||
             !reader.TryReadByte(typePtr + YrOffsets.SwTypeManualControl, out byte manual))
             return null;
-        var meta = new SwTypeMeta(id, recharge, useCd != 0, manual != 0, HiddenCameoSupers.Contains(id));
+        var meta = new SwTypeMeta(id, recharge, useCd != 0, manual != 0, IsHiddenCameo(id));
         _swTypeCache[typePtr] = meta;
         return meta;
     }
