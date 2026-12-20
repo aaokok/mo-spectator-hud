@@ -21,9 +21,9 @@
 </div>
 
 > [!IMPORTANT]
-> **双引擎开发分支** · 下方的 v1.0.1 发布包仅支持原版。请按[源码构建](#源码构建)编译本分支。
+> **双引擎开发分支** · 下方的 v1.0.1 发布包仅支持原版。本分支只维护独立的 HUD 源码，不自动编译或发布。如需使用，请按[源码构建](#源码构建)手动编译。
 >
-> 运行一次 `MoHud.Desktop.exe` 即可。实机模式自动识别原版 `gamemd.exe` 和 Rust `vera20k.exe`，切换游戏引擎时无需重启 HUD。模拟和回放模式需手动切回实机。
+> 需要观战时，请自行启动 `MoHud.Desktop.exe`。启动后会打开控制台。实机模式自动识别原版 `gamemd.exe` 和 Rust `vera20k.exe`，切换游戏引擎时无需重启 HUD。模拟和回放模式需手动切回实机。
 >
 > Rust 数据源支持本地遭遇战和观战。请使用启用 `telemetry-dashboard` 并提供 HUD 扩展的 VERA20K 构建，在启动游戏时开启本机遥测（`VERA_TELEMETRY_ADDR=127.0.0.1:0`）。HUD 通过本机 WebSocket 读取遥测协议 v32，使用 `houses[].hud`、`session.menu_open` 和 `session.hud_layout` 显示单位、支援技能、菜单状态和生产队列。编译 HUD 无需 Rust 源码。
 
