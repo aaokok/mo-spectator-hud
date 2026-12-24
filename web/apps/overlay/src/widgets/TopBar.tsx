@@ -10,6 +10,8 @@ interface TopBarProps {
   leftPx: number;
   topPx: number;
   widthPx: number;
+  scale?: number;
+  ignoreVisibility?: boolean;
 }
 
 /** 轻量资金平滑插值组件（240ms 柔和滚动，零布局抖动） */
@@ -40,8 +42,87 @@ const SmoothCash: React.FC<{ value: number }> = ({ value }) => {
   return <span>${shown.toLocaleString('en-US')}</span>;
 };
 
+/** 通用电力状态徽章（位于选手名下方蓝框区，含低电红警高亮与细电量条） */
+const PowerBadge: React.FC<{
+  player: PlayerView;
+  size: 'lg' | 'md' | 'sm' | 'xs';
+  showBar?: boolean;
+}> = ({ player, size, showBar = true }) => {
+  const lowPower = player.lowPower;
+  const ratio = player.powerCap > 0 ? Math.min(1, Math.max(0, player.powerUsed / player.powerCap)) : lowPower ? 1 : 0;
+  const sizeCls =
+    size === 'lg'
+      ? 'text-[13px] leading-[17px] px-2 py-[2px] rounded-[5px]'
+      : size === 'md'
+        ? 'text-[12px] leading-[15px] px-1.5 py-[1px] rounded-[5px]'
+        : size === 'sm'
+          ? 'text-[11.5px] leading-[14px] px-1.5 py-[1px] rounded-[4px]'
+          : 'text-[10.5px] leading-[13px] px-1 py-[1px] rounded-[4px]';
+
+  return (
+    <span
+      className={`relative inline-flex items-center gap-1 overflow-hidden border font-mono font-bold tracking-tight whitespace-nowrap ${sizeCls} ${
+        lowPower
+          ? 'border-rose-300/90 bg-rose-700/80 text-white shadow-[0_0_8px_rgba(244,63,94,0.35)]'
+          : 'border-sky-300/35 bg-black/52 text-slate-100'
+      }`}
+    >
+      <span className={`text-[11px] leading-none ${lowPower ? 'text-rose-200' : 'text-amber-300'}`}>⚡︎</span>
+      <span>
+        {player.powerUsed}/{player.powerCap}
+      </span>
+      {showBar && (
+        <span className="absolute inset-x-0 bottom-0 h-[2px] bg-white/10 pointer-events-none">
+          <i
+            className={`block h-full transition-all duration-300 ${
+              lowPower ? 'bg-rose-300' : ratio > 0.85 ? 'bg-amber-300' : 'bg-sky-400'
+            }`}
+            style={{ width: `${Math.round(ratio * 100)}%` }}
+          />
+        </span>
+      )}
+    </span>
+  );
+};
+
+/** 醒目大号资金块（位于内侧靠近中央比分舱的红框主视觉区，左右镜像对称） */
+const ProminentCashBox: React.FC<{
+  cash: number;
+  size: 'xl' | 'lg' | 'md';
+  variant: HudThemeVariant;
+}> = ({ cash, size, variant }) => {
+  const sizeCls =
+    size === 'xl'
+      ? 'h-[44px] min-w-[122px] px-3.5 text-[23px] rounded-[8px]'
+      : size === 'lg'
+        ? 'h-[38px] min-w-[100px] px-2.5 text-[18px] rounded-[7px]'
+        : 'h-[34px] min-w-[88px] px-2 text-[15.5px] rounded-[6px]';
+
+  const surfaceCls =
+    variant === 'floating'
+      ? 'border-emerald-400/32 bg-black/48 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+      : variant === 'classic'
+        ? 'border-emerald-300/35 bg-black/58 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]'
+        : 'border-emerald-400/32 bg-black/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_2px_10px_rgba(0,0,0,0.28)]';
+
+  return (
+    <div
+      className={`relative z-10 flex shrink-0 items-center justify-center gap-1.5 border font-mono font-extrabold leading-none tracking-tight tabular-nums text-emerald-50 ${sizeCls} ${surfaceCls}`}
+    >
+      <span
+        className={`rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)] ${
+          size === 'xl' ? 'h-[7px] w-[7px]' : 'h-[6px] w-[6px]'
+        }`}
+      />
+      <span className="drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+        <SmoothCash value={cash} />
+      </span>
+    </div>
+  );
+};
+
 /* ============================================================
-   方案 A：现代赛事极简翼形（清晰半透 + 选手专属底色条 + 中央不上色）
+   方案 A：现代赛事极简翼形（清晰半透 + 选手专属底色条 + 内侧大号资金 + 名下电力）
    ============================================================ */
 const WingPlayerChip: React.FC<{
   player: PlayerView;
@@ -50,12 +131,11 @@ const WingPlayerChip: React.FC<{
   tight: boolean;
 }> = ({ player, align, compact, tight }) => {
   const isRight = align === 'right';
-  const lowPower = player.lowPower;
 
   return (
     <div
       className={`relative flex flex-1 items-center min-w-0 overflow-hidden pb-[5px] ${
-        compact ? 'px-3 gap-2' : 'px-5 gap-3'
+        tight ? 'px-2.5 gap-1.5' : compact ? 'px-3 gap-2.5' : 'px-5 gap-3'
       } ${isRight ? 'flex-row-reverse text-right border-l border-white/12' : 'flex-row text-left border-r border-white/12'} ${
         player.defeated ? 'opacity-45 grayscale' : ''
       }`}
@@ -81,52 +161,44 @@ const WingPlayerChip: React.FC<{
             src={player.flagUrl}
             alt={player.factionCn}
             className={`relative z-10 block shrink-0 rounded-[2px] pixelated drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] ${
-              compact ? 'w-[38px] h-[20px]' : 'w-[50px] h-[26px]'
+              compact ? 'w-[36px] h-[19px]' : 'w-[48px] h-[25px]'
             }`}
           />
         ) : (
-          <div className={`relative z-10 shrink-0 rounded-xs bg-slate-800/70 ${compact ? 'w-[38px] h-[20px]' : 'w-[50px] h-[26px]'}`} />
+          <div className={`relative z-10 shrink-0 rounded-xs bg-slate-800/70 ${compact ? 'w-[36px] h-[19px]' : 'w-[48px] h-[25px]'}`} />
         ))}
 
-      <div className={`relative z-10 flex flex-col gap-1 min-w-0 ${isRight ? 'items-end' : 'items-start'}`}>
+      {/* 外侧：选手名 + 蓝框电力情况 */}
+      <div className={`relative z-10 flex flex-1 flex-col gap-1 min-w-0 ${isRight ? 'items-end' : 'items-start'}`}>
         <div
           className={`max-w-full truncate font-extrabold text-white leading-[1.1] tracking-wide drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] ${
-            tight ? 'text-[13px]' : compact ? 'text-[14px]' : 'text-[17px]'
+            tight ? 'text-[12.5px]' : compact ? 'text-[14px]' : 'text-[17px]'
           }`}
         >
           {player.displayName}
         </div>
-        <div className={`flex items-center gap-1.5 whitespace-nowrap ${isRight ? 'flex-row-reverse' : 'flex-row'}`}>
-          <span
-            className={`inline-flex items-center gap-1 rounded-[5px] border font-mono font-bold tracking-tight ${
-              compact ? 'text-[12px] leading-[16px] px-1.5 py-[1px]' : 'text-[13px] leading-[17px] px-2 py-[1px]'
-            } ${
-              lowPower
-                ? 'border-rose-300/85 bg-rose-700/75 text-white'
-                : 'border-white/20 bg-black/50 text-slate-100'
-            }`}
-          >
-            <span className={`text-[11px] leading-none ${lowPower ? 'text-rose-200' : 'text-amber-300'}`}>⚡︎</span>
-            <span>
-              {player.powerUsed}/{player.powerCap}
+        {tight ? (
+          <div className={`flex items-center gap-1 whitespace-nowrap ${isRight ? 'flex-row-reverse' : 'flex-row'}`}>
+            <span className="inline-flex items-center gap-1 rounded-[4px] border border-emerald-400/35 bg-black/58 px-1.5 py-[1px] font-mono text-[12px] font-extrabold leading-[15px] text-emerald-100">
+              <SmoothCash value={player.cash} />
             </span>
-          </span>
-          <span
-            className={`inline-flex items-center gap-1 rounded-[5px] border border-white/20 bg-black/50 font-mono font-bold tracking-tight text-slate-100 ${
-              compact ? 'text-[12px] leading-[16px] px-1.5 py-[1px]' : 'text-[13px] leading-[17px] px-2 py-[1px]'
-            }`}
-          >
-            <span className="text-[10px] leading-none text-emerald-400">●</span>
-            <SmoothCash value={player.cash} />
-          </span>
-        </div>
+            <PowerBadge player={player} size="xs" showBar={false} />
+          </div>
+        ) : (
+          <PowerBadge player={player} size={compact ? 'md' : 'lg'} />
+        )}
       </div>
+
+      {/* 内侧红框：大号醒目资金显示（贴近中央比分舱，左右镜像对称） */}
+      {!tight && (
+        <ProminentCashBox cash={player.cash} size={compact ? 'lg' : 'xl'} variant="wing" />
+      )}
     </div>
   );
 };
 
 /* ============================================================
-   方案 C：轻透清晰悬浮（三段式镂空顶栏，视野遮挡最低）
+   方案 C：轻透清晰悬浮（三段式镂空顶栏 + 内侧大号资金 + 名下电力）
    ============================================================ */
 const FloatingPlayerIsland: React.FC<{
   player: PlayerView;
@@ -134,13 +206,12 @@ const FloatingPlayerIsland: React.FC<{
   compact: boolean;
 }> = ({ player, align, compact }) => {
   const isRight = align === 'right';
-  const lowPower = player.lowPower;
 
   return (
     <div
       data-hud-panel="1"
-      className={`relative flex items-center h-[58px] rounded-[10px] border border-white/24 bg-[#080c12]/[0.54] backdrop-blur-[2px] shadow-[0_6px_18px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.12)] overflow-hidden ${
-        compact ? 'px-2.5 gap-2 max-w-[260px]' : 'px-3.5 gap-2.5 min-w-[236px]'
+      className={`relative flex items-center h-[60px] rounded-[10px] border border-white/24 bg-[#080c12]/[0.54] backdrop-blur-[2px] shadow-[0_6px_18px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.12)] overflow-hidden ${
+        compact ? 'px-2.5 gap-2 max-w-[290px]' : 'px-3.5 gap-3 min-w-[306px]'
       } ${isRight ? 'flex-row-reverse text-right' : 'flex-row text-left'} ${player.defeated ? 'opacity-45 grayscale' : ''}`}
       style={isRight ? { borderRightWidth: 5, borderRightColor: player.colorHex } : { borderLeftWidth: 5, borderLeftColor: player.colorHex }}
       title={`${player.displayName} · ${player.factionCn}`}
@@ -155,38 +226,31 @@ const FloatingPlayerIsland: React.FC<{
           src={player.flagUrl}
           alt={player.factionCn}
           className={`relative z-10 block shrink-0 rounded-[2px] pixelated drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] ${
-            compact ? 'w-[34px] h-[18px]' : 'w-[42px] h-[22px]'
+            compact ? 'w-[32px] h-[17px]' : 'w-[42px] h-[22px]'
           }`}
         />
       )}
 
-      <div className={`relative z-10 flex flex-col gap-[3px] min-w-0 ${isRight ? 'items-end' : 'items-start'}`}>
-        <div className="max-w-full truncate text-[15px] font-extrabold leading-[1.1] text-white drop-shadow-[0_1px_3px_#000]">
+      {/* 外侧：选手名 + 电力 */}
+      <div className={`relative z-10 flex flex-1 flex-col gap-[3px] min-w-0 ${isRight ? 'items-end' : 'items-start'}`}>
+        <div
+          className={`max-w-full truncate font-extrabold leading-[1.1] text-white drop-shadow-[0_1px_3px_#000] ${
+            compact ? 'text-[13.5px]' : 'text-[15.5px]'
+          }`}
+        >
           {player.displayName}
         </div>
-        <div className={`flex items-center gap-1.5 whitespace-nowrap ${isRight ? 'flex-row-reverse' : 'flex-row'}`}>
-          <span
-            className={`inline-flex items-center gap-1 rounded-[4px] px-1.5 py-[1px] font-mono text-[12px] font-bold leading-[15px] ${
-              lowPower ? 'border border-rose-300/85 bg-rose-700/80 text-white' : 'bg-black/48 text-slate-100'
-            }`}
-          >
-            <span className={`text-[10px] leading-none ${lowPower ? 'text-rose-200' : 'text-amber-300'}`}>⚡︎</span>
-            <span>
-              {player.powerUsed}/{player.powerCap}
-            </span>
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-[4px] bg-black/48 px-1.5 py-[1px] font-mono text-[12px] font-bold leading-[15px] text-slate-100">
-            <span className="text-[9px] leading-none text-emerald-400">●</span>
-            <SmoothCash value={player.cash} />
-          </span>
-        </div>
+        <PowerBadge player={player} size={compact ? 'xs' : 'sm'} />
       </div>
+
+      {/* 内侧：大号资金块 */}
+      <ProminentCashBox cash={player.cash} size={compact ? 'md' : 'lg'} variant="floating" />
     </div>
   );
 };
 
 /* ============================================================
-   经典通栏版（同步升级清晰半透，保留原 88px 结构）
+   经典通栏版（同步升级清晰半透 + 内侧大号资金 + 名下电力）
    ============================================================ */
 const ClassicPlayerChip: React.FC<{
   player: PlayerView;
@@ -194,23 +258,14 @@ const ClassicPlayerChip: React.FC<{
   density: 'roomy' | 'normal' | 'dense' | 'tight';
 }> = ({ player, align, density }) => {
   const isRight = align === 'right';
-  const lowPower = player.lowPower;
 
   const flagSize =
-    density === 'roomy' ? 'w-[56px] h-[29px]' : density === 'dense' ? 'w-[38px] h-[20px]' : 'w-[48px] h-[25px]';
+    density === 'roomy' ? 'w-[54px] h-[28px]' : density === 'dense' ? 'w-[36px] h-[19px]' : 'w-[46px] h-[24px]';
   const nameSize =
-    density === 'roomy' ? 'text-[19px]' : density === 'dense' ? 'text-[14px]' : density === 'tight' ? 'text-[13px]' : 'text-[17px]';
-  const boxSize =
-    density === 'roomy'
-      ? 'text-[16px] leading-[22px] px-[9px]'
-      : density === 'dense'
-        ? 'text-[12px] leading-[17px] px-[5px]'
-        : density === 'tight'
-          ? 'text-[11px] leading-[15px] px-[4px]'
-          : 'text-[15px] leading-[20px] px-[8px]';
+    density === 'roomy' ? 'text-[19px]' : density === 'dense' ? 'text-[14px]' : density === 'tight' ? 'text-[12.5px]' : 'text-[16.5px]';
   const chipPad =
     density === 'roomy'
-      ? 'flex-none px-5 py-2 gap-3'
+      ? 'flex-1 px-5 py-2 gap-3.5'
       : density === 'dense'
         ? 'flex-1 px-2.5 py-1.5 gap-2'
         : density === 'tight'
@@ -247,37 +302,51 @@ const ClassicPlayerChip: React.FC<{
           <div className={`relative z-10 shrink-0 rounded-xs bg-slate-800/75 ${flagSize}`} />
         ))}
 
-      <div className={`relative z-10 flex flex-col gap-1 min-w-0 ${isRight ? 'items-end' : 'items-start'}`}>
+      {/* 外侧：选手名 + 电力 */}
+      <div className={`relative z-10 flex flex-1 flex-col gap-1.5 min-w-0 ${isRight ? 'items-end' : 'items-start'}`}>
         <div className={`max-w-full truncate font-bold text-white leading-[1.15] tracking-wide drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] ${nameSize}`}>
           {player.displayName}
         </div>
-        <div className={`flex flex-col gap-0.5 whitespace-nowrap ${isRight ? 'items-end' : 'items-start'}`}>
-          <span
-            className={`inline-flex items-center gap-1.5 rounded border font-mono font-bold tracking-tight ${boxSize} ${
-              lowPower ? 'border-rose-300/90 bg-rose-700/72 text-white' : 'border-white/20 bg-black/50 text-slate-100'
-            }`}
-          >
-            <span className={`text-[12px] leading-none ${lowPower ? 'text-rose-200' : 'text-amber-300'}`}>⚡︎</span>
-            <span>
-              {player.powerUsed}/{player.powerCap}
+        {density === 'tight' ? (
+          <div className={`flex flex-col gap-0.5 whitespace-nowrap ${isRight ? 'items-end' : 'items-start'}`}>
+            <span className="inline-flex items-center gap-1 rounded border border-emerald-400/35 bg-black/58 px-1.5 py-[1px] font-mono text-[12px] font-extrabold leading-[15px] text-emerald-100">
+              <SmoothCash value={player.cash} />
             </span>
-          </span>
-          <span
-            className={`inline-flex items-center gap-1.5 rounded border border-white/20 bg-black/50 font-mono font-bold tracking-tight text-slate-100 ${boxSize}`}
-          >
-            <span className="text-[11px] leading-none text-emerald-400">●</span>
-            <SmoothCash value={player.cash} />
-          </span>
-        </div>
+            <PowerBadge player={player} size="xs" showBar={false} />
+          </div>
+        ) : (
+          <PowerBadge player={player} size={density === 'dense' ? 'sm' : 'lg'} />
+        )}
       </div>
+
+      {/* 内侧：大号资金块 */}
+      {density !== 'tight' && (
+        <ProminentCashBox
+          cash={player.cash}
+          size={density === 'roomy' ? 'xl' : density === 'dense' ? 'md' : 'lg'}
+          variant="classic"
+        />
+      )}
     </div>
   );
 };
 
-export const TopBar: React.FC<TopBarProps> = ({ model, control, variant, leftPx, topPx, widthPx }) => {
+export const TopBar: React.FC<TopBarProps> = ({
+  model,
+  control,
+  variant,
+  leftPx,
+  topPx,
+  widthPx,
+  scale = 1,
+  ignoreVisibility = false
+}) => {
   const perTeam = Math.max(1, model.perTeam);
   const modePill = control.mode_label.trim() || (model.ffa ? 'FFA' : `${model.teamSizes[0]}V${model.teamSizes[1]}`);
   const titleText = control.match_name.trim() || model.mapName;
+  const showScoreCenter = ignoreVisibility || control.show_score;
+  const scaleStyle: React.CSSProperties =
+    scale !== 1 ? { transform: `scale(${scale})`, transformOrigin: 'top left' } : {};
 
   /* ---------- 方案 A：现代赛事极简翼形（居中悬浮 + 清晰半透 + 选手专属底色条 + 中央不上色） ---------- */
   if (variant === 'wing') {
@@ -290,7 +359,7 @@ export const TopBar: React.FC<TopBarProps> = ({ model, control, variant, leftPx,
     return (
       <div
         className="absolute flex justify-center pointer-events-none"
-        style={{ left: leftPx, top: topPx + 6, width: widthPx }}
+        style={{ left: leftPx, top: topPx + 6, width: widthPx, ...scaleStyle }}
       >
         <header
           data-hud-panel="1"
@@ -310,7 +379,7 @@ export const TopBar: React.FC<TopBarProps> = ({ model, control, variant, leftPx,
           {/* 中央比分舱（底部干净不上色） */}
           <div
             className={`flex flex-none items-center gap-3.5 px-5 bg-gradient-to-b from-[#04070c]/[0.68] to-[#0a0f18]/[0.56] border-x border-white/14 ${
-              control.show_score ? '' : 'invisible'
+              showScoreCenter ? '' : 'invisible'
             }`}
           >
             <span className="min-w-[30px] text-center font-mono text-[28px] font-extrabold leading-none text-[#ffd166] drop-shadow-[0_0_10px_rgba(255,209,102,0.38)]">
@@ -354,7 +423,7 @@ export const TopBar: React.FC<TopBarProps> = ({ model, control, variant, leftPx,
     return (
       <div
         className="absolute flex items-start justify-center gap-3.5 px-3 pointer-events-none"
-        style={{ left: leftPx, top: topPx + 8, width: widthPx }}
+        style={{ left: leftPx, top: topPx + 8, width: widthPx, ...scaleStyle }}
       >
         <div className="flex items-center gap-2 min-w-0">
           {model.teams[0].players.map(p => (
@@ -365,7 +434,7 @@ export const TopBar: React.FC<TopBarProps> = ({ model, control, variant, leftPx,
         <div
           data-hud-panel="1"
           className={`flex flex-none items-center gap-3 h-[58px] px-4 rounded-full border border-white/24 bg-[#06090e]/[0.58] backdrop-blur-[2px] shadow-[0_6px_18px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] ${
-            control.show_score ? '' : 'invisible'
+            showScoreCenter ? '' : 'invisible'
           }`}
         >
           <span className="min-w-[24px] text-center font-mono text-[24px] font-extrabold leading-none text-[#ffd166]">
@@ -411,7 +480,7 @@ export const TopBar: React.FC<TopBarProps> = ({ model, control, variant, leftPx,
     <header
       data-hud-panel="1"
       className="absolute flex items-stretch h-[88px] bg-[#090c10]/[0.62] backdrop-blur-[2px] border-b border-white/18 shadow-[0_8px_24px_rgba(0,0,0,0.45)] overflow-hidden pointer-events-none"
-      style={{ left: leftPx, top: topPx, width: widthPx }}
+      style={{ left: leftPx, top: topPx, width: widthPx, ...scaleStyle }}
     >
       <div className="flex flex-1 min-w-0 justify-start">
         {model.teams[0].players.map(p => (
@@ -421,7 +490,7 @@ export const TopBar: React.FC<TopBarProps> = ({ model, control, variant, leftPx,
 
       <div
         className={`flex flex-none items-center gap-4 px-5 bg-gradient-to-b from-[#06080b]/[0.72] to-[#06080b]/[0.58] border-x border-white/14 ${
-          control.show_score ? '' : 'invisible'
+          showScoreCenter ? '' : 'invisible'
         }`}
       >
         <span className="min-w-[34px] text-center font-mono text-[30px] font-bold leading-none text-[#ffd166] drop-shadow-[0_0_12px_rgba(255,209,102,0.38)]">

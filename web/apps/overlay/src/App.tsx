@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { hudApi, type ControlState, type HudSnapshot, type UiRect } from '@mo-hud/shared';
 import { useOverlayStore } from './store/useOverlayStore';
+import { resolveEffectRuntime } from './effects/effectStyle';
 import { resolveLayout } from './layouts/DefaultEsportsLayout';
 import { OverlayChrome } from './widgets/OverlayChrome';
 
@@ -17,6 +18,7 @@ export const App: React.FC = () => {
   const dyingHeroes = useOverlayStore(s => s.dyingHeroes);
   const finishedQueues = useOverlayStore(s => s.finishedQueues);
   const pruneExpiredEffects = useOverlayStore(s => s.pruneExpiredEffects);
+  const triggerDemoEffect = useOverlayStore(s => s.triggerDemoEffect);
 
   const setSnapshot = useOverlayStore(s => s.setSnapshot);
   const setConnected = useOverlayStore(s => s.setConnected);
@@ -30,6 +32,7 @@ export const App: React.FC = () => {
   const params = useMemo(() => new URLSearchParams(window.location.search), []);
   const isLocalWindow = params.get('local') === '1';
   const isPreviewFrame = params.get('preview') === '1';
+  const isEditorMode = params.get('editor') === '1';
   const reportCursorRegions = params.get('cursorregions') === '1';
   const noCursor = params.get('nocursor') === '1';
   const darkBg = params.get('bg') === 'dark';
@@ -49,11 +52,18 @@ export const App: React.FC = () => {
     if (isPreviewFrame && window.parent !== window) {
       const onMsg = (ev: MessageEvent) => {
         if (ev.origin !== window.location.origin || !ev.data || typeof ev.data !== 'object') return;
-        const msg = ev.data as { type?: string; snapshot?: HudSnapshot; control?: ControlState };
+        const msg = ev.data as {
+          type?: string;
+          snapshot?: HudSnapshot;
+          control?: ControlState;
+          kind?: 'count' | 'hero-ko' | 'queue-finish';
+        };
         if (msg.type === 'hud-preview-sync') {
-          if (msg.snapshot) setSnapshot(msg.snapshot);
           if (msg.control) setControl(msg.control);
+          if (msg.snapshot) setSnapshot(msg.snapshot);
           setConnected(true);
+        } else if (msg.type === 'hud-preview-demo' && msg.kind) {
+          triggerDemoEffect(msg.kind);
         }
       };
       window.addEventListener('message', onMsg);
@@ -73,7 +83,7 @@ export const App: React.FC = () => {
     return () => {
       stopStream();
     };
-  }, [isPreviewFrame, noCursor, setCatalogs, setConnected, setControl, setCursor, setSnapshot]);
+  }, [isPreviewFrame, noCursor, setCatalogs, setConnected, setControl, setCursor, setSnapshot, triggerDemoEffect]);
 
   // 独立新鲜度监控（3 秒无新快照进入陈旧淡出态）+ 定期清理 0.75s 快速阵亡残影与完工微光
   useEffect(() => {
@@ -81,11 +91,11 @@ export const App: React.FC = () => {
       const st = useOverlayStore.getState();
       const ok = st.snapshot?.ok;
       const last = st.lastReceivedAt;
-      setStale(Boolean(ok && last > 0 && Date.now() - last > 3000));
+      setStale(!isEditorMode && Boolean(ok && last > 0 && Date.now() - last > 3000));
       pruneExpiredEffects();
     }, 250);
     return () => clearInterval(id);
-  }, [pruneExpiredEffects]);
+  }, [isEditorMode, pruneExpiredEffects]);
 
   // 真实本地浮层窗口定期上报不透明面板矩形，供后端判断鼠标遮挡
   useEffect(() => {
@@ -103,7 +113,7 @@ export const App: React.FC = () => {
   }, [reportCursorRegions]);
 
   const observerBlocked = Boolean(
-    control.observer_gate && snapshot?.ok && !snapshot.observer?.is_observer
+    !isEditorMode && control.observer_gate && snapshot?.ok && !snapshot.observer?.is_observer
   );
   const showHud = Boolean(snapshot?.ok && model && !observerBlocked);
 
@@ -112,6 +122,7 @@ export const App: React.FC = () => {
   const designW = Math.max(320, viewport.w) / u;
   const designH = Math.max(240, viewport.h) / u;
   const LayoutComponent = resolveLayout(control.layout_id).Component;
+  const effectRuntime = useMemo(() => resolveEffectRuntime(control), [control]);
 
   return (
     <div
@@ -126,6 +137,7 @@ export const App: React.FC = () => {
         <div
           className={`absolute top-0 left-0 origin-top-left transition-opacity duration-300 ${stale ? 'opacity-25' : 'opacity-100'}`}
           style={{
+            ...effectRuntime.cssVars,
             width: designW,
             height: designH,
             transform: `scale(${u})`
@@ -143,6 +155,7 @@ export const App: React.FC = () => {
             finishedQueues={finishedQueues}
             designW={designW}
             designH={designH}
+            editorMode={isEditorMode}
           />
         </div>
       )}
@@ -152,7 +165,7 @@ export const App: React.FC = () => {
         showCursor={!noCursor && control.cursor_indicator}
         stale={stale && Boolean(lastReceivedAt)}
         isLocalWindow={isLocalWindow}
-        showWaitHint={control.show_wait_hint}
+        showWaitHint={!isEditorMode && control.show_wait_hint}
         waitingPhase={showHud ? null : (snapshot?.phase ?? 'no_client')}
       />
     </div>

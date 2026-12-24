@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  createDefaultCustomLayout,
+  DEFAULT_EFFECT_SETTINGS,
   hudApi,
   type AppStatus,
   type ControlState,
@@ -15,6 +17,7 @@ import { DisplayPage } from './features/DisplayPage';
 import { UnitsPage } from './features/UnitsPage';
 import { SupersPage } from './features/SupersPage';
 import { SystemPage } from './features/SystemPage';
+import { CustomLayoutEditorModal } from './features/CustomLayoutEditorModal';
 
 const INITIAL_CONTROL: ControlState = {
   show_score: true,
@@ -34,6 +37,8 @@ const INITIAL_CONTROL: ControlState = {
   show_wait_hint: true,
   hide_queue_on_menu: true,
   enable_unit_effects: true,
+  effect_settings: { ...DEFAULT_EFFECT_SETTINGS },
+  custom_layout: createDefaultCustomLayout(),
   hidden_count_mode: 'keep',
   unit_priority: ['hero', 'one', 'cnt'],
   pinned_units: [],
@@ -56,6 +61,8 @@ function loadInitialTheme(): ConsoleTheme {
 }
 
 export const App: React.FC = () => {
+  const isStandaloneEditor =
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('editor') === '1';
   const [tab, setTab] = useState<ConsoleTab>('overview');
   const [theme, setTheme] = useState<ConsoleTheme>(loadInitialTheme);
   const [snapshot, setSnapshot] = useState<HudSnapshot | null>(null);
@@ -65,6 +72,7 @@ export const App: React.FC = () => {
   const [unitCatalog, setUnitCatalog] = useState<UnitCatalog | null>(null);
   const [superCatalog, setSuperCatalog] = useState<SuperCatalog | null>(null);
   const [toast, setToast] = useState<string>('');
+  const [editorOpen, setEditorOpen] = useState(false);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [updateDialog, setUpdateDialog] = useState<UpdateCheckResult | null>(null);
   const updateDialogRef = useRef<HTMLDialogElement | null>(null);
@@ -191,6 +199,46 @@ export const App: React.FC = () => {
     );
   };
 
+  const handleOpenLayoutEditor = () => {
+    const editorUrl = `${window.location.origin}${window.location.pathname}?editor=1`;
+    const isWebView2 =
+      typeof (window as unknown as { chrome?: { webview?: unknown } }).chrome?.webview !== 'undefined';
+    const popup = window.open(editorUrl, 'mo-hud-layout-editor', 'width=1440,height=880,resizable=yes');
+    if (popup) {
+      popup.focus();
+    } else if (!isWebView2) {
+      // 外部浏览器拦截弹窗时降级为当前页全屏弹窗；WebView2 宿主会通过独立 LayoutEditorWindow 打开
+      setEditorOpen(true);
+    }
+  };
+
+  if (isStandaloneEditor) {
+    return (
+      <>
+        <CustomLayoutEditorModal
+          open
+          standalone
+          control={control}
+          liveSnapshot={snapshot}
+          onClose={() => window.close()}
+          onSave={handlePatchControl}
+        />
+        <div
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="pointer-events-none fixed bottom-5 right-5 z-[60]"
+        >
+          {toast && (
+            <div className="rounded-lg border border-sky-500/50 bg-slate-900/95 px-4 py-2 text-xs font-medium text-sky-200 shadow-xl backdrop-blur-xs">
+              {toast}
+            </div>
+          )}
+        </div>
+      </>
+    );
+  }
+
   return (
     <>
       <ConsoleShell
@@ -207,7 +255,12 @@ export const App: React.FC = () => {
         onCheckUpdate={handleCheckUpdate}
       >
         {tab === 'overview' && (
-          <OverviewPage snapshot={snapshot} control={control} onPatchControl={handlePatchControl} />
+          <OverviewPage
+            snapshot={snapshot}
+            control={control}
+            onPatchControl={handlePatchControl}
+            onOpenLayoutEditor={handleOpenLayoutEditor}
+          />
         )}
         {tab === 'display' && (
           <DisplayPage
@@ -216,6 +269,7 @@ export const App: React.FC = () => {
             onPatchControl={handlePatchControl}
             onOverlayChange={handleOverlayChange}
             onUpdateHotkeys={handleUpdateHotkeys}
+            onOpenLayoutEditor={handleOpenLayoutEditor}
           />
         )}
         {tab === 'units' && (
@@ -226,6 +280,14 @@ export const App: React.FC = () => {
         )}
         {tab === 'system' && <SystemPage onToast={showToast} />}
       </ConsoleShell>
+
+      <CustomLayoutEditorModal
+        open={editorOpen}
+        control={control}
+        liveSnapshot={snapshot}
+        onClose={() => setEditorOpen(false)}
+        onSave={handlePatchControl}
+      />
 
       <dialog
         ref={updateDialogRef}

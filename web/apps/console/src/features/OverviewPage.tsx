@@ -14,9 +14,15 @@ interface OverviewPageProps {
   snapshot: HudSnapshot | null;
   control: ControlState;
   onPatchControl: (patch: Partial<ControlState>, toast?: string) => void;
+  onOpenLayoutEditor: () => void;
 }
 
-export const OverviewPage: React.FC<OverviewPageProps> = ({ snapshot, control, onPatchControl }) => {
+export const OverviewPage: React.FC<OverviewPageProps> = ({
+  snapshot,
+  control,
+  onPatchControl,
+  onOpenLayoutEditor
+}) => {
   const [previewOn, setPreviewOn] = useState(true);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const model = useMemo(() => (snapshot ? buildMatchViewModel(snapshot) : null), [snapshot]);
@@ -106,6 +112,13 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ snapshot, control, o
                 </option>
               ))}
             </select>
+            <button
+              type="button"
+              onClick={onOpenLayoutEditor}
+              className="rounded-lg border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-xs font-semibold text-sky-700 hover:bg-sky-500/20 cursor-pointer dark:text-sky-300"
+            >
+              编辑画布
+            </button>
             <button
               type="button"
               onClick={() => setPreviewOn(v => !v)}

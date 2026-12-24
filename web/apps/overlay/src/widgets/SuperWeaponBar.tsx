@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  computeIconGridMetrics,
   getSuperCondition,
   resolveSuperIconUrl,
   type ControlState,
@@ -218,5 +219,216 @@ export const SuperWeaponSection: React.FC<SuperWeaponSectionProps> = ({
         )}
       </div>
     </div>
+  );
+};
+
+export interface SuperWeaponRailProps {
+  players: PlayerView[];
+  side: 'left' | 'right';
+  variant: HudThemeVariant;
+  leftPx: number;
+  topPx: number;
+  widthPx: number;
+  heightPx: number;
+  scale?: number;
+  orientation?: 'vertical' | 'horizontal';
+  maxItems?: number;
+  gridCols?: number;
+  gridRows?: number;
+  showOverflow?: boolean;
+  ignoreVisibility?: boolean;
+  control: ControlState;
+  superCatalog: SuperCatalog | null;
+}
+
+/**
+ * 独立可拖拽的支援技能栏组件（从 UnitRail 解耦，支持竖排侧栏与下边栏无标题双行横排，兼容 1v1 / 2v2 / 3v3）。
+ */
+export const SuperWeaponRail: React.FC<SuperWeaponRailProps> = ({
+  players,
+  side,
+  variant,
+  leftPx,
+  topPx,
+  widthPx,
+  heightPx,
+  scale = 1,
+  orientation = 'vertical',
+  maxItems = 0,
+  gridCols = 0,
+  gridRows = 0,
+  showOverflow = true,
+  ignoreVisibility = false,
+  control,
+  superCatalog
+}) => {
+  const activePlayers = players.filter(p => !p.defeated);
+  if ((!ignoreVisibility && !control.show_supers) || activePlayers.length === 0) return null;
+
+  const isHoriz = orientation === 'horizontal';
+  const isRightSide = side === 'right';
+
+  const cardBorderCls =
+    variant === 'floating'
+      ? 'rounded-[8px] border border-white/22 shadow-[0_4px_16px_rgba(0,0,0,0.32),inset_0_0_0_1px_rgba(0,0,0,0.22)]'
+      : variant === 'wing'
+        ? 'rounded-[8px] border border-white/15 shadow-[0_6px_18px_rgba(0,0,0,0.35)]'
+        : 'rounded-[7px] border border-white/14';
+
+  const metrics = computeIconGridMetrics({
+    orientation,
+    widthPx,
+    heightPx,
+    playerCount: activePlayers.length,
+    gridCols,
+    gridRows,
+    maxItems,
+    defaultMaxCap: 36
+  });
+  const cols = metrics.cols;
+  const maxCells = metrics.effectiveMax;
+
+  const perCardW = isHoriz
+    ? Math.max(76, Math.floor((widthPx - (activePlayers.length - 1) * 6) / activePlayers.length))
+    : widthPx;
+
+  return (
+    <aside
+      className={`absolute flex overflow-hidden pointer-events-none ${
+        isHoriz
+          ? `flex-row items-end gap-[6px] ${isRightSide ? 'justify-end' : 'justify-start'}`
+          : 'flex-col gap-[8px]'
+      }`}
+      style={{
+        left: leftPx,
+        top: topPx,
+        width: widthPx,
+        height: heightPx,
+        transform: scale !== 1 ? `scale(${scale})` : undefined,
+        transformOrigin: 'top left'
+      }}
+    >
+      {activePlayers.map(player => {
+        const supers = orderSupers(player.supers ?? [], control);
+        if (supers.length === 0 && !ignoreVisibility) return null;
+
+        let visible = supers;
+        let overflow = 0;
+        if (supers.length > maxCells) {
+          if (showOverflow) {
+            const keep = Math.max(1, maxCells - 1);
+            visible = supers.slice(0, keep);
+            overflow = supers.length - visible.length;
+          } else {
+            visible = supers.slice(0, maxCells);
+          }
+        }
+
+        const renderedCells = visible.length + (overflow > 0 ? 1 : 0);
+        const gridCols = isHoriz && renderedCells > 0 ? Math.min(cols, renderedCells) : cols;
+        const gradDir = isRightSide ? '270deg' : '90deg';
+
+        const cardStyle: React.CSSProperties =
+          variant === 'floating'
+            ? {
+                background: isHoriz
+                  ? `linear-gradient(${gradDir}, color-mix(in srgb, ${player.colorHex} 22%, rgba(6, 10, 16, 0.44)) 0%, rgba(6, 10, 16, 0.34) 55%, rgba(6, 10, 16, 0.30) 100%)`
+                  : 'rgba(6, 10, 16, 0.34)',
+                backdropFilter: 'blur(1.5px)',
+                ...(isHoriz
+                  ? { maxWidth: perCardW }
+                  : isRightSide
+                    ? { borderRightWidth: 3, borderRightColor: player.colorHex }
+                    : { borderLeftWidth: 3, borderLeftColor: player.colorHex })
+              }
+            : variant === 'wing'
+              ? {
+                  background: isHoriz
+                    ? `linear-gradient(${gradDir}, color-mix(in srgb, ${player.colorHex} 24%, rgba(8, 12, 19, 0.62)) 0%, rgba(8, 12, 19, 0.54) 52%, rgba(8, 12, 19, 0.48) 100%)`
+                    : 'rgba(8, 12, 19, 0.56)',
+                  backdropFilter: 'blur(3px)',
+                  ...(isHoriz
+                    ? { maxWidth: perCardW }
+                    : isRightSide
+                      ? { borderRightWidth: 3, borderRightColor: player.colorHex }
+                      : { borderLeftWidth: 3, borderLeftColor: player.colorHex })
+                }
+              : {
+                  ...(isHoriz
+                    ? { maxWidth: perCardW }
+                    : { borderLeftWidth: 3, borderLeftColor: player.colorHex }),
+                  background: isHoriz
+                    ? `linear-gradient(${gradDir}, color-mix(in srgb, ${player.colorHex} 24%, rgba(7, 10, 15, 0.60)) 0%, rgba(7, 10, 15, 0.48) 58%, rgba(7, 10, 15, 0.44) 100%)`
+                    : `linear-gradient(180deg, color-mix(in srgb, ${player.colorHex} 14%, rgba(7, 10, 15, 0.56)), rgba(7, 10, 15, 0.46) 62%)`
+                };
+
+        return (
+          <div
+            key={player.index}
+            data-hud-panel="1"
+            title={`${player.displayName} · 支援技能`}
+            className={`relative flex flex-none flex-col overflow-hidden ${
+              isHoriz
+                ? `w-fit py-[5px] ${isRightSide ? 'pl-[6px] pr-[9px]' : 'pl-[9px] pr-[6px]'}`
+                : 'px-[6px] pt-[5px] pb-[6px]'
+            } ${cardBorderCls}`}
+            style={cardStyle}
+          >
+            {/* 底栏横排与左右侧栏保持一致：左队左侧 / 右队右侧 竖向颜色渐变边框 */}
+            {isHoriz && (
+              <div
+                className="absolute inset-y-0 w-[3px] pointer-events-none"
+                style={{
+                  ...(isRightSide ? { right: 0 } : { left: 0 }),
+                  background: `linear-gradient(180deg, ${player.colorHex} 0%, color-mix(in srgb, ${player.colorHex} 40%, transparent) 100%)`,
+                  boxShadow: `0 0 8px color-mix(in srgb, ${player.colorHex} 50%, transparent)`
+                }}
+              />
+            )}
+
+            {/* 竖排侧栏保留玩家名头；底栏横排去重隐藏玩家名，仅留左右颜色渐变边保持视觉一致 */}
+            {!isHoriz && (
+              <div className="mb-[4px] flex min-w-0 items-center gap-[5px]">
+                {player.flagUrl && (
+                  <img
+                    src={player.flagUrl}
+                    alt={player.factionCn}
+                    className="h-[13px] w-[24px] flex-none rounded-[2px] pixelated"
+                    style={{ boxShadow: `0 0 6px -1px ${player.colorHex}` }}
+                  />
+                )}
+                <span
+                  className="min-w-0 flex-1 truncate text-[11px] font-bold leading-tight text-white"
+                  style={{ textShadow: '0 1px 3px rgba(0,0,0,0.9)' }}
+                >
+                  {player.displayName}
+                </span>
+                <span className="flex-none rounded bg-white/10 px-1 text-[9px] font-bold text-slate-300">支援</span>
+              </div>
+            )}
+
+            {visible.length > 0 ? (
+              <div
+                className="grid gap-[4px] justify-center"
+                style={{ gridTemplateColumns: `repeat(${gridCols}, 60px)` }}
+              >
+                {visible.map(sw => (
+                  <SuperCell key={sw.id} sw={sw} cash={player.cash} superCatalog={superCatalog} variant={variant} />
+                ))}
+                {overflow > 0 && (
+                  <div className="grid h-[48px] w-[60px] place-items-center rounded-[3px] border border-white/15 bg-white/5 font-mono text-[12px] font-bold text-[#9fb0c2]">
+                    +{overflow}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="grid h-[48px] min-w-[96px] place-items-center rounded-[3px] border border-dashed border-white/15 px-2 text-[10px] text-slate-400">
+                暂无支援技能
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </aside>
   );
 };

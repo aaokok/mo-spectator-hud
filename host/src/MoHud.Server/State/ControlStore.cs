@@ -131,7 +131,100 @@ public sealed class ControlStore
             {
                 null or "" or "esports-default" or "custom-reserved" => new ControlState().LayoutId,
                 var layoutId => layoutId
-            }
+            },
+            EffectSettings = SanitizeEffects(s.EffectSettings),
+            CustomLayout = SanitizeCustomLayout(s.CustomLayout)
+        };
+    }
+
+    private static readonly HashSet<string> AllowedWidgetIds = new(StringComparer.Ordinal)
+    {
+        "top-scoreboard",
+        "match-score-center",
+        "cash-left",
+        "cash-right",
+        "power-left",
+        "power-right",
+        "unit-rail-left",
+        "unit-rail-right",
+        "super-bar-left",
+        "super-bar-right",
+        "build-queue"
+    };
+
+    private static readonly HashSet<string> AllowedAnchors = new(StringComparer.Ordinal)
+    {
+        "top-left", "top-center", "top-right",
+        "bottom-left", "bottom-center", "bottom-right",
+        "game-sidebar"
+    };
+
+    private static double ClampFinite(double value, double min, double max, double fallback) =>
+        double.IsFinite(value) ? Math.Clamp(value, min, max) : fallback;
+
+    private static HudEffectSettings SanitizeEffects(HudEffectSettings? e)
+    {
+        var src = e ?? new HudEffectSettings();
+        string preset = src.Preset is "off" or "subtle" or "vivid" or "custom" ? src.Preset : "subtle";
+        double sheenPeriod = double.IsFinite(src.HeroSheenPeriodSec)
+            ? (src.HeroSheenPeriodSec <= 0 ? 0 : Math.Clamp(src.HeroSheenPeriodSec, 2.0, 12.0))
+            : 6.5;
+        return new HudEffectSettings
+        {
+            Preset = preset,
+            HeroGlowIntensity = ClampFinite(src.HeroGlowIntensity, 0.0, 2.0, 1.0),
+            HeroSheenPeriodSec = sheenPeriod,
+            HeroKoMs = src.HeroKoMs <= 0 ? 0 : Math.Clamp(src.HeroKoMs, 300, 1500),
+            CountDeltaScale = ClampFinite(src.CountDeltaScale, 0.0, 2.0, 1.0),
+            CountDeltaMs = Math.Clamp(src.CountDeltaMs, 200, 1000),
+            FlipEnabled = src.FlipEnabled,
+            FlipDurationMs = Math.Clamp(src.FlipDurationMs, 100, 600),
+            EpicGlowIntensity = ClampFinite(src.EpicGlowIntensity, 0.0, 2.0, 1.0),
+            QueueFinishEnabled = src.QueueFinishEnabled,
+            QueueFinishIntensity = ClampFinite(src.QueueFinishIntensity, 0.0, 2.0, 1.0),
+            QueueFinishMs = Math.Clamp(src.QueueFinishMs, 300, 1200)
+        };
+    }
+
+    private static CustomLayoutConfig SanitizeCustomLayout(CustomLayoutConfig? layout)
+    {
+        var src = layout ?? new CustomLayoutConfig();
+        string baseVariant = src.BaseVariant is "wing" or "floating" or "classic" ? src.BaseVariant : "wing";
+        var widgets = new List<CustomWidgetPlacement>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var w in src.Widgets ?? [])
+        {
+            if (w is null || string.IsNullOrWhiteSpace(w.Id)) continue;
+            string id = w.Id.Trim();
+            if (!AllowedWidgetIds.Contains(id) || !seen.Add(id)) continue;
+            string anchor = w.Anchor is not null && AllowedAnchors.Contains(w.Anchor) ? w.Anchor : "top-left";
+            string dock = w.Dock is "free" or "bottom-bar" or "game-sidebar" ? w.Dock : "free";
+            if (anchor == "game-sidebar") dock = "game-sidebar";
+            string orientation = w.Orientation is "auto" or "vertical" or "horizontal" ? w.Orientation : "auto";
+            string variant = w.Variant is "inherit" or "wing" or "floating" or "classic" ? w.Variant : "inherit";
+            widgets.Add(new CustomWidgetPlacement
+            {
+                Id = id,
+                Anchor = anchor,
+                Dock = dock,
+                X = ClampFinite(w.X, -1920, 1920, 0),
+                Y = ClampFinite(w.Y, -1080, 1080, 0),
+                W = ClampFinite(w.W, 64, 1920, 160),
+                H = ClampFinite(w.H, 48, 1080, 240),
+                Scale = ClampFinite(w.Scale, 0.6, 1.4, 1.0),
+                Orientation = orientation,
+                Variant = variant,
+                MaxItems = Math.Clamp(w.MaxItems, 0, 36),
+                GridCols = Math.Clamp(w.GridCols, 0, 12),
+                GridRows = Math.Clamp(w.GridRows, 0, 12),
+                ShowOverflow = w.ShowOverflow
+            });
+        }
+        return new CustomLayoutConfig
+        {
+            SchemaVersion = Math.Max(1, src.SchemaVersion),
+            BaseVariant = baseVariant,
+            Widgets = widgets
         };
     }
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   canonicalUnitId,
+  computeIconGridMetrics,
   isUnitHidden,
   parseUnitCat,
   resolveUnitIconUrl,
@@ -25,6 +26,17 @@ interface UnitRailProps {
   topPx: number;
   widthPx: number;
   heightPx: number;
+  scale?: number;
+  orientation?: 'vertical' | 'horizontal';
+  includeSupers?: boolean;
+  maxItems?: number;
+  gridCols?: number;
+  gridRows?: number;
+  showOverflow?: boolean;
+  ignoreVisibility?: boolean;
+  flipEnabled?: boolean;
+  flipDurationMs?: number;
+  countDeltaEnabled?: boolean;
   control: ControlState;
   catalog: UnitCatalog | null;
   superCatalog: SuperCatalog | null;
@@ -102,8 +114,9 @@ const UnitTile: React.FC<{
   control: ControlState;
   catalog: UnitCatalog | null;
   deltaMark?: UnitDeltaMark;
+  countDeltaEnabled?: boolean;
   isDying?: boolean;
-}> = React.memo(({ unitKey, unit, control, catalog, deltaMark, isDying }) => {
+}> = React.memo(({ unitKey, unit, control, catalog, deltaMark, countDeltaEnabled = true, isDying }) => {
   const iconUrl = resolveUnitIconUrl(unit.id, catalog, { overrides: control.unit_icon_overrides });
   const [imgState, setImgState] = useState<'ok' | 'retry' | 'fail'>('ok');
 
@@ -112,12 +125,12 @@ const UnitTile: React.FC<{
   }, [iconUrl]);
 
   const fx = resolveUnitEffects(unit, catalog, {
-    enabled: control.enable_unit_effects
+    enabled: control.enable_unit_effects && control.effect_settings?.preset !== 'off'
   });
 
   const showImg = Boolean(iconUrl) && imgState !== 'fail';
   const effectiveSrc = imgState === 'retry' ? `${iconUrl}${iconUrl.includes('?') ? '&' : '?'}r=1` : iconUrl;
-  const deltaDir = deltaMark?.dir;
+  const deltaDir = countDeltaEnabled ? deltaMark?.dir : undefined;
   const cntAnimCls = deltaDir === 'inc' ? 'fx-cnt-inc' : deltaDir === 'dec' ? 'fx-cnt-dec' : '';
 
   return (
@@ -178,10 +191,24 @@ const FlipUnitGrid: React.FC<{
   shown: Array<{ unit: UnitCountItem; isDying?: boolean }>;
   rest: number;
   cols: number;
+  flipEnabled?: boolean;
+  flipDurationMs?: number;
+  countDeltaEnabled?: boolean;
   control: ControlState;
   catalog: UnitCatalog | null;
   unitDeltas: Record<string, UnitDeltaMark>;
-}> = ({ playerIndex, shown, rest, cols, control, catalog, unitDeltas }) => {
+}> = ({
+  playerIndex,
+  shown,
+  rest,
+  cols,
+  flipEnabled = true,
+  flipDurationMs = 260,
+  countDeltaEnabled = true,
+  control,
+  catalog,
+  unitDeltas
+}) => {
   const gridRef = useRef<HTMLDivElement>(null);
   const prevPosRef = useRef<Map<string, { x: number; y: number }>>(new Map());
   const activeAnimsRef = useRef<Map<string, Animation>>(new Map());
@@ -222,7 +249,7 @@ const FlipUnitGrid: React.FC<{
     });
 
     prevPosRef.current = nextPos;
-    if (moves.length === 0) return;
+    if (!flipEnabled || moves.length === 0) return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
     // 第二阶段：使用 Web Animations API 直接在合成线程播放 FLIP 位移，
@@ -237,7 +264,7 @@ const FlipUnitGrid: React.FC<{
           { transform: 'translate3d(0, 0, 0)' }
         ],
         {
-          duration: 260,
+          duration: Math.max(80, flipDurationMs),
           easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
         }
       );
@@ -250,7 +277,7 @@ const FlipUnitGrid: React.FC<{
       anim.addEventListener('finish', clear, { once: true });
       anim.addEventListener('cancel', clear, { once: true });
     }
-  }, [orderSig, cols]);
+  }, [orderSig, cols, flipEnabled, flipDurationMs]);
 
   const now = Date.now();
   return (
@@ -267,6 +294,7 @@ const FlipUnitGrid: React.FC<{
             control={control}
             catalog={catalog}
             deltaMark={activeMark}
+            countDeltaEnabled={countDeltaEnabled}
             isDying={isDying}
           />
         );
@@ -289,6 +317,17 @@ export const UnitRail: React.FC<UnitRailProps> = ({
   topPx,
   widthPx,
   heightPx,
+  scale = 1,
+  orientation = 'vertical',
+  includeSupers = true,
+  maxItems = 0,
+  gridCols = 0,
+  gridRows = 0,
+  showOverflow = true,
+  ignoreVisibility = false,
+  flipEnabled = true,
+  flipDurationMs = 260,
+  countDeltaEnabled = true,
   control,
   catalog,
   superCatalog,
@@ -303,14 +342,40 @@ export const UnitRail: React.FC<UnitRailProps> = ({
   const activePlayers = players.filter(p => !p.defeated);
   const keyOf = (p: PlayerView) => JSON.stringify([p.index, p.name, p.uiname]);
   stabilizer.retain(new Set(activePlayers.map(keyOf)));
-  if (!control.show_units || activePlayers.length === 0) return null;
+  if ((!ignoreVisibility && !control.show_units) || activePlayers.length === 0) return null;
 
-  const supersOn = Boolean(control.show_supers && perTeam <= 1);
-  const singleCol = perTeam <= 1 && !supersOn;
-  const cols = singleCol ? 1 : 2;
-  const [unitRows, swRows] = calcRowQuota(heightPx, Math.max(1, perTeam), supersOn);
-  const maxUnits = Math.max(cols, Math.min(24, unitRows * cols));
-  const maxSupers = supersOn ? Math.max(cols, swRows * cols) : 0;
+  const isHoriz = orientation === 'horizontal';
+  const supersOn = Boolean(includeSupers && !isHoriz && control.show_supers && perTeam <= 1);
+  const perCardW = isHoriz
+    ? Math.max(76, Math.floor((widthPx - (activePlayers.length - 1) * 6) / activePlayers.length))
+    : widthPx;
+
+  let cols: number;
+  let maxUnits: number;
+  let maxSupers = 0;
+
+  if (supersOn) {
+    const singleCol = perTeam <= 1 && !supersOn && perCardW < 140;
+    cols = singleCol ? 1 : Math.max(2, Math.floor((perCardW - 14 + 4) / 64));
+    const [unitRows, swRows] = calcRowQuota(heightPx, Math.max(1, perTeam), true);
+    maxUnits = Math.max(cols, Math.min(24, unitRows * cols));
+    maxSupers = Math.max(cols, swRows * cols);
+  } else {
+    const metrics = computeIconGridMetrics({
+      orientation,
+      widthPx,
+      heightPx,
+      playerCount: activePlayers.length,
+      gridCols,
+      gridRows,
+      maxItems,
+      defaultMaxCap: 24
+    });
+    cols = metrics.cols;
+    maxUnits = metrics.effectiveMax;
+  }
+
+  const singleCol = !isHoriz && cols === 1 && perCardW < 140;
   const now = Date.now();
 
   const configSig = [
@@ -320,10 +385,23 @@ export const UnitRail: React.FC<UnitRailProps> = ({
     control.hidden_tags.join(',')
   ].join('|');
 
+  const isRightSide = side === 'right';
+
   return (
     <aside
-      className="absolute flex flex-col gap-[8px] overflow-hidden pointer-events-none"
-      style={{ left: leftPx, top: topPx, width: widthPx, height: heightPx }}
+      className={`absolute flex overflow-hidden pointer-events-none ${
+        isHoriz
+          ? `flex-row items-end gap-[6px] ${isRightSide ? 'justify-end' : 'justify-start'}`
+          : 'flex-col gap-[8px]'
+      }`}
+      style={{
+        left: leftPx,
+        top: topPx,
+        width: widthPx,
+        height: heightPx,
+        transform: scale !== 1 ? `scale(${scale})` : undefined,
+        transformOrigin: 'top left'
+      }}
     >
       {activePlayers.map(player => {
         const { visible: rawVisible, hiddenCount, tierById } = sortAndFilterUnits(player.unit_types, control, catalog);
@@ -344,34 +422,48 @@ export const UnitRail: React.FC<UnitRailProps> = ({
 
         const totalForRest = control.hidden_count_mode === 'drop' ? combined.length : combined.length + hiddenCount;
         let shown = combined.slice(0, maxUnits);
-        let rest = Math.max(0, totalForRest - shown.length);
-        if (rest > 0) {
+        let rest = showOverflow ? Math.max(0, totalForRest - shown.length) : 0;
+        if (showOverflow && rest > 0) {
           shown = combined.slice(0, Math.max(1, maxUnits - 1));
           rest = Math.max(0, totalForRest - shown.length);
         }
 
-        const isRightSide = side === 'right';
+        const renderedCells = shown.length + (rest > 0 ? 1 : 0);
+        const cardCols = isHoriz && renderedCells > 0 ? Math.min(cols, renderedCells) : cols;
+        const gradDir = isRightSide ? '270deg' : '90deg';
+
         const cardStyle: React.CSSProperties =
           variant === 'floating'
             ? {
-                background: 'rgba(6, 10, 16, 0.34)',
+                background: isHoriz
+                  ? `linear-gradient(${gradDir}, color-mix(in srgb, ${player.colorHex} 22%, rgba(6, 10, 16, 0.44)) 0%, rgba(6, 10, 16, 0.34) 55%, rgba(6, 10, 16, 0.30) 100%)`
+                  : 'rgba(6, 10, 16, 0.34)',
                 backdropFilter: 'blur(1.5px)',
-                ...(isRightSide
-                  ? { borderRightWidth: 3, borderRightColor: player.colorHex }
-                  : { borderLeftWidth: 3, borderLeftColor: player.colorHex })
+                ...(isHoriz
+                  ? { maxWidth: perCardW }
+                  : isRightSide
+                    ? { borderRightWidth: 3, borderRightColor: player.colorHex }
+                    : { borderLeftWidth: 3, borderLeftColor: player.colorHex })
               }
             : variant === 'wing'
               ? {
-                  background: 'rgba(8, 12, 19, 0.54)',
+                  background: isHoriz
+                    ? `linear-gradient(${gradDir}, color-mix(in srgb, ${player.colorHex} 24%, rgba(8, 12, 19, 0.62)) 0%, rgba(8, 12, 19, 0.54) 52%, rgba(8, 12, 19, 0.48) 100%)`
+                    : 'rgba(8, 12, 19, 0.54)',
                   backdropFilter: 'blur(3px)',
-                  ...(isRightSide
-                    ? { borderRightWidth: 3, borderRightColor: player.colorHex }
-                    : { borderLeftWidth: 3, borderLeftColor: player.colorHex })
+                  ...(isHoriz
+                    ? { maxWidth: perCardW }
+                    : isRightSide
+                      ? { borderRightWidth: 3, borderRightColor: player.colorHex }
+                      : { borderLeftWidth: 3, borderLeftColor: player.colorHex })
                 }
               : {
-                  borderLeftWidth: 3,
-                  borderLeftColor: player.colorHex,
-                  background: `linear-gradient(180deg, color-mix(in srgb, ${player.colorHex} 14%, rgba(7, 10, 15, 0.52)), rgba(7, 10, 15, 0.44) 62%)`
+                  ...(isHoriz
+                    ? { maxWidth: perCardW }
+                    : { borderLeftWidth: 3, borderLeftColor: player.colorHex }),
+                  background: isHoriz
+                    ? `linear-gradient(${gradDir}, color-mix(in srgb, ${player.colorHex} 24%, rgba(7, 10, 15, 0.60)) 0%, rgba(7, 10, 15, 0.48) 58%, rgba(7, 10, 15, 0.44) 100%)`
+                    : `linear-gradient(180deg, color-mix(in srgb, ${player.colorHex} 14%, rgba(7, 10, 15, 0.52)), rgba(7, 10, 15, 0.44) 62%)`
                 };
 
         const cardBorderCls =
@@ -385,49 +477,69 @@ export const UnitRail: React.FC<UnitRailProps> = ({
           <div
             key={player.index}
             data-hud-panel="1"
-            className={`relative flex-none px-[6px] pt-[5px] pb-[6px] ${cardBorderCls}`}
+            title={player.displayName}
+            className={`relative flex-none overflow-hidden ${
+              isHoriz
+                ? `flex w-fit flex-col py-[5px] ${isRightSide ? 'pl-[6px] pr-[9px]' : 'pl-[9px] pr-[6px]'}`
+                : 'px-[6px] pt-[5px] pb-[6px]'
+            } ${cardBorderCls}`}
             style={cardStyle}
           >
-            {variant === 'classic' && (
+            {isHoriz && (
+              <div
+                className="absolute inset-y-0 w-[3px] pointer-events-none"
+                style={{
+                  ...(isRightSide ? { right: 0 } : { left: 0 }),
+                  background: `linear-gradient(180deg, ${player.colorHex} 0%, color-mix(in srgb, ${player.colorHex} 40%, transparent) 100%)`,
+                  boxShadow: `0 0 8px color-mix(in srgb, ${player.colorHex} 50%, transparent)`
+                }}
+              />
+            )}
+            {variant === 'classic' && !isHoriz && (
               <div
                 className="absolute inset-x-0 top-0 h-[2px] rounded-t-[7px] pointer-events-none"
                 style={{ background: `linear-gradient(90deg, ${player.colorHex}, transparent 88%)` }}
               />
             )}
 
-            {/* 玩家卡片头 */}
-            <div
-              className={`flex min-w-0 pb-[5px] ${
-                singleCol ? 'flex-col items-start gap-[3px]' : 'items-center gap-[6px]'
-              }`}
-            >
-              {player.flagUrl && (
-                <img
-                  src={player.flagUrl}
-                  alt={player.factionCn}
-                  className={`flex-none rounded-[2px] pixelated ${
-                    singleCol ? 'w-[40px] h-[20px]' : 'w-[26px] h-[13px]'
-                  }`}
-                  style={{ boxShadow: `0 0 6px -1px ${player.colorHex}` }}
-                />
-              )}
-              <span
-                className={`truncate font-bold leading-tight ${singleCol ? 'max-w-[60px] text-[10px]' : 'text-[12px]'}`}
-                style={{
-                  color: variant === 'classic' ? `color-mix(in srgb, ${player.colorHex} 78%, #ffffff)` : '#ffffff',
-                  textShadow: `0 1px 3px rgba(0,0,0,0.9)`
-                }}
+            {/* 竖排侧栏显示玩家卡片头；横排/底栏隐藏玩家名，仅保留左右颜色渐变边与同侧呼应 */}
+            {!isHoriz && (
+              <div
+                className={`flex min-w-0 pb-[5px] ${
+                  singleCol ? 'flex-col items-start gap-[3px]' : 'items-center gap-[6px]'
+                }`}
               >
-                {player.displayName}
-              </span>
-            </div>
+                {player.flagUrl && (
+                  <img
+                    src={player.flagUrl}
+                    alt={player.factionCn}
+                    className={`flex-none rounded-[2px] pixelated ${
+                      singleCol ? 'w-[40px] h-[20px]' : 'w-[26px] h-[13px]'
+                    }`}
+                    style={{ boxShadow: `0 0 6px -1px ${player.colorHex}` }}
+                  />
+                )}
+                <span
+                  className={`truncate font-bold leading-tight ${singleCol ? 'max-w-[60px] text-[10px]' : 'text-[12px]'}`}
+                  style={{
+                    color: variant === 'classic' ? `color-mix(in srgb, ${player.colorHex} 78%, #ffffff)` : '#ffffff',
+                    textShadow: `0 1px 3px rgba(0,0,0,0.9)`
+                  }}
+                >
+                  {player.displayName}
+                </span>
+              </div>
+            )}
 
             {/* 60x48 原生单位图标网格（FLIP 平滑排位 + 仅数字动效 + 0.75s 英雄快速残影） */}
             <FlipUnitGrid
               playerIndex={player.index}
               shown={shown}
               rest={rest}
-              cols={cols}
+              cols={cardCols}
+              flipEnabled={flipEnabled}
+              flipDurationMs={flipDurationMs}
+              countDeltaEnabled={countDeltaEnabled}
               control={control}
               catalog={catalog}
               unitDeltas={unitDeltas}

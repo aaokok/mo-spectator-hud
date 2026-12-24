@@ -10,10 +10,12 @@
   box-shadow: inset 0 0 0 1px rgba(232, 196, 110, 0.2);
 }
 
-/* 英雄单位收敛鎏金细框 + 极慢低存在感掠光（6.5s 周期、18% 透明度，不刺眼） */
+/* 英雄单位收敛鎏金细框 + 可调掠光（支持 --fx-* CSS 变量实时调强度） */
 .fx-hero-aura {
-  border-color: rgba(232, 196, 110, 0.74) !important;
-  box-shadow: inset 0 0 0 1px rgba(232, 196, 110, 0.22), 0 0 5px rgba(232, 196, 110, 0.16);
+  border-color: rgba(232, 196, 110, var(--fx-hero-border-alpha, 0.74)) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(232, 196, 110, var(--fx-hero-inset-alpha, 0.22)),
+    0 0 var(--fx-hero-outer-blur, 5px) rgba(232, 196, 110, var(--fx-hero-outer-alpha, 0.16));
 }
 
 .fx-hero-aura::after {
@@ -21,7 +23,12 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(120deg, transparent 32%, rgba(250, 224, 150, 0.18) 50%, transparent 68%);
+  background: linear-gradient(
+    120deg,
+    transparent 32%,
+    rgba(250, 224, 150, var(--fx-hero-sheen-alpha, 0.18)) 50%,
+    transparent 68%
+  );
   transform: translateX(-140%);
 }
 
@@ -78,8 +85,8 @@
 }
 
 .fx-epic-sheen {
-  border-color: rgba(192, 132, 252, 0.72) !important;
-  box-shadow: 0 0 6px rgba(168, 85, 247, 0.22);
+  border-color: rgba(192, 132, 252, var(--fx-epic-border-alpha, 0.72)) !important;
+  box-shadow: 0 0 var(--fx-epic-outer-blur, 6px) rgba(168, 85, 247, var(--fx-epic-outer-alpha, 0.22));
 }
 
 /* 低电/暂停斜纹琥珀进度条（伪元素 transform 平移，保持 GPU 合成且不触发每帧重绘） */
@@ -102,21 +109,21 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .fx-hero-aura::after {
-    animation: fx-sheen 6.5s ease-in-out infinite;
+    animation: var(--fx-hero-sheen-anim, fx-sheen 6.5s ease-in-out infinite);
   }
 
   .fx-hero-ko {
     opacity: 1;
-    animation: fx-hero-ko 0.75s ease-out forwards;
+    animation: fx-hero-ko var(--fx-hero-ko-ms, 0.75s) ease-out forwards;
   }
 
   /* 仅右下角数字有极克制的增减微动效，单位图标本体保持静止 */
   .fx-cnt-inc {
-    animation: fx-cnt-inc 0.52s ease-out;
+    animation: fx-cnt-inc var(--fx-cnt-ms, 0.52s) ease-out;
   }
 
   .fx-cnt-dec {
-    animation: fx-cnt-dec 0.52s ease-out;
+    animation: fx-cnt-dec var(--fx-cnt-ms, 0.52s) ease-out;
   }
 
   /* 建造完工轻盈微光 */
@@ -126,8 +133,13 @@
     inset: 0;
     z-index: 8;
     pointer-events: none;
-    background: linear-gradient(125deg, transparent 18%, rgba(167, 243, 208, 0.78) 50%, transparent 82%);
-    animation: fx-finish-sweep 0.66s ease-out forwards;
+    background: linear-gradient(
+      125deg,
+      transparent 18%,
+      rgba(167, 243, 208, var(--fx-q-finish-alpha, 0.78)) 50%,
+      transparent 82%
+    );
+    animation: fx-finish-sweep var(--fx-q-finish-ms, 0.66s) ease-out forwards;
   }
 
   .fx-q-stalled::before {
@@ -151,7 +163,7 @@
     background-color: rgba(16, 128, 72, 0.95);
     border-color: #6ee7b7;
     color: #ecfdf5;
-    transform: scale(1.16);
+    transform: scale(var(--fx-cnt-inc-scale, 1.16));
   }
   100% {
     background-color: rgba(0, 0, 0, 0.85);
@@ -166,10 +178,10 @@
     background-color: rgba(168, 32, 32, 0.95);
     border-color: #fca5a5;
     color: #fef2f2;
-    transform: scale(0.9);
+    transform: scale(var(--fx-cnt-dec-scale, 0.9));
   }
   45% {
-    transform: scale(1.05);
+    transform: scale(var(--fx-cnt-dec-bounce, 1.05));
   }
   100% {
     background-color: rgba(0, 0, 0, 0.85);

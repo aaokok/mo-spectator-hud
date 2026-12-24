@@ -17,8 +17,68 @@ public static class AppVersion
             return plus > 0 ? info[..plus] : info;
         }
         var v = asm.GetName().Version;
-        return v is not null ? $"{v.Major}.{v.Minor}.{v.Build}" : "1.0.1";
+        return v is not null ? $"{v.Major}.{v.Minor}.{v.Build}" : "1.0.2";
     }
+}
+
+/// <summary>
+/// 单个自定义 HUD 组件在 1920×1080 逻辑画布中的摆放配置。
+/// </summary>
+public sealed record CustomWidgetPlacement
+{
+    [JsonPropertyName("id")] public string Id { get; init; } = "";
+    [JsonPropertyName("anchor")] public string Anchor { get; init; } = "top-left";
+    [JsonPropertyName("dock")] public string Dock { get; init; } = "free";
+    [JsonPropertyName("x")] public double X { get; init; } = 0;
+    [JsonPropertyName("y")] public double Y { get; init; } = 0;
+    [JsonPropertyName("w")] public double W { get; init; } = 160;
+    [JsonPropertyName("h")] public double H { get; init; } = 240;
+    [JsonPropertyName("scale")] public double Scale { get; init; } = 1.0;
+    [JsonPropertyName("orientation")] public string Orientation { get; init; } = "auto";
+    [JsonPropertyName("variant")] public string Variant { get; init; } = "inherit";
+    [JsonPropertyName("max_items")] public int MaxItems { get; init; } = 0;
+    [JsonPropertyName("grid_cols")] public int GridCols { get; init; } = 0;
+    [JsonPropertyName("grid_rows")] public int GridRows { get; init; } = 0;
+    [JsonPropertyName("show_overflow")] public bool ShowOverflow { get; init; } = true;
+}
+
+/// <summary>
+/// 自定义 HUD 画布布局方案。
+/// </summary>
+public sealed record CustomLayoutConfig
+{
+    [JsonPropertyName("schema_version")] public int SchemaVersion { get; init; } = 1;
+    [JsonPropertyName("base_variant")] public string BaseVariant { get; init; } = "wing";
+    [JsonPropertyName("widgets")] public IReadOnlyList<CustomWidgetPlacement> Widgets { get; init; } = DefaultWidgets();
+
+    public static IReadOnlyList<CustomWidgetPlacement> DefaultWidgets() =>
+    [
+        new() { Id = "top-scoreboard", Anchor = "top-center", Dock = "free", X = 0, Y = 0, W = 1752, H = 84, Scale = 1.0, Orientation = "horizontal", Variant = "inherit" },
+        new() { Id = "unit-rail-left", Anchor = "top-left", Dock = "free", X = 14, Y = 98, W = 152, H = 560, Scale = 1.0, Orientation = "auto", Variant = "inherit" },
+        new() { Id = "unit-rail-right", Anchor = "top-right", Dock = "free", X = 14, Y = 98, W = 152, H = 560, Scale = 1.0, Orientation = "auto", Variant = "inherit" },
+        new() { Id = "super-bar-left", Anchor = "bottom-left", Dock = "bottom-bar", X = 14, Y = 14, W = 272, H = 118, Scale = 1.0, Orientation = "auto", Variant = "inherit", GridRows = 2 },
+        new() { Id = "super-bar-right", Anchor = "bottom-right", Dock = "bottom-bar", X = 14, Y = 14, W = 272, H = 118, Scale = 1.0, Orientation = "auto", Variant = "inherit", GridRows = 2 },
+        new() { Id = "build-queue", Anchor = "game-sidebar", Dock = "game-sidebar", X = 0, Y = 0, W = 168, H = 890, Scale = 1.0, Orientation = "auto", Variant = "inherit" }
+    ];
+}
+
+/// <summary>
+/// 全局 HUD 特效强度与动效参数配置（同时作用于内置方案与自定义布局）。
+/// </summary>
+public sealed record HudEffectSettings
+{
+    [JsonPropertyName("preset")] public string Preset { get; init; } = "subtle";
+    [JsonPropertyName("hero_glow_intensity")] public double HeroGlowIntensity { get; init; } = 1.0;
+    [JsonPropertyName("hero_sheen_period_sec")] public double HeroSheenPeriodSec { get; init; } = 6.5;
+    [JsonPropertyName("hero_ko_ms")] public int HeroKoMs { get; init; } = 750;
+    [JsonPropertyName("count_delta_scale")] public double CountDeltaScale { get; init; } = 1.0;
+    [JsonPropertyName("count_delta_ms")] public int CountDeltaMs { get; init; } = 520;
+    [JsonPropertyName("flip_enabled")] public bool FlipEnabled { get; init; } = true;
+    [JsonPropertyName("flip_duration_ms")] public int FlipDurationMs { get; init; } = 260;
+    [JsonPropertyName("epic_glow_intensity")] public double EpicGlowIntensity { get; init; } = 1.0;
+    [JsonPropertyName("queue_finish_enabled")] public bool QueueFinishEnabled { get; init; } = true;
+    [JsonPropertyName("queue_finish_intensity")] public double QueueFinishIntensity { get; init; } = 1.0;
+    [JsonPropertyName("queue_finish_ms")] public int QueueFinishMs { get; init; } = 660;
 }
 
 /// <summary>
@@ -43,6 +103,8 @@ public sealed record ControlState
     [JsonPropertyName("show_wait_hint")] public bool ShowWaitHint { get; init; } = true;
     [JsonPropertyName("hide_queue_on_menu")] public bool HideQueueOnMenu { get; init; } = true;
     [JsonPropertyName("enable_unit_effects")] public bool EnableUnitEffects { get; init; } = true;
+    [JsonPropertyName("effect_settings")] public HudEffectSettings EffectSettings { get; init; } = new();
+    [JsonPropertyName("custom_layout")] public CustomLayoutConfig CustomLayout { get; init; } = new();
     [JsonPropertyName("hidden_count_mode")] public string HiddenCountMode { get; init; } = "keep";
     [JsonPropertyName("unit_priority")] public IReadOnlyList<string> UnitPriority { get; init; } = ["hero", "one", "cnt"];
     [JsonPropertyName("pinned_units")] public IReadOnlyList<string> PinnedUnits { get; init; } = [];

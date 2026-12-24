@@ -1,9 +1,11 @@
 import React from 'react';
 import type { ControlState, HudSnapshot, MatchViewModel, SuperCatalog, UnitCatalog } from '@mo-hud/shared';
 import type { DyingHeroEntry, UnitDeltaMark } from '../store/useOverlayStore';
+import { resolveEffectRuntime } from '../effects/effectStyle';
 import { TopBar, type HudThemeVariant } from '../widgets/TopBar';
 import { UnitRail } from '../widgets/UnitRail';
 import { BuildQueueColumn } from '../widgets/BuildQueueColumn';
+import { CustomCanvasLayout } from './CustomCanvasLayout';
 
 export interface HudLayoutProps {
   snapshot: HudSnapshot;
@@ -16,6 +18,7 @@ export interface HudLayoutProps {
   finishedQueues: Record<string, number>;
   designW: number;
   designH: number;
+  editorMode?: boolean;
 }
 
 export interface HudLayoutDefinition {
@@ -173,6 +176,7 @@ function createThemedLayout(variant: HudThemeVariant): React.FC<HudLayoutProps> 
     const leftPlayers = model.teams[0].players;
     const rightPlayers = model.teams[1].players;
     const allPlayers = [...leftPlayers, ...rightPlayers];
+    const fx = resolveEffectRuntime(control);
 
     return (
       <div className="relative pointer-events-none" style={{ width: designW, height: designH }}>
@@ -194,6 +198,9 @@ function createThemedLayout(variant: HudThemeVariant): React.FC<HudLayoutProps> 
           topPx={railTop}
           widthPx={railW}
           heightPx={railH}
+          flipEnabled={fx.flipEnabled}
+          flipDurationMs={fx.flipDurationMs}
+          countDeltaEnabled={fx.countDeltaEnabled}
           control={control}
           catalog={unitCatalog}
           superCatalog={superCatalog}
@@ -210,6 +217,9 @@ function createThemedLayout(variant: HudThemeVariant): React.FC<HudLayoutProps> 
           topPx={railTop}
           widthPx={railW}
           heightPx={railH}
+          flipEnabled={fx.flipEnabled}
+          flipDurationMs={fx.flipDurationMs}
+          countDeltaEnabled={fx.countDeltaEnabled}
           control={control}
           catalog={unitCatalog}
           superCatalog={superCatalog}
@@ -226,6 +236,7 @@ function createThemedLayout(variant: HudThemeVariant): React.FC<HudLayoutProps> 
           menuOpen={model.menuOpen}
           stolenTechEnabled={snapshot.options?.stolen_tech ?? true}
           finishedQueues={finishedQueues}
+          queueFinishEnabled={fx.queueFinishEnabled}
           leftPx={qLeft}
           topPx={qTop}
           widthPx={qW}
@@ -263,6 +274,13 @@ export const LAYOUT_REGISTRY: readonly HudLayoutDefinition[] = [
     description: '经典 88px 半透通栏 + 60×48 双侧单位/技能栏 + 固定 6 槽队列',
     variant: 'classic',
     Component: DefaultEsportsLayout
+  },
+  {
+    id: 'custom',
+    name: '自定义画布布局',
+    description: '自由拖拽增删组件（含下边栏横排停靠区）与自定义特效强度',
+    variant: 'wing',
+    Component: CustomCanvasLayout
   }
 ];
 

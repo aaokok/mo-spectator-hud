@@ -1,5 +1,13 @@
 import React, { useId } from 'react';
-import { HUD_LAYOUT_OPTIONS, type AppStatus, type ControlState, type HotkeyConfig } from '@mo-hud/shared';
+import {
+  HUD_LAYOUT_OPTIONS,
+  normalizeCustomLayout,
+  normalizeEffectSettings,
+  type AppStatus,
+  type ControlState,
+  type HotkeyConfig
+} from '@mo-hud/shared';
+import { LayoutGrid } from 'lucide-react';
 import { SectionCard, SwitchRow } from '../components/ui';
 
 interface DisplayPageProps {
@@ -8,6 +16,7 @@ interface DisplayPageProps {
   onPatchControl: (patch: Partial<ControlState>) => void;
   onOverlayChange: (visible?: boolean, topmost?: boolean) => void;
   onUpdateHotkeys: (hk: Partial<HotkeyConfig>) => void;
+  onOpenLayoutEditor: () => void;
 }
 
 export const DisplayPage: React.FC<DisplayPageProps> = ({
@@ -15,8 +24,19 @@ export const DisplayPage: React.FC<DisplayPageProps> = ({
   status,
   onPatchControl,
   onOverlayChange,
-  onUpdateHotkeys
+  onUpdateHotkeys,
+  onOpenLayoutEditor
 }) => {
+  const customLayout = normalizeCustomLayout(control.custom_layout);
+  const effectSettings = normalizeEffectSettings(control.effect_settings, control.enable_unit_effects);
+  const effectPresetLabel =
+    effectSettings.preset === 'off'
+      ? '关闭'
+      : effectSettings.preset === 'vivid'
+        ? '鲜明'
+        : effectSettings.preset === 'custom'
+          ? '自定义'
+          : '克制';
   const matchNameId = useId();
   const modeLabelId = useId();
   const toggleVisibleId = useId();
@@ -143,6 +163,20 @@ export const DisplayPage: React.FC<DisplayPageProps> = ({
             <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
               {(HUD_LAYOUT_OPTIONS.find(o => o.id === control.layout_id) ?? HUD_LAYOUT_OPTIONS[0]).description}
             </p>
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-2.5 dark:border-slate-800">
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                已配置 <strong className="text-slate-800 dark:text-slate-200">{customLayout.widgets.length}</strong> 个画布组件 · 特效档位：
+                <strong className="text-sky-600 dark:text-sky-400">{effectPresetLabel}</strong>
+              </div>
+              <button
+                type="button"
+                onClick={onOpenLayoutEditor}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-500 cursor-pointer dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+              >
+                <LayoutGrid className="h-3.5 w-3.5" />
+                打开画布与特效编辑器
+              </button>
+            </div>
           </div>
 
           <SwitchRow

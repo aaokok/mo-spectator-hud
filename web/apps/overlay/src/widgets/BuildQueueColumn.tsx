@@ -33,6 +33,10 @@ interface BuildQueueColumnProps {
   topPx: number;
   widthPx: number;
   heightPx: number;
+  scale?: number;
+  orientation?: 'vertical' | 'horizontal';
+  ignoreVisibility?: boolean;
+  queueFinishEnabled?: boolean;
 }
 
 const Q_FULL_W = 60;
@@ -348,20 +352,28 @@ export const BuildQueueColumn: React.FC<BuildQueueColumnProps> = ({
   leftPx,
   topPx,
   widthPx,
-  heightPx
+  heightPx,
+  scale = 1,
+  orientation = 'vertical',
+  ignoreVisibility = false,
+  queueFinishEnabled = true
 }) => {
-  if (!control.show_queues) return null;
-  if (control.hide_queue_on_menu && menuOpen) return null;
+  if (!ignoreVisibility && !control.show_queues) return null;
+  if (!ignoreVisibility && control.hide_queue_on_menu && menuOpen) return null;
 
   const activePlayers = players.filter(p => !p.defeated);
   if (activePlayers.length === 0) return null;
 
-  const geom = calcQueueGeometry(widthPx, perTeam);
-  const showStolenStrip = perTeam <= 2;
-  const compactTechText = widthPx < 154;
+  const isHoriz = orientation === 'horizontal';
+  const perCardW = isHoriz
+    ? Math.max(120, Math.floor((widthPx - (activePlayers.length - 1) * 6) / activePlayers.length))
+    : widthPx;
+  const geom = calcQueueGeometry(perCardW, perTeam);
+  const showStolenStrip = !isHoriz && perTeam <= 2;
+  const compactTechText = perCardW < 154;
   const now = Date.now();
 
-  const sectionBg = variant === 'floating' ? 'bg-transparent' : 'bg-[#070a0f]/92';
+  const sectionBg = variant === 'floating' || isHoriz ? 'bg-transparent' : 'bg-[#070a0f]/92';
   const cardBg =
     variant === 'floating'
       ? 'rounded-[8px] border border-white/18 bg-[#070a10]/[0.78] backdrop-blur-[3px]'
@@ -370,14 +382,28 @@ export const BuildQueueColumn: React.FC<BuildQueueColumnProps> = ({
   return (
     <section
       data-hud-panel="1"
-      className={`absolute flex flex-col gap-[4px] overflow-x-hidden overflow-y-hidden pointer-events-none ${sectionBg}`}
-      style={{ left: leftPx, top: topPx, width: widthPx, height: heightPx }}
+      className={`absolute flex overflow-x-hidden overflow-y-hidden pointer-events-none ${
+        isHoriz ? 'flex-row items-stretch gap-[6px]' : 'flex-col gap-[4px]'
+      } ${sectionBg}`}
+      style={{
+        left: leftPx,
+        top: topPx,
+        width: widthPx,
+        height: heightPx,
+        transform: scale !== 1 ? `scale(${scale})` : undefined,
+        transformOrigin: 'top left'
+      }}
     >
       {activePlayers.map(player => {
         const activeChannelCount = CHANNELS.reduce((acc, ch) => acc + (player.queues?.[ch.key]?.id ? 1 : 0), 0);
 
         return (
-          <div key={player.index} className={`relative flex-none overflow-hidden px-[5px] pt-[3px] pb-[4px] ${cardBg}`}>
+          <div
+            key={player.index}
+            className={`relative overflow-hidden px-[5px] pt-[3px] pb-[4px] ${
+              isHoriz ? 'flex-1 min-w-0' : 'flex-none'
+            } ${cardBg}`}
+          >
             <div
               className="absolute inset-y-0 left-0 w-[3px] pointer-events-none"
               style={{ background: `linear-gradient(180deg, ${player.colorHex}, transparent 92%)` }}
@@ -441,7 +467,7 @@ export const BuildQueueColumn: React.FC<BuildQueueColumnProps> = ({
                 const useAlt =
                   (ch.key === 'infantry' && player.infiltration.barracks > 0) ||
                   (ch.key === 'vehicle' && player.infiltration.war_factory > 0);
-                const justFinished = (finishedQueues[`${player.index}:${ch.key}`] ?? 0) > now;
+                const justFinished = queueFinishEnabled && (finishedQueues[`${player.index}:${ch.key}`] ?? 0) > now;
                 return (
                   <QueueSlot
                     key={ch.key}

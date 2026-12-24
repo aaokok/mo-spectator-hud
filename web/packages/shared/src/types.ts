@@ -148,6 +148,75 @@ export interface HudSnapshot {
   players: PlayerSnapshot[];
 }
 
+export type CustomWidgetId =
+  | 'top-scoreboard'
+  | 'match-score-center'
+  | 'cash-left'
+  | 'cash-right'
+  | 'power-left'
+  | 'power-right'
+  | 'unit-rail-left'
+  | 'unit-rail-right'
+  | 'super-bar-left'
+  | 'super-bar-right'
+  | 'build-queue';
+
+export type WidgetAnchor =
+  | 'top-left'
+  | 'top-center'
+  | 'top-right'
+  | 'bottom-left'
+  | 'bottom-center'
+  | 'bottom-right'
+  | 'game-sidebar';
+
+export type WidgetDock = 'free' | 'bottom-bar' | 'game-sidebar';
+export type WidgetOrientation = 'auto' | 'vertical' | 'horizontal';
+export type WidgetVariantChoice = 'inherit' | 'wing' | 'floating' | 'classic';
+export type EffectPresetId = 'off' | 'subtle' | 'vivid' | 'custom';
+
+export interface CustomWidgetPlacement {
+  id: CustomWidgetId;
+  anchor: WidgetAnchor;
+  dock: WidgetDock;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  scale: number;
+  orientation: WidgetOrientation;
+  variant: WidgetVariantChoice;
+  /** 每位选手最多显示数量（0 或省略 = 自动按框体尺寸填满；1~36 = 手动上限） */
+  max_items?: number;
+  /** 手动指定列数（0 或省略 = 自动；1~12） */
+  grid_cols?: number;
+  /** 手动指定行数（0 或省略 = 自动；1~12，下边栏默认 2 行） */
+  grid_rows?: number;
+  /** 超出上限时是否显示 +N 溢出角标（默认 true） */
+  show_overflow?: boolean;
+}
+
+export interface CustomLayoutConfig {
+  schema_version: number;
+  base_variant: 'wing' | 'floating' | 'classic';
+  widgets: CustomWidgetPlacement[];
+}
+
+export interface HudEffectSettings {
+  preset: EffectPresetId;
+  hero_glow_intensity: number;
+  hero_sheen_period_sec: number;
+  hero_ko_ms: number;
+  count_delta_scale: number;
+  count_delta_ms: number;
+  flip_enabled: boolean;
+  flip_duration_ms: number;
+  epic_glow_intensity: number;
+  queue_finish_enabled: boolean;
+  queue_finish_intensity: number;
+  queue_finish_ms: number;
+}
+
 export interface ControlState {
   show_score: boolean;
   show_units: boolean;
@@ -166,6 +235,8 @@ export interface ControlState {
   show_wait_hint: boolean;
   hide_queue_on_menu: boolean;
   enable_unit_effects: boolean;
+  effect_settings?: HudEffectSettings;
+  custom_layout?: CustomLayoutConfig;
   hidden_count_mode: 'keep' | 'drop';
   unit_priority: string[];
   pinned_units: string[];
@@ -337,9 +408,8 @@ export const HUD_LAYOUT_OPTIONS: readonly HudLayoutOption[] = [
     description: '传统 88px 顶栏 + 标准双侧单位栏 + 固定 6 槽生产队列'
   },
   {
-    id: 'custom-reserved',
-    name: '自定义布局（预留 · 暂未开放）',
-    description: '预留给后续自定义模块化排版与皮肤导入功能',
-    reserved: true
+    id: 'custom',
+    name: '自定义画布布局',
+    description: '按个人偏好自由增删、拖拽摆放组件（含底部横排停靠区）并微调特效强度'
   }
 ];

@@ -207,4 +207,71 @@ public sealed class UnitSettingsTests : IDisposable
         Assert.False(File.Exists(Backup));
         store.Unsubscribe(id);
     }
+
+    [Fact]
+    public void CustomLayoutAndEffectSettings_SanitizePersistAndReload()
+    {
+        var store = new ControlStore(_dir.FullName);
+        var updated = store.Patch(JsonSerializer.SerializeToElement(new
+        {
+            layout_id = "custom",
+            custom_layout = new
+            {
+                schema_version = 1,
+                base_variant = "floating",
+                widgets = new object[]
+                {
+                    new { id = "super-bar-left", anchor = "bottom-left", dock = "bottom-bar", x = 14, y = 14, w = 272, h = 118, scale = 9.0, orientation = "auto", variant = "inherit", max_items = 99, grid_cols = -2, grid_rows = 2, show_overflow = false },
+                    new { id = "super-bar-left", anchor = "top-left", dock = "free", x = 0, y = 0, w = 100, h = 100, scale = 1.0, orientation = "auto", variant = "inherit" },
+                    new { id = "match-score-center", anchor = "top-center", dock = "free", x = 0, y = 8, w = 320, h = 68, scale = 1.0, orientation = "horizontal", variant = "inherit" },
+                    new { id = "cash-left", anchor = "top-left", dock = "free", x = 14, y = 8, w = 230, h = 62, scale = 1.0, orientation = "auto", variant = "inherit" },
+                    new { id = "power-right", anchor = "top-right", dock = "free", x = 14, y = 8, w = 210, h = 58, scale = 1.0, orientation = "auto", variant = "inherit" },
+                    new { id = "invalid-widget", anchor = "top-left", dock = "free", x = 0, y = 0, w = 100, h = 100, scale = 1.0, orientation = "auto", variant = "inherit" }
+                }
+            },
+            effect_settings = new
+            {
+                preset = "custom",
+                hero_glow_intensity = 5.0,
+                hero_sheen_period_sec = 0.5,
+                hero_ko_ms = 2500,
+                count_delta_scale = -1.0,
+                count_delta_ms = 50,
+                flip_enabled = true,
+                flip_duration_ms = 999,
+                epic_glow_intensity = 1.5,
+                queue_finish_enabled = true,
+                queue_finish_intensity = 1.2,
+                queue_finish_ms = 700
+            }
+        }));
+
+        Assert.Equal("custom", updated.LayoutId);
+        Assert.Equal("floating", updated.CustomLayout.BaseVariant);
+        Assert.Equal(4, updated.CustomLayout.Widgets.Count);
+        var first = updated.CustomLayout.Widgets[0];
+        Assert.Equal("super-bar-left", first.Id);
+        Assert.Equal("bottom-bar", first.Dock);
+        Assert.Equal(1.4, first.Scale);
+        Assert.Equal(36, first.MaxItems);
+        Assert.Equal(0, first.GridCols);
+        Assert.Equal(2, first.GridRows);
+        Assert.False(first.ShowOverflow);
+        Assert.Contains(updated.CustomLayout.Widgets, w => w.Id == "match-score-center");
+        Assert.Contains(updated.CustomLayout.Widgets, w => w.Id == "cash-left");
+        Assert.Contains(updated.CustomLayout.Widgets, w => w.Id == "power-right");
+
+        Assert.Equal("custom", updated.EffectSettings.Preset);
+        Assert.Equal(2.0, updated.EffectSettings.HeroGlowIntensity);
+        Assert.Equal(2.0, updated.EffectSettings.HeroSheenPeriodSec);
+        Assert.Equal(1500, updated.EffectSettings.HeroKoMs);
+        Assert.Equal(0.0, updated.EffectSettings.CountDeltaScale);
+        Assert.Equal(200, updated.EffectSettings.CountDeltaMs);
+        Assert.Equal(600, updated.EffectSettings.FlipDurationMs);
+
+        var reloaded = new ControlStore(_dir.FullName).Get();
+        Assert.Equal("custom", reloaded.LayoutId);
+        Assert.Equal(4, reloaded.CustomLayout.Widgets.Count);
+        Assert.Equal(1.5, reloaded.EffectSettings.EpicGlowIntensity);
+    }
 }

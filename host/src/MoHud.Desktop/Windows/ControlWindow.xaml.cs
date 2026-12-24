@@ -14,6 +14,7 @@ public partial class ControlWindow : Window
     private readonly string _controlUrl;
     private readonly Action<string> _log;
     private WebView2? _webView;
+    private LayoutEditorWindow? _editorWindow;
     private bool _allowClose;
 
     public ControlWindow(SharedWebViewHost webViewHost, string controlUrl, Action<string> log)
@@ -36,8 +37,27 @@ public partial class ControlWindow : Window
     public void ForceClose()
     {
         _allowClose = true;
+        try { _editorWindow?.ForceClose(); } catch { }
+        _editorWindow = null;
         UnmountWebView();
         Close();
+    }
+
+    private void OpenOrFocusEditorWindow(string url)
+    {
+        if (_editorWindow is not null)
+        {
+            _editorWindow.FocusExisting();
+            return;
+        }
+        var win = new LayoutEditorWindow(_webViewHost, url, _log);
+        win.Closed += (_, _) =>
+        {
+            if (ReferenceEquals(_editorWindow, win)) _editorWindow = null;
+        };
+        _editorWindow = win;
+        win.Show();
+        win.Activate();
     }
 
     protected override void OnClosing(CancelEventArgs e)
@@ -66,8 +86,20 @@ public partial class ControlWindow : Window
             wv.CoreWebView2.Settings.IsStatusBarEnabled = false;
             wv.CoreWebView2.NewWindowRequested += (_, e) =>
             {
-                if (Uri.TryCreate(e.Uri, UriKind.Absolute, out var uri)
-                    && string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase))
+                if (!Uri.TryCreate(e.Uri, UriKind.Absolute, out var uri)) return;
+
+                if (Uri.TryCreate(_controlUrl, UriKind.Absolute, out var baseUri)
+                    && string.Equals(uri.Host, baseUri.Host, StringComparison.OrdinalIgnoreCase)
+                    && uri.Port == baseUri.Port
+                    && uri.AbsolutePath.StartsWith("/control", StringComparison.OrdinalIgnoreCase)
+                    && uri.Query.Contains("editor=1", StringComparison.OrdinalIgnoreCase))
+                {
+                    e.Handled = true;
+                    Dispatcher.BeginInvoke(() => OpenOrFocusEditorWindow(uri.AbsoluteUri));
+                    return;
+                }
+
+                if (string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase))
                 {
                     e.Handled = true;
                     try
